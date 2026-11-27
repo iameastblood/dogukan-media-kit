@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-27",
+  "repo": "iameastblood/dogukan-media-kit",
+  "son_fallback": {
+    "tarih": "2026-11-27",
+    "tur": "gunluk-mini",
+    "instagram": {
+      "iamdogukanhakan": {
+        "takipci": 21519,
+        "erisim_30g": null,
+        "icerik_goruntulenme_30g": 870658,
+        "begeni_30g": 48477,
+        "yorum_30g": 462,
+        "paylasim_30g": 22385,
+        "kaydetme_30g": 10927,
+        "profil_ziyaret_30g": 1736,
+        "etkilesimli_hesap_30g": 66703,
+        "hata": null
+      },
+      "destellodogukan": {
+        "takipci": 28236,
+        "erisim_30g": null,
+        "icerik_goruntulenme_30g": 135863,
+        "begeni_30g": 7274,
+        "yorum_30g": 100,
+        "paylasim_30g": 1652,
+        "kaydetme_30g": 475,
+        "profil_ziyaret_30g": 347,
+        "etkilesimli_hesap_30g": 8263,
+        "hata": null
+      },
+      "weltgeistdogukan": {
+        "takipci": 40873,
+        "erisim_30g": null,
+        "icerik_goruntulenme_30g": 1715438,
+        "begeni_30g": 47203,
+        "yorum_30g": 720,
+        "paylasim_30g": 41709,
+        "kaydetme_30g": 11810,
+        "profil_ziyaret_30g": 6746,
+        "etkilesimli_hesap_30g": 68606,
+        "hata": null
+      }
+    },
+    "threads": {
+      "iamdogukanhakan": {
+        "takipci": 171,
+        "goruntulenme_7g": 494
+      },
+      "destellodogukan": {
+        "takipci": 452,
+        "goruntulenme_7g": 436
+      },
+      "weltgeistdogukan": {
+        "takipci": 220,
+        "goruntulenme_7g": 314
+      }
+    }
+  },
+  "tiktok": {
+    "destellodogukan": {
+      "handle": "@destellodogukan",
+      "url": "https://www.tiktok.com/@destellodogukan",
+      "takipci": 9500,
+      "goruntulenme_dalga": 7400000,
+      "begeni": 440900,
+      "paylasim": 51000,
+      "yorum": 10400,
+      "profil_ziyaret": 78000,
+      "fyp_oran": 95.0,
+      "tarih": "2026-11-02"
+    }
+  },
+  "demographics": {
+    "de": {
+      "label": "DACH Tier-1",
+      "dach_total": 95.7,
+      "countries": [
+        { "code": "DE", "name": { "en": "Germany", "de": "Deutschland", "es": "Alemania" }, "pct": 82.3 },
+        { "code": "AT", "name": { "en": "Austria", "de": "Osterreich", "es": "Austria" }, "pct": 8.0 },
+        { "code": "CH", "name": { "en": "Switzerland", "de": "Schweiz", "es": "Suiza" }, "pct": 5.4 }
+      ],
+      "age_25_plus": 97.0,
+      "age_25_54": 63.9,
+      "gender_female": 63.9,
+      "gender_male": 36.1
+    },
+    "en": {
+      "label": "US & Anglo Core",
+      "anglo_total": 65.1,
+      "countries": [
+        { "code": "US", "name": { "en": "United States", "de": "USA", "es": "Estados Unidos" }, "pct": 51.4 },
+        { "code": "GB", "name": { "en": "United Kingdom", "de": "Grossbritannien", "es": "Reino Unido" }, "pct": 5.9 },
+        { "code": "CA", "name": { "en": "Canada", "de": "Kanada", "es": "Canada" }, "pct": 4.1 },
+        { "code": "AU", "name": { "en": "Australia", "de": "Australien", "es": "Australia" }, "pct": 3.7 }
+      ],
+      "age_25_plus": 96.8,
+      "age_25_54": 64.0,
+      "gender_female": 60.7,
+      "gender_male": 39.3
+    },
+    "es": {
+      "label": "Spain & LATAM Dual Engine",
+      "fyp_organic": 95.0,
+      "regions": [
+        { "code": "MX", "name": { "en": "Mexico", "de": "Mexiko", "es": "Mexico" }, "pct": 16.9, "note": "Primary LATAM hub" },
+        { "code": "LATAM_ES", "name": { "en": "Spain, Argentina, Colombia, Venezuela", "de": "Spanien, Argentinien, Kolumbien, Venezuela", "es": "Espana, Argentina, Colombia, Venezuela" }, "pct": 83.1, "note": "Multi-region Spanish core" }
+      ],
+      "age_25_plus": 96.0,
+      "age_25_54": 65.1,
+      "gender_note": {
+        "en": "High-sharing adult curiosity & science audience",
+        "de": "Teilfreudiges erwachsenes Wissenspublikum",
+        "es": "Audiencia adulta curiosa con altisimo indice de compartidos"
+      }
+    },
+    "network_summary": {
+      "age_25_plus_min": 96.0,
+      "peak_monthly_views": 30000000
+    }
+  },
+  "examples": {
+    "de": [
+      {
+        "id": "de-robin",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DffMC1hD1NR/",
+        "metric_badge": "60.9K+ Views",
+        "secondary_metric": "3,291 Likes (49x median) | 58 Comments",
+        "title": {
+          "en": "European Robin: Quantum Compass Migration",
+          "de": "Rotkehlchen: Der Quantenkompass im Auge",
+          "es": "Petirrojo europeo: Brujula cuantica natural"
+        },
+        "summary": {
+          "en": "How an 18g songbird navigates 3,000 km using quantum entanglement in its retina.",
+          "de": "Wie ein 18-Gramm-Vogel 3.000 km weit mit Quantenphysik im Auge navigiert.",
+          "es": "Como un ave de 18 gramos navega 3.000 km usando fisica cuantica en su retina."
+        }
+      },
+      {
+        "id": "de-portia",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DfL8sCyj99z/",
+        "metric_badge": "3,334 Likes (60.6x)",
+          "secondary_metric": "60.6x Account Median | 32 Comments (16x)",
+        "title": {
+          "en": "Portia Spider: 8mm Tactical Genius",
+          "de": "Portia-Springspinne: 8mm Taktik-Genie",
+          "es": "Arana Portia: Genio tactico de 8 mm"
+        },
+        "summary": {
+          "en": "An 8mm jumping spider that plucks rival webs like instruments to outsmart larger predators.",
+          "de": "Eine 8-mm-Springspinne, die fremde Netze wie Saiten zupft und grossere Jager austrickst.",
+          "es": "Una arana saltarina de 8 mm que manipula telaranas ajenas para cazar presas mayores."
+        }
+      },
+      {
+        "id": "de-beetle",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/Dfof-MMD5PX/",
+        "metric_badge": "8,152 Views",
+        "secondary_metric": "190 Likes | 61 Shares",
+        "title": {
+          "en": "Tiger Beetle: Running Faster Than Vision",
+          "de": "Sandlaufkafer: Schneller als das eigene Auge",
+          "es": "Escarabajo tigre: Mas rapido que su propia vista"
+        },
+        "summary": {
+          "en": "So fast its brain cannot process photons in real time, forcing tactical blind stops.",
+          "de": "So extrem schnell, dass das Gehirn kurz erblindet - ein Viraltreiber fur Shares.",
+          "es": "Corre tan rapido que su cerebro queda temporalmente ciego en plena persecucion."
+        }
+      }
+    ],
+    "es": [
+      {
+        "id": "es-akhal",
+        "format": "Instagram Carousel",
+        "url": "https://www.instagram.com/p/DeT--DHCI4q/",
+        "metric_badge": "33,367 Likes",
+        "secondary_metric": "654 Comments | ~25x Account Norm",
+        "title": {
+          "en": "Akhal-Teke: Genetic Metallic Sheen",
+          "de": "Achal-Tekkiner: Genetisches Meisterwerk",
+          "es": "Akhal-Teke: Obra maestra genetica (Gen SLC45A2)"
+        },
+        "summary": {
+          "en": "Science breakdown of the pearl coat and sapphire eye genetics that sparked massive Latin American and Spanish sharing.",
+          "de": "Wissenschaftliche Erklarung hinter Perlglanz-Fell und Gen-Forschung mit riesiger Reichweite.",
+          "es": "Explicacion cientifica del gen SLC45A2 y el brillo nacarado que desato cientos de comentarios."
+        }
+      },
+      {
+        "id": "es-roadster",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/Dej1dXGPGmX/",
+        "metric_badge": "4,305 Likes (135x)",
+        "secondary_metric": "135x Account Median | 107 Comments",
+        "title": {
+          "en": "Flying Mobility Tech: Not CGI Breakdown",
+          "de": "Flugauto-Technologie: Kein CGI-Effekt",
+          "es": "Tecnologia de movilidad aerea: Realidad sin CGI"
+        },
+        "summary": {
+          "en": "High-curiosity tech storytelling proving extraordinary Spanish-speaking audience appetite for innovation.",
+          "de": "Technik-Storytelling mit starkem Diskussionsimpuls im spanischsprachigen Markt.",
+          "es": "Narrativa tecnologica de alto impacto que demuestra el enorme apetito de innovacion en espanol."
+        }
+      },
+      {
+        "id": "es-beetle",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/Dfogh2uj-Kh/",
+        "metric_badge": "7,177 Views",
+        "secondary_metric": "315 Likes (3.9x) | 18 Shares",
+        "title": {
+          "en": "Tiger Beetle: Equivalent to 770 km/h",
+          "de": "Sandlaufkafer: Umgerechnet 770 km/h",
+          "es": "Escarabajo tigre: Equivalente humano a 770 km/h"
+        },
+        "summary": {
+          "en": "Human-scale physics translation that tripled baseline reel views in Spanish.",
+          "de": "Skalen-Vergleich auf menschliche Geschwindigkeit mit dreifacher Basis-Performance.",
+          "es": "Traduccion de escala fisica que triplico el promedio habitual de visualizaciones."
+        }
+      }
+    ],
+    "en": [
+      {
+        "id": "en-kakapo",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/De8p0L4E0F7/",
+        "metric_badge": "1,130 Likes (161x)",
+        "secondary_metric": "161x Account Median | 17 Comments",
+        "title": {
+          "en": "Kakapo: The Flightless 4kg Parrot",
+          "de": "Kakapo: Der flugunfahige 4-kg-Papagei",
+          "es": "Kakapo: El loro de 4 kg que olvido volar"
+        },
+        "summary": {
+          "en": "Sharp comedic nature storytelling that triggered a 161x engagement breakout in the US/Anglo feed.",
+          "de": "Prazises Natur-Storytelling mit 161-fachem Engagement-Ausbruch im US-Markt.",
+          "es": "Narrativa agil de naturaleza que logro un pico de 161x sobre la mediana en ingles."
+        }
+      },
+      {
+        "id": "en-hummingbird",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/Df6mtU4k1V2/",
+        "metric_badge": "4,160 Views",
+        "secondary_metric": "213 Likes (23.7x) | 50 Shares | 33.3s Avg Watch",
+        "title": {
+          "en": "Hummingbird Torpor: 1,260 BPM Survival",
+          "de": "Kolibri-Torpor: Uberleben bei 1.260 Schlagen",
+          "es": "Torpor del colibri: Supervivencia a 1.260 lpm"
+        },
+        "summary": {
+          "en": "High-retention biology explainer (33.3s average watch time) showing metabolic shutdown down to 3.3C.",
+          "de": "Biologie-Erklarvideo mit 33,3 Sek. durchschnittlicher Wiedergabezeit und hoher Teilrate.",
+          "es": "Explicacion biologica de alta retencion (33,3 s promedio) sobre ahorro metabolico extremo."
+        }
+      },
+      {
+        "id": "en-salamander",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DgCGGksD1du/",
+        "metric_badge": "6.1x Median Engagement",
+        "secondary_metric": "6.1x Account Median | High-Retention Biology Hook",
+        "title": {
+          "en": "Siberian Salamander: Cryo-Survival at -40C",
+          "de": "Sibirischer Winkelzahnmolch: Uberleben bei -40C",
+          "es": "Salamandra siberiana: Congelada a -40C"
+        },
+        "summary": {
+          "en": "Extreme permafrost biology hook tailored for curious English-speaking adults.",
+          "de": "Extrembiologie-Hook fur ein wissbegieriges englischsprachiges Publikum.",
+          "es": "Gancho de biologia extrema disenado para audiencia adulta de habla inglesa."
+        }
+      }
+    ]
+  }
+}
