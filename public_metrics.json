@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.1",
   "generated_at": "2026-11-27",
   "channels_active": [
     "weltgeistdogukan",
@@ -10,9 +10,14 @@
     "tarih": "2026-11-27",
     "active_ig_followers": 90628,
     "tiktok_es_followers": 9500,
-    "combined_followers": 100128,
+    "youtube_en_followers": 4910,
+    "combined_followers": 105038,
     "views_30d": 2721959,
-    "interactions_30d": 193194
+    "interactions_30d": 193194,
+    "youtube_en_total_views": 2489242,
+    "network_monthly_peak": 30000000,
+    "de_monthly_peak": 13000000,
+    "multi_platform_footprint": 12611201
   },
   "instagram": {
     "weltgeistdogukan": {
@@ -85,6 +90,67 @@
       "fyp_oran": 95.0,
       "tarih": "2026-11-02"
     }
+  },
+  "youtube": {
+    "iamdogukanhakan": {
+      "channel_id": "UCk453WQ6X9OrVs5p4e_IEGQ",
+      "handle": "@iamdogukanhakan",
+      "url": "https://www.youtube.com/@iamdogukanhakan",
+      "subscribers": 4910,
+      "total_views": 2489242,
+      "videos": 342,
+      "views_30d": 39685,
+      "subs_gained_30d": 80,
+      "daily_30d": [
+        {
+          "date": "2026-10-28",
+          "views": 2450575
+        },
+        {
+          "date": "2026-10-31",
+          "views": 2451348
+        },
+        {
+          "date": "2026-11-04",
+          "views": 2452125
+        },
+        {
+          "date": "2026-11-07",
+          "views": 2453114
+        },
+        {
+          "date": "2026-11-10",
+          "views": 2459016
+        },
+        {
+          "date": "2026-11-14",
+          "views": 2468506
+        },
+        {
+          "date": "2026-11-17",
+          "views": 2471458
+        },
+        {
+          "date": "2026-11-20",
+          "views": 2472775
+        },
+        {
+          "date": "2026-11-24",
+          "views": 2481315
+        },
+        {
+          "date": "2026-11-27",
+          "views": 2489242
+        }
+      ],
+      "source": "yt_dlp_snapshot"
+    }
+  },
+  "peak_benchmarks": {
+    "network_monthly_peak": 30000000,
+    "de_monthly_peak": 13000000,
+    "es_combined_peak": 9900000,
+    "en_combined_peak": 4200000
   },
   "demographics": {
     "de": {

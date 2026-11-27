@@ -1,1011 +1,1000 @@
 (function () {
   "use strict";
 
-  const PUBLIC_METRICS_URL = "./public_metrics.json";
-  const CONTACT_EMAIL = "dogukanhakann@gmail.com";
+  const SHOW_TR_CHANNEL = false;
 
-  const state = {
-    lang: "en",
-    theme: "dark",
-    showcaseFilter: "all",
-    selectedPackage: "tricontinental",
-    son: null,
-    deep: null,
-    dataOrigin: "fallback"
+  // Crisp inline SVG flags (renders identically on Windows, macOS, iOS, Android)
+  const FLAGS = {
+    DE: '<svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#111"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg>',
+    AT: '<svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#ED2939"/><rect y="6.67" width="30" height="6.67" fill="#FFF"/><rect y="13.33" width="30" height="6.67" fill="#ED2939"/></svg>',
+    CH: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#D52B1E"/><rect x="13" y="4" width="4" height="12" fill="#FFF"/><rect x="9" y="8" width="12" height="4" fill="#FFF"/></svg>',
+    US: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#B22234"/><path d="M0 2.5h30M0 6.2h30M0 9.9h30M0 13.6h30M0 17.3h30" stroke="#FFF" stroke-width="1.5"/><rect width="13" height="10.8" fill="#3C3B6E"/><circle cx="3" cy="2.6" r="0.7" fill="#FFF"/><circle cx="6.5" cy="2.6" r="0.7" fill="#FFF"/><circle cx="10" cy="2.6" r="0.7" fill="#FFF"/><circle cx="4.8" cy="5.4" r="0.7" fill="#FFF"/><circle cx="8.3" cy="5.4" r="0.7" fill="#FFF"/><circle cx="3" cy="8.2" r="0.7" fill="#FFF"/><circle cx="6.5" cy="8.2" r="0.7" fill="#FFF"/><circle cx="10" cy="8.2" r="0.7" fill="#FFF"/></svg>',
+    GB: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#FFF" stroke-width="3.6"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#FFF" stroke-width="5.2"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3"/></svg>',
+    CA: '<svg viewBox="0 0 30 20"><rect width="7.5" height="20" fill="#D80621"/><rect x="7.5" width="15" height="20" fill="#FFF"/><rect x="22.5" width="7.5" height="20" fill="#D80621"/><path d="M15 5l1.3 3.2 2.7-.7-1.1 2.7 1.8 1.4-2.5.6.3 1.8h-2v2h-1v-2h-2l.3-1.8-2.5-.6 1.8-1.4-1.1-2.7 2.7.7z" fill="#D80621"/></svg>',
+    AU: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><rect width="14" height="10" fill="#012169"/><path d="M0 0l14 10M14 0L0 10" stroke="#FFF" stroke-width="1.8"/><path d="M7 0v10M0 5h14" stroke="#FFF" stroke-width="2.8"/><path d="M7 0v10M0 5h14" stroke="#C8102E" stroke-width="1.5"/><circle cx="22" cy="6" r="1.2" fill="#FFF"/><circle cx="25" cy="11" r="1" fill="#FFF"/><circle cx="21" cy="15" r="1.2" fill="#FFF"/><circle cx="7" cy="15" r="1.6" fill="#FFF"/></svg>',
+    ES: '<svg viewBox="0 0 30 20"><rect width="30" height="5" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/><rect y="15" width="30" height="5" fill="#AA151B"/><rect x="6" y="7" width="3.2" height="5.5" rx="0.6" fill="#AA151B"/></svg>',
+    MX: '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#006847"/><rect x="10" width="10" height="20" fill="#FFF"/><rect x="20" width="10" height="20" fill="#CE1126"/><circle cx="15" cy="10" r="2.2" fill="#8B5A2B"/></svg>',
+    AR: '<svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#74ACDF"/><rect y="6.67" width="30" height="6.67" fill="#FFF"/><rect y="13.33" width="30" height="6.67" fill="#74ACDF"/><circle cx="15" cy="10" r="2" fill="#F6B40E"/></svg>',
+    CO: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#FCD116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#CE1126"/></svg>',
+    CL: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#FFF"/><rect y="10" width="30" height="10" fill="#D52B1E"/><rect width="10" height="10" fill="#0039A6"/><circle cx="5" cy="5" r="1.8" fill="#FFF"/></svg>'
   };
 
   const I18N = {
     en: {
-      brandSubtitle: "Multilingual Media Network",
+      brandSubtitle: "Multilingual Science & Nature Studio",
       navChannels: "Channels",
-      navDemographics: "Audience",
-      navExamples: "Showcase",
-      navPackages: "Packages",
+      navAnalytics: "Analytics",
+      navShowcase: "Showcase",
+      navPackages: "Partnerships",
       navContact: "Contact",
-      navCta: "Request Concept",
-      livePrefix: "Live Snapshot",
-      organicBadge: "100% Organic Growth - Zero Bots",
-      pipelineBadge: "DE + EN + ES + TikTok",
-      heroTitle: "Multilingual Science & Nature Storytelling - 3 Continents, 1 Production Pipeline",
-      heroLead: "High-retention editorial Reels, Carousels, and TikTok explainers built for thinking adults (96%+ aged 25+). One creative brief launches natively across DACH, the US/Anglo market, and Spain/LATAM.",
+      navCta: "Book a Pilot",
+      organicTag: "100% Organic Editorial Network",
+      heroTitle: "Curiosity travels across borders. <em>Your brand can too.</em>",
+      heroLead: "One documentary-grade short-form production pipeline reaching thinking adults (96%+ aged 25+) natively in German, English, and Spanish across Instagram, TikTok, and YouTube Shorts.",
+      chipDach: "DACH Tier-1",
+      chipAnglo: "US & Anglo",
+      chipEs: "Spain & LATAM",
       heroCtaPrimary: "Request a 15-Second Concept",
-      heroCtaSecondary: "See Starter Packages",
-      kpiIgFollowersLabel: "Active IG Followers",
-      kpiIgFollowersSub: "3 active IG hubs (100% organic)",
-      kpiCombinedLabel: "Combined with TikTok",
-      kpiCombinedSub: "Includes @destellodogukan TikTok",
-      kpiViews30dLabel: "30-Day IG Content Views",
-      kpiViews30dSub: "+ 7.4M TikTok viral wave (ES)",
-      kpiEng30dLabel: "30-Day IG Interactions",
-      kpiEng30dSub: "Likes, shares, saves & comments",
+      heroCtaSecondary: "View Starter Packages",
+      founderTitle: "Founder & Creative Director",
+      organicShort: "100% Organic",
+      stripAudience: "Total Audience",
+      stripPeak: "Peak Month",
+      stripMarkets: "Active Markets",
+      kpi1Label: "Total Organic Audience",
+      kpi2Label: "Peak Monthly Reach",
+      kpi2Sub: "Up to 13M+ single-month peak on German DACH",
+      kpi3Label: "Active Multi-Platform Views",
+      kpi4Label: "Adult Buying Power (25+)",
+      kpi4Sub: "95.7% DACH Tier-1 · 65.1% US/UK/CA/AU",
       channelsEyebrow: "LIVE CHANNEL ROSTER",
-      channelsTitle: "Three Native Markets. Zero Agency Friction.",
-      channelsLead: "Metrics pull automatically from our daily Instagram snapshot repository. Only active sales channels are listed below.",
-      demoEyebrow: "AUDIENCE INTELLIGENCE",
-      demoTitle: "Mature, High-Purchasing-Power Buyers",
-      demoLead: "Over 96% of followers across our core hubs are adults aged 25+, filtered by curiosity-driven science and nature storytelling.",
-      examplesEyebrow: "PROVEN PERFORMANCE",
-      examplesTitle: "Flagship Content Showcase",
-      examplesLead: "Direct links to our top-performing organic Reels and Carousels across German, Spanish, and English.",
+      channelsTitle: "Four Active Channels. Three Major Economies.",
+      channelsLead: "Daily automated sync from our official Instagram and YouTube pipelines. One brief can launch in a single target market or simultaneously across all three languages.",
+      analyticsEyebrow: "AUDIENCE INTELLIGENCE",
+      analyticsTitle: "Live Geography, Growth & Buyer Demographics",
+      analyticsLead: "Short-form discovery naturally moves in viral waves. We transparently show both live rolling snapshots and proven peak capacity alongside adult buyer demographics.",
+      geoPanelTitle: "Geographic Distribution by Market",
+      geoPanelSub: "Select a market to inspect country shares",
+      demoChartTitle: "Age & Gender Profile",
+      demoChartSub: "High-purchasing-power adult audience (25+)",
+      age25Short: "Aged 25+",
+      reachChartTitle: "Viral Wave Capacity vs. Live Footprint",
+      reachChartSub: "Proven peak monthly reach per market compared with live rolling volume (in millions)",
+      peakNoteTag: "Peak 30M+ · Live Synced",
+      ytChartTitle: "YouTube Shorts (EN) Momentum",
+      showcaseEyebrow: "EDITORIAL SHOWCASE",
+      showcaseTitle: "High-Retention Storytelling Brands Trust",
       filterAll: "All Markets",
-      whyEyebrow: "THE FACELESS ADVANTAGE",
-      whyTitle: "Built for Brands That Demand Speed & Scale",
-      whyLead: "Editorial documentary production removes creator ego and shipping delays while giving your team clean, ad-ready assets.",
-      verticalsLabel: "Best-Fit Sectors:",
-      packagesEyebrow: "CASE-STUDY ANCHOR PRICING",
-      packagesTitle: "Low-Friction First Collaboration Packages",
-      packagesLead: "Start with a single market pilot or launch natively across three continents at once. All packages include clear usage rights.",
-      bufferBadge: "Make-Good Guarantee",
-      bufferTitle: "Risk-Free Performance Buffer:",
-      bufferBody: "If an integration underperforms our 10-Reel median within 30 days, we deliver a complimentary follow-up integration or +30 days of free Paid Ad Code extension.",
-      physicalNoteTitle: "Note on physical products:",
-      physicalNoteBody: "Digital-first workflow; physical hardware or gear is accepted only with DDP (customs prepaid) delivery or local Turkish distribution.",
-      turnaroundTitle: "3-Step Turnaround",
+      val1Title: "Paid Ads Ready (Whitelisting & Spark Ads)",
+      val1Desc: "Every package includes 30-day Paid Usage / Partnership Ad Code rights so your growth team can amplify winning creatives directly in Meta and TikTok Ads Manager.",
+      val2Title: "Zero Agency Bottleneck Across 3 Languages",
+      val2Desc: "No coordinating three separate influencers. One approved script is localized natively into German, English, and Spanish with studio-grade 4K visual storytelling.",
+      val3Title: "Built for Digital, SaaS, Apps & Global Brands",
+      val3Desc: "Fastest turnaround for software, mobile apps, eSIM, VPN, learning platforms, streaming, pet-tech, and science-led consumer brands. Zero shipping delays.",
+      packagesEyebrow: "PARTNERSHIP PACKAGES",
+      packagesTitle: "Transparent First-Partner Pilot Rates",
+      packagesLead: "Designed to remove first-campaign friction. Test performance in one market or deploy across all three languages with Paid Usage Rights included.",
+      pkg1Tier: "Single-Market Test",
+      pkg1Name: "Single-Market Pilot",
+      pkg1Badge: "First-Partner Pilot",
+      pkg1MicroNote: "Single-format micro-test or raw 15s ad creative option from EUR 95.",
+      pkg1F1: "1 custom 4K editorial Reel (DE, EN, or ES)",
+      pkg1F2: "Direct link Story frame with tracked UTM",
+      pkg1F3: "30-day Paid Usage / Spark Ads Code included",
+      pkg1F4: "24h concept storyboard before production",
+      pkg2Ribbon: "Most Popular · 3 Markets",
+      pkg2Tier: "Global Launch",
+      pkg2Name: "Tri-Continental 3-in-1",
+      pkg2Badge: "First-3 Case-Study Rate",
+      pkg2MicroNote: "All 3 languages + Spanish TikTok + English YouTube Shorts option in one brief.",
+      pkg2F1: "Native localized launch across DE, EN & ES Instagram",
+      pkg2F2: "Includes Spanish TikTok (@destellodogukan) dual drop",
+      pkg2F3: "30-day Meta Partnership & Spark Ads Usage Rights",
+      pkg2F4: "Full 7-day post-campaign performance report",
+      pkg3Tier: "Performance Aligned",
+      pkg3Name: "Hybrid Base + Revenue Share",
+      pkg3Badge: "Guaranteed Production",
+      pkg3Plus: "+ 15-20%",
+      pkg3MicroNote: "Built for subscription apps, SaaS, VPNs, and eSIM platforms with strong LTV.",
+      pkg3F1: "Guaranteed base fee covers 4K editorial production",
+      pkg3F2: "Tracked referral link or custom audience discount code",
+      pkg3F3: "Optional +30-day Paid Ad Code for performance scaling",
+      pkg3F4: "Zero pure unpaid affiliate listings",
+      pkgCta: "Select This Package",
+      guaranteeTitle: "Risk-Free Make-Good Performance Buffer",
+      guaranteeDesc: "If a sponsored video underperforms our 10-Reel rolling median within 30 days, we deliver a complimentary follow-up integration or +30 days of free Paid Ad Code extension at zero additional cost.",
+      payoutTitle: "Global Payouts & Invoicing",
+      payoutDesc: "Flexible worldwide settlements via SEPA / Wire Transfer (IBAN), Wise, Payoneer, or Crypto (USDC/USDT). Creator agreement and formal invoice provided upon request.",
+      shippingTitle: "Digital-First & Customs Policy",
+      shippingDesc: "Digital apps, software, and services launch in 48-72 hours with zero shipping friction. Physical hardware is accepted only with DDP (customs duties prepaid) or local Turkish distribution.",
+      contactEyebrow: "DIRECT COLLABORATION DESK",
+      contactTitle: "Get a Custom 15-Second Concept in 24 Hours",
+      contactLead: "Tell us your brand and target market. We will send back a tailored 15-second documentary integration angle - zero obligation.",
+      directEmailLabel: "Direct Partnerships Email",
+      copyBtn: "Copy",
+      copiedBtn: "Copied",
       step1: "Concept in 24h",
       step2: "Draft Approval",
-      step3: "Multi-Language Launch",
-      payoutTitle: "Flexible Global Payouts",
-      payoutBody: "Flexible global payouts: SEPA / Wire (IBAN), Wise, Payoneer or Crypto (USDC/USDT). Agreement & invoice provided.",
-      contactEyebrow: "ONE-CLICK BRIEF",
-      contactTitle: "Get a Custom 15-Second Visual Concept in 24 Hours",
-      contactLead: "Pick your preferred package and target markets below. Clicking the button pre-fills an email directly to Dogukan Hakan with your selection.",
-      labelPackage: "Selected Package",
-      labelMarket: "Primary Target Market",
-      labelBrand: "Brand / Product Name (optional)",
-      brandPlaceholder: "e.g. NordVPN, EcoFlow, PetLab",
-      btnSendEmail: "Open Pre-Filled Concept Email",
-      btnCopyEmail: "Copy Email:",
-      copiedMsg: "Copied dogukanhakann@gmail.com to clipboard.",
-      footerTag: "100% Organic Multilingual Science & Nature Network",
-      themeLight: "Light",
-      themeDark: "Dark",
-      statFollowers: "Followers",
-      statViews30d: "30d Views",
-      statViewers30d: "30d Viewers",
-      statReach30d: "30d Reach",
-      statLikes30d: "30d Likes",
-      statShares30d: "30d Shares",
-      statSaves30d: "30d Saves",
-      visitIg: "Instagram Profile",
-      visitTikTok: "TikTok Profile",
-      watchExample: "Watch Post ->",
-      selectPackageBtn: "Select This Package",
-      recommendedBadge: "Recommended / Most Popular",
-      sourceLiveNote: "Synced live from public_metrics.json",
-      sourceFallbackNote: "Displayed from bundled snapshot",
-      pkgSelectOptions: {
-        pilot: "First-Partner Pilot: €120 / $129 (micro-test from €95)",
-        tricontinental: "Tri-Continental 3-in-1: €195 / $210 (Case-Study Offer)",
-        hybrid: "Hybrid Performance (€120 base + 15-20% commission)"
-      },
-      benefits: [
-        { num: "01", title: "Zero Production Bottleneck", body: "No studio scheduling or shipping queues. We draft a custom 15-second story integration within 24 hours." },
-        { num: "02", title: "Studio-Grade 4K Visuals", body: "Documentary pacing, crisp motion graphics, and authoritative voiceover engineered for high watch-time." },
-        { num: "03", title: "Native 3-Language Localization", body: "Cultural hooks adapted separately for German, English, and Spanish audiences - never robotic translation." },
-        { num: "04", title: "Paid Ads Ready (Whitelisting)", body: "Clean 9:16 assets ready for Meta Partnership Ads and TikTok Spark Ads authorization from day one." }
-      ],
-      verticals: ["Digital Products", "Mobile Apps", "SaaS & AI Tools", "eSIM & Travel Tech", "Education & Languages", "Pet & Nature Brands"],
-      packages: [
-        {
-          id: "pilot",
-          name: "Single-Market Pilot",
-          standardPrice: "Standard €250",
-          anchorLabel: "First-Partner Pilot",
-          price: "€120 ($129)",
-          microNote: "Single-format micro-test option available from €95",
-          recommended: false,
-          desc: "Ideal low-risk pilot in one high-intent market (DE, EN, or ES).",
-          items: [
-            "1 custom 4K editorial Reel (DE, EN, or ES)",
-            "1 dedicated Link Story (24h)",
-            "30-day Paid Usage / Spark Ads Code",
-            "Tracked UTM link & performance recap"
-          ]
-        },
-        {
-          id: "tricontinental",
-          name: "Tri-Continental 3-in-1",
-          standardPrice: "Standard €550",
-          anchorLabel: "First-3 Case-Study Offer",
-          price: "€195 ($210)",
-          microNote: null,
-          recommended: true,
-          desc: "Simultaneous native launch across DE + EN + ES (IG + TikTok) with full ad rights.",
-          items: [
-            "3 natively localized 4K Reels (DE + EN + ES)",
-            "Spanish TikTok dual-platform syndication",
-            "30-day Paid Usage Rights / Spark Ads Code",
-            "Unified cross-market analytics summary"
-          ]
-        },
-        {
-          id: "hybrid",
-          name: "Hybrid Performance",
-          standardPrice: null,
-          anchorLabel: "Performance Alignment",
-          price: "€120 base + 15-20% commission",
-          microNote: null,
-          recommended: false,
-          desc: "Guaranteed production base + tracked audience discount/referral code.",
-          items: [
-            "Guaranteed production base (€120)",
-            "15-20% tracked audience discount/referral commission",
-            "Custom promo code & Story link placement",
-            "Multi-language scaling option on winning hook"
-          ]
-        }
-      ],
-      channelsMeta: {
-        weltgeistdogukan: { langLabel: "DE - DACH Tier-1", role: "Germany, Austria & Switzerland High-Purchasing-Power Hub" },
-        destellodogukan: { langLabel: "ES - IG + TikTok Dual Engine", role: "Spain & Latin America Viral Science & Discovery Network" },
-        iamdogukanhakan: { langLabel: "EN - US / Anglo Core", role: "United States, UK, Canada & Australia Discovery Hub" }
-      }
+      step3: "Multi-Market Drop",
+      formBrand: "Brand / Company Name",
+      formPackage: "Preferred Package",
+      formMarket: "Target Market",
+      formGoal: "Campaign Goal (Optional)",
+      formSubmit: "Open Pre-Filled Email Brief",
+      optGlobal: "Tri-Continental 3-in-1 (EUR 195 / $210)",
+      optPilot: "Single-Market Pilot (EUR 120 / $129)",
+      optHybrid: "Hybrid Base + Rev Share (EUR 120 + 15-20%)",
+      optCustom: "Custom Campaign / Spec-Ad",
+      footerCopy: "100% Organic Multilingual Science & Nature Network",
+      watchLink: "Watch post ->",
+      openProfile: "Open profile",
+      followersLbl: "Followers",
+      subsLbl: "Subscribers",
+      liveViewsLbl: "30d Views",
+      totalViewsLbl: "Total Views",
+      sharesLbl: "30d Shares",
+      videosLbl: "Videos",
+      femaleLbl: "Female",
+      maleLbl: "Male",
+      ageCoreLbl: "Core Buyers (25-54)",
+      ageTotalLbl: "Total Adults (25+)",
+      peakDatasetLbl: "Peak Monthly Capacity (M)",
+      liveDatasetLbl: "Live Multi-Platform Volume (M)"
     },
     de: {
-      brandSubtitle: "Mehrsprachiges Mediennetzwerk",
-      navChannels: "Kanale",
-      navDemographics: "Zielgruppe",
-      navExamples: "Referenzen",
+      brandSubtitle: "Mehrsprachiges Wissenschafts- & Natur-Studio",
+      navChannels: "Kanäle",
+      navAnalytics: "Analysen",
+      navShowcase: "Beispiele",
       navPackages: "Pakete",
       navContact: "Kontakt",
-      navCta: "Konzept anfragen",
-      livePrefix: "Live-Datenstand",
-      organicBadge: "100% Organisches Wachstum - Keine Bots",
-      pipelineBadge: "DE + EN + ES + TikTok",
-      heroTitle: "Mehrsprachiges Wissenschafts- & Natur-Storytelling - 3 Kontinente, 1 Pipeline",
-      heroLead: "Starke Retention durch redaktionelle Reels, Karussells und TikTok-Erklarvideos fur denkende Erwachsene (96%+ ab 25 Jahren). Ein Briefing startet nativ im DACH-Raum, in den USA/Anglosphare und in Spanien/LATAM.",
+      navCta: "Pilot anfragen",
+      organicTag: "100% Organisches Redaktionsnetzwerk",
+      heroTitle: "Neugier kennt keine Grenzen. <em>Ihre Marke auch nicht.</em>",
+      heroLead: "Eine dokumentarische 4K-Kurzvideo-Pipeline für kaufkräftige Erwachsene (96%+ ab 25 Jahren) nativ auf Deutsch, Englisch und Spanisch auf Instagram, TikTok und YouTube Shorts.",
+      chipDach: "DACH Tier-1",
+      chipAnglo: "USA & Anglo",
+      chipEs: "Spanien & LATAM",
       heroCtaPrimary: "15-Sekunden-Konzept anfordern",
-      heroCtaSecondary: "Starter-Pakete ansehen",
-      kpiIgFollowersLabel: "Aktive IG-Follower",
-      kpiIgFollowersSub: "3 aktive IG-Kanale (100% organisch)",
-      kpiCombinedLabel: "Inklusive TikTok",
-      kpiCombinedSub: "Mit @destellodogukan TikTok",
-      kpiViews30dLabel: "30-Tage IG-Aufrufe",
-      kpiViews30dSub: "+ 7,4 Mio. TikTok-Welle (ES)",
-      kpiEng30dLabel: "30-Tage IG-Interaktionen",
-      kpiEng30dSub: "Likes, Shares, Saves & Kommentare",
-      channelsEyebrow: "LIVE-KANALUBERSICHT",
-      channelsTitle: "Drei muttersprachliche Markte. Ohne Agentur-Reibung.",
-      channelsLead: "Alle Zahlen werden automatisch aus unserem taglichen Instagram-Snapshot geladen. Aufgefuhrt sind ausschliesslich aktive Verkaufskanale.",
-      demoEyebrow: "ZIELGRUPPEN-ANALYSE",
-      demoTitle: "Kaufkraftstarke erwachsene Zielgruppe",
-      demoLead: "Uber 96% unserer Follower sind Erwachsene ab 25 Jahren, gefiltert durch fundiertes Wissenschafts- und Natur-Storytelling.",
-      examplesEyebrow: "BEWIESENE PERFORMANCE",
-      examplesTitle: "Ausgewahlte Top-Beitrage",
-      examplesLead: "Direkte Links zu unseren erfolgreichsten organischen Reels und Karussells auf Deutsch, Spanisch und Englisch.",
-      filterAll: "Alle Markte",
-      whyEyebrow: "DER FACELESS-VORTEIL",
-      whyTitle: "Entwickelt fur Marken mit Anspruch an Tempo & Skalierung",
-      whyLead: "Redaktionelle Doku-Produktion vermeidet Termin- und Versandengpasse und liefert direkt einsetzbare Ad-Assets.",
-      verticalsLabel: "Passende Branchen:",
-      packagesEyebrow: "CASE-STUDY-ANKERPREISE",
-      packagesTitle: "Risikoarme Pakete fur den ersten Test",
-      packagesLead: "Starten Sie mit einem einzelnen Markt-Piloten oder gleichzeitig auf drei Kontinenten. Alle Pakete enthalten klare Nutzungsrechte.",
-      bufferBadge: "Make-Good-Garantie",
-      bufferTitle: "Risikofreier Performance-Buffer:",
-      bufferBody: "Falls eine Integration innerhalb von 30 Tagen unter unserem 10-Reel-Median liegt, liefern wir eine kostenlose Folge-Integration oder +30 Tage kostenlose Paid-Ad-Code-Verlangerung.",
-      physicalNoteTitle: "Hinweis zu physischen Produkten:",
-      physicalNoteBody: "Digital-first Workflow; physische Hardware oder Produkte werden nur bei DDP-Versand (Zoll vorab bezahlt) oder lokaler Distribution in der Turkei akzeptiert.",
-      turnaroundTitle: "3-Schritte-Ablauf",
+      heroCtaSecondary: "Pilot-Pakete ansehen",
+      founderTitle: "Gründer & Creative Director",
+      organicShort: "100% Organisch",
+      stripAudience: "Gesamtreichweite",
+      stripPeak: "Spitzenmonat",
+      stripMarkets: "Aktive Märkte",
+      kpi1Label: "Organische Gesamt-Community",
+      kpi2Label: "Monatliche Spitzenreichweite",
+      kpi2Sub: "Bis zu 13 Mio.+ Monats-Peak allein im DACH-Kanal",
+      kpi3Label: "Aktive Multi-Plattform-Aufrufe",
+      kpi4Label: "Kaufkräftige Zielgruppe (25+)",
+      kpi4Sub: "95,7% DACH Tier-1 · 65,1% USA/UK/CA/AU",
+      channelsEyebrow: "AKTIVE KANALE",
+      channelsTitle: "Vier aktive Kanäle. Drei starke Wirtschaftsräume.",
+      channelsLead: "Täglich automatisierte Synchronisation aus unseren offiziellen Instagram- und YouTube-Daten. Ein Briefing startet lokal im DACH-Raum oder gleichzeitig in allen drei Sprachen.",
+      analyticsEyebrow: "ZIELGRUPPEN-DATEN",
+      analyticsTitle: "Geografie, Wachstum & Demografie im Überblick",
+      analyticsLead: "Kurzvideo-Reichweite bewegt sich natürlich in Wellen. Wir zeigen transparent sowohl die aktuellen Live-Zahlen als auch die bewiesene Spitzenkapazität und Demografie.",
+      geoPanelTitle: "Geografische Verteilung nach Markt",
+      geoPanelSub: "Markt wählen, um Länderanteile zu prüfen",
+      demoChartTitle: "Alters- & Geschlechterprofil",
+      demoChartSub: "Kaufkräftige erwachsene Zielgruppe (25+)",
+      age25Short: "25+ Jahre",
+      reachChartTitle: "Virale Spitzenkapazität vs. Live-Volumen",
+      reachChartSub: "Bewiesener Monats-Peak je Markt im Vergleich zum aktuellen Volumen (in Millionen)",
+      peakNoteTag: "Peak 30 Mio.+ · Live-Sync",
+      ytChartTitle: "YouTube Shorts (EN) Wachstum",
+      showcaseEyebrow: "REDAKTIONELLE BEISPIELE",
+      showcaseTitle: "Storytelling mit hoher Haltedauer",
+      filterAll: "Alle Märkte",
+      val1Title: "Paid-Ads-fahig (Whitelisting & Spark Ads)",
+      val1Desc: "Jedes Paket enthält 30 Tage Paid-Usage-Rechte / Ad Code, damit Ihr Performance-Team starke Creatives direkt im Meta oder TikTok Ads Manager skalieren kann.",
+      val2Title: "Kein Agentur-Reibungsverlust in 3 Sprachen",
+      val2Desc: "Kein Koordinieren von drei Einzel-Creatorn. Ein freigegebenes Skript wird nativ auf Deutsch, Englisch und Spanisch in 4K-Qualitat umgesetzt.",
+      val3Title: "Ideal für Apps, SaaS, Digital- & globale Marken",
+      val3Desc: "Schnellste Umsetzung für Software, Apps, eSIM, VPN, Lernplattformen, Streaming und wissenschaftsnahe Marken ohne Versand- oder Zollverzögerung.",
+      packagesEyebrow: "KOOPERATIONSPAKETE",
+      packagesTitle: "Transparente Erstpartner-Pilotpreise",
+      packagesLead: "Entwickelt für risikofreies Testen. Starten Sie in einem Markt oder schalten Sie sofort alle drei Sprachen inklusive Werberechten frei.",
+      pkg1Tier: "Einzelmarkt-Test",
+      pkg1Name: "Einzelmarkt-Pilot",
+      pkg1Badge: "Erstpartner-Pilot",
+      pkg1MicroNote: "Einzelformat-Mikrotest oder 15s-Ad-Creative ab EUR 95 möglich.",
+      pkg1F1: "1 maßgeschneidertes 4K-Reel (DE, EN oder ES)",
+      pkg1F2: "Direkter Link-Story-Frame mit UTM-Tracking",
+      pkg1F3: "30 Tage Paid Usage / Spark Ads Code inklusive",
+      pkg1F4: "24h-Konzept-Storyboard vor Produktion",
+      pkg2Ribbon: "Beliebteste Wahl · 3 Märkte",
+      pkg2Tier: "Globaler Rollout",
+      pkg2Name: "Tri-Continental 3-in-1",
+      pkg2Badge: "Erste-3-Case-Study-Tarif",
+      pkg2MicroNote: "Alle 3 Sprachen + spanisches TikTok + englische YouTube Shorts Option.",
+      pkg2F1: "Native Ausspielung auf DE-, EN- & ES-Instagram",
+      pkg2F2: "Inklusive TikTok Spanien/LATAM (@destellodogukan)",
+      pkg2F3: "30 Tage Meta Partnership & Spark Ads Nutzungsrechte",
+      pkg2F4: "Vollständiger 7-Tage-Performance-Report",
+      pkg3Tier: "Performance-orientiert",
+      pkg3Name: "Hybrid-Basis + Umsatzbeteiligung",
+      pkg3Badge: "Garantierte Produktion",
+      pkg3Plus: "+ 15-20%",
+      pkg3MicroNote: "Optimal für Abo-Apps, SaaS, VPNs und eSIM-Anbieter mit starkem LTV.",
+      pkg3F1: "Fixe Produktionsbasis für 4K-Umsetzung",
+      pkg3F2: "Trackbarer Empfehlungslink oder Rabattcode",
+      pkg3F3: "Optional +30 Tage Paid Ad Code für Skalierung",
+      pkg3F4: "Keine rein unbezahlten Affiliate-Postings",
+      pkgCta: "Dieses Paket wählen",
+      guaranteeTitle: "Risikofreier Make-Good-Leistungspuffer",
+      guaranteeDesc: "Bleibt ein gesponsertes Video nach 30 Tagen unter unserem 10-Reel-Median, liefern wir ohne Zusatzkosten eine kostenfreie Folge-Integration oder +30 Tage kostenlosen Ad Code.",
+      payoutTitle: "Globale Zahlung & Rechnungsstellung",
+      payoutDesc: "Flexible Abrechnung per SEPA / Banküberweisung (IBAN), Wise, Payoneer oder Krypto (USDC/USDT). Vertrag und Rechnung auf Wunsch.",
+      shippingTitle: "Digital-First & Zollhinweis",
+      shippingDesc: "Digitale Produkte und Apps starten in 48-72 Stunden. Physische Produkte in die Türkei nur bei vollständiger Zollübernahme (DDP) oder lokalem Vertrieb.",
+      contactEyebrow: "DIREKTER KOOPERATIONSKONTAKT",
+      contactTitle: "Ihr 15-Sekunden-Konzept in 24 Stunden",
+      contactLead: "Nennen Sie uns Ihre Marke und den Zielmarkt. Sie erhalten einen konkreten 15-Sekunden-Story-Vorschlag - komplett unverbindlich.",
+      directEmailLabel: "Direkte Kooperations-E-Mail",
+      copyBtn: "Kopieren",
+      copiedBtn: "Kopiert",
       step1: "Konzept in 24h",
       step2: "Entwurfsfreigabe",
-      step3: "Multi-Sprach-Launch",
-      payoutTitle: "Flexible globale Zahlung",
-      payoutBody: "Flexible globale Zahlungen: SEPA / Uberweisung (IBAN), Wise, Payoneer oder Krypto (USDC/USDT). Vertrag & Rechnung inklusive.",
-      contactEyebrow: "1-KLICK-BRIEFING",
-      contactTitle: "Individuelles 15-Sekunden-Videokonzept in 24 Stunden",
-      contactLead: "Wahlen Sie unten Ihr Wunschpaket und Ihren Zielmarkt. Der Button offnet eine vorausgefullte E-Mail direkt an Dogukan Hakan.",
-      labelPackage: "Gewahltes Paket",
-      labelMarket: "Primarer Zielmarkt",
-      labelBrand: "Marke / Produktname (optional)",
-      brandPlaceholder: "z.B. NordVPN, EcoFlow, PetLab",
-      btnSendEmail: "Vorausgefullte E-Mail offnen",
-      btnCopyEmail: "E-Mail kopieren:",
-      copiedMsg: "dogukanhakann@gmail.com in die Zwischenablage kopiert.",
-      footerTag: "100% Organisches mehrsprachiges Wissenschafts- & Naturnetzwerk",
-      themeLight: "Hell",
-      themeDark: "Dunkel",
-      statFollowers: "Follower",
-      statViews30d: "30T Aufrufe",
-      statViewers30d: "30T Zuschauer",
-      statReach30d: "30T Reichweite",
-      statLikes30d: "30T Likes",
-      statShares30d: "30T Shares",
-      statSaves30d: "30T Saves",
-      visitIg: "Instagram-Profil",
-      visitTikTok: "TikTok-Profil",
-      watchExample: "Beitrag ansehen ->",
-      selectPackageBtn: "Paket auswahlen",
-      recommendedBadge: "Empfohlen / Beliebteste Wahl",
-      sourceLiveNote: "Live aus public_metrics.json synchronisiert",
-      sourceFallbackNote: "Aus integriertem Snapshot geladen",
-      pkgSelectOptions: {
-        pilot: "First-Partner Pilot: €120 / $129 (Mikro-Test ab €95)",
-        tricontinental: "Tri-Continental 3-in-1: €195 / $210 (Case-Study-Angebot)",
-        hybrid: "Hybrid Performance (€120 Basis + 15-20% Provision)"
-      },
-      benefits: [
-        { num: "01", title: "Kein Produktions-Engpass", body: "Keine Drehplane oder Lieferketten-Verzogerung. Sie erhalten in 24 Stunden ein passendes 15-Sekunden-Story-Konzept." },
-        { num: "02", title: "4K-Qualitat auf Studio-Niveau", body: "Dokumentarisches Pacing, klare Motion Graphics und prazises Voiceover fur maximale Wiedergabezeit." },
-        { num: "03", title: "Native 3-Sprachen-Lokalisierung", body: "Eigene Hooks fur Deutsch, Englisch und Spanisch - niemals mechanische Ubersetzung." },
-        { num: "04", title: "Bereit fur Paid Ads (Whitelisting)", body: "Saubere 9:16-Assets, sofort nutzbar fur Meta Partnership Ads und TikTok Spark Ads." }
-      ],
-      verticals: ["Digitale Produkte", "Mobile Apps", "SaaS & KI-Tools", "eSIM & Travel Tech", "Bildung & Sprachen", "Pet & Natur-Marken"],
-      packages: [
-        {
-          id: "pilot",
-          name: "Single-Market Pilot",
-          standardPrice: "Standard €250",
-          anchorLabel: "First-Partner Pilot",
-          price: "€120 ($129)",
-          microNote: "Single-Format-Mikrotest-Option ab €95 verfugbar",
-          recommended: false,
-          desc: "Ideal fur einen fokussierten Ersttest in einem kaufkraftstarken Markt (DE, EN oder ES).",
-          items: [
-            "1 massgeschneidertes 4K-Reel (DE, EN oder ES)",
-            "1 Link-Story (24 Stunden)",
-            "30 Tage Paid Usage / Spark Ads Code",
-            "Tracking-Link (UTM) & Performance-Auswertung"
-          ]
-        },
-        {
-          id: "tricontinental",
-          name: "Tri-Continental 3-in-1",
-          standardPrice: "Standard €550",
-          anchorLabel: "First-3 Case-Study-Angebot",
-          price: "€195 ($210)",
-          microNote: null,
-          recommended: true,
-          desc: "Gleichzeitiger nativer Launch in DE + EN + ES (IG + TikTok) inklusive Paid Usage Rights.",
-          items: [
-            "3 nativ lokalisierte 4K-Reels (DE + EN + ES)",
-            "Zusatzliche Verbreitung auf Spanisch-TikTok",
-            "30 Tage Paid Usage Rights / Spark Ads Code",
-            "Kompakter Cross-Market-Report"
-          ]
-        },
-        {
-          id: "hybrid",
-          name: "Hybrid Performance",
-          standardPrice: null,
-          anchorLabel: "Performance-Partnerschaft",
-          price: "€120 Basis + 15-20% Provision",
-          microNote: null,
-          recommended: false,
-          desc: "Garantierte Produktionsbasis + messbarer Rabatt-/Empfehlungscode fur Ihre Zielgruppe.",
-          items: [
-            "Garantierte Produktionsbasis (€120)",
-            "15-20% Provision uber Rabatt- oder Empfehlungscode",
-            "Eigener Promo-Code & Story-Link-Platzierung",
-            "Skalierungsoption auf weitere Sprachen"
-          ]
-        }
-      ],
-      channelsMeta: {
-        weltgeistdogukan: { langLabel: "DE - DACH Tier-1", role: "Deutschland, Osterreich & Schweiz - kaufkraftstarkes Kernpublikum" },
-        destellodogukan: { langLabel: "ES - IG + TikTok Dual Engine", role: "Spanien & Lateinamerika - virales Wissenschafts- & Entdeckernetzwerk" },
-        iamdogukanhakan: { langLabel: "EN - US / Anglo Core", role: "USA, Grossbritannien, Kanada & Australien" }
-      }
+      step3: "Multi-Markt-Launch",
+      formBrand: "Marke / Unternehmen",
+      formPackage: "Gewünschtes Paket",
+      formMarket: "Zielmarkt",
+      formGoal: "Kampagnenziel (Optional)",
+      formSubmit: "Vorausgefüllte E-Mail öffnen",
+      optGlobal: "Tri-Continental 3-in-1 (EUR 195 / $210)",
+      optPilot: "Einzelmarkt-Pilot (EUR 120 / $129)",
+      optHybrid: "Hybrid-Basis + Provision (EUR 120 + 15-20%)",
+      optCustom: "Individuelle Kampagne / Spec-Ad",
+      footerCopy: "100% Organisches Mehrsprachiges Wissenschafts- & Natur-Netzwerk",
+      watchLink: "Beitrag ansehen ->",
+      openProfile: "Profil öffnen",
+      followersLbl: "Follower",
+      subsLbl: "Abonnenten",
+      liveViewsLbl: "30T Aufrufe",
+      totalViewsLbl: "Gesamtaufrufe",
+      sharesLbl: "30T Shares",
+      videosLbl: "Videos",
+      femaleLbl: "Frauen",
+      maleLbl: "Männer",
+      ageCoreLbl: "Kernzielgruppe (25-54)",
+      ageTotalLbl: "Erwachsene gesamt (25+)",
+      peakDatasetLbl: "Monatliche Spitzenkapazität (Mio.)",
+      liveDatasetLbl: "Aktuelles Volumen (Mio.)"
     },
     es: {
-      brandSubtitle: "Red de Medios Multilingue",
+      brandSubtitle: "Estudio Multilingüe de Ciencia y Naturaleza",
       navChannels: "Canales",
-      navDemographics: "Audiencia",
-      navExamples: "Ejemplos",
+      navAnalytics: "Analítica",
+      navShowcase: "Ejemplos",
       navPackages: "Paquetes",
       navContact: "Contacto",
-      navCta: "Pedir Concepto",
-      livePrefix: "Datos en vivo",
-      organicBadge: "100% Crecimiento Organico - Cero Bots",
-      pipelineBadge: "DE + EN + ES + TikTok",
-      heroTitle: "Narrativa Cientifica y de Naturaleza Multilingue - 3 Continentes, 1 Flujo",
-      heroLead: "Reels editoriales, carruseles y videos de TikTok de alta retencion disenados para adultos que piensan (96%+ mayores de 25 anos). Un solo brief lanza de forma nativa en DACH, EE.UU. y Espana/LATAM.",
-      heroCtaPrimary: "Solicitar Concepto de 15 Segundos",
+      navCta: "Solicitar Piloto",
+      organicTag: "Red Editorial 100% Orgánica",
+      heroTitle: "La curiosidad cruza fronteras. <em>Tu marca también puede.</em>",
+      heroLead: "Una sola produccion documental en 4K dirigida a adultos con poder adquisitivo (96%+ mayores de 25) de forma nativa en alemán, inglés y español en Instagram, TikTok y YouTube Shorts.",
+      chipDach: "DACH Tier-1",
+      chipAnglo: "EE.UU. y Anglo",
+      chipEs: "España y LATAM",
+      heroCtaPrimary: "Pedir Concepto de 15 Segundos",
       heroCtaSecondary: "Ver Paquetes Iniciales",
-      kpiIgFollowersLabel: "Seguidores Activos IG",
-      kpiIgFollowersSub: "3 canales activos en IG (100% organico)",
-      kpiCombinedLabel: "Combinado con TikTok",
-      kpiCombinedSub: "Incluye @destellodogukan TikTok",
-      kpiViews30dLabel: "Vistas IG (30 dias)",
-      kpiViews30dSub: "+ 7.4M ola viral en TikTok (ES)",
-      kpiEng30dLabel: "Interacciones IG (30 dias)",
-      kpiEng30dSub: "Me gusta, compartidos, guardados y comentarios",
-      channelsEyebrow: "CANALES EN VIVO",
-      channelsTitle: "Tres Mercados Nativos. Cero Friccion.",
-      channelsLead: "Las metricas se actualizan automaticamente desde nuestro repositorio diario de Instagram. Solo se muestran canales activos.",
-      demoEyebrow: "INTELIGENCIA DE AUDIENCIA",
-      demoTitle: "Publico Adulto con Capacidad de Compra",
-      demoLead: "Mas del 96% de nuestra audiencia tiene 25 anos o mas, atraida por divulgacion cientifica y documental de alta calidad.",
-      examplesEyebrow: "RENDIMIENTO COMPROBADO",
-      examplesTitle: "Contenido Destacado",
-      examplesLead: "Enlaces directos a nuestros Reels y carruseles organicos con mayor rendimiento en aleman, espanol e ingles.",
+      founderTitle: "Fundador y Director Creativo",
+      organicShort: "100% Orgánico",
+      stripAudience: "Audiencia Total",
+      stripPeak: "Pico Mensual",
+      stripMarkets: "Mercados Activos",
+      kpi1Label: "Audiencia Orgánica Total",
+      kpi2Label: "Alcance Mensual Pico",
+      kpi2Sub: "Hasta 13M+ en un solo mes en el canal alemán DACH",
+      kpi3Label: "Volumen Multiplataforma Activo",
+      kpi4Label: "Publico Adulto (25+)",
+      kpi4Sub: "95,7% DACH Tier-1 · 65,1% EE.UU./UK/CA/AU",
+      channelsEyebrow: "CANALES ACTIVOS",
+      channelsTitle: "Cuatro Canales Activos. Tres Grandes Economias.",
+      channelsLead: "Sincronizacion automatica diaria desde nuestros canales oficiales de Instagram y YouTube. Un solo brief puede lanzarse en un mercado o en los tres idiomas a la vez.",
+      analyticsEyebrow: "INTELIGENCIA DE AUDIENCIA",
+      analyticsTitle: "Geografía, Crecimiento y Demografía Real",
+      analyticsLead: "El video corto avanza en olas virales. Mostramos con total transparencia tanto los datos vivos actuales como nuestra capacidad pico demostrada y demografía adulta.",
+      geoPanelTitle: "Distribución Geográfica por Mercado",
+      geoPanelSub: "Selecciona un mercado para ver los paises",
+      demoChartTitle: "Perfil de Edad y Género",
+      demoChartSub: "Audiencia adulta con alto poder de compra (25+)",
+      age25Short: "Mayores de 25",
+      reachChartTitle: "Capacidad Viral Pico vs. Volumen Vivo",
+      reachChartSub: "Alcance mensual pico demostrado frente al volumen activo (en millones)",
+      peakNoteTag: "Pico 30M+ · Datos Vivos",
+      ytChartTitle: "Crecimiento en YouTube Shorts (EN)",
+      showcaseEyebrow: "CASOS EDITORIALES",
+      showcaseTitle: "Narrativa de Alta Retención para Marcas",
       filterAll: "Todos",
-      whyEyebrow: "VENTAJA EDITORIAL FACELESS",
-      whyTitle: "Disenado para Marcas que Buscan Velocidad y Escala",
-      whyLead: "La produccion documental elimina cuellos de botella de grabacion y entrega piezas limpias listas para anuncios.",
-      verticalsLabel: "Sectores Ideales:",
-      packagesEyebrow: "PRECIOS ANCLA CASE-STUDY",
-      packagesTitle: "Paquetes Iniciales de Baja Friccion",
-      packagesLead: "Empieza con un piloto en un mercado o lanza simultaneamente en tres continentes. Todos los paquetes incluyen derechos de uso.",
-      bufferBadge: "Garantia Make-Good",
-      bufferTitle: "Garantia de Rendimiento Sin Riesgo:",
-      bufferBody: "Si una integracion rinde por debajo de nuestra mediana de 10 Reels en 30 dias, entregamos una integracion de seguimiento gratuita o +30 dias de extension gratuita del codigo Paid Ad.",
-      physicalNoteTitle: "Nota sobre productos fisicos:",
-      physicalNoteBody: "Flujo digital prioritario; hardware o productos fisicos solo se aceptan con envio DDP (impuestos pagados) o distribucion local en Turquia.",
-      turnaroundTitle: "Entrega en 3 Pasos",
+      val1Title: "Listo para Paid Ads (Whitelisting y Spark Ads)",
+      val1Desc: "Cada paquete incluye 30 días de derechos de uso publicitario / Ad Code para que tu equipo escale creativos ganadores en Meta y TikTok Ads Manager.",
+      val2Title: "Sin Friccion de Agencia en 3 Idiomas",
+      val2Desc: "Sin coordinar tres creadores distintos. Un guión aprobado se adapta de forma nativa a alemán, inglés y español con produccion 4K.",
+      val3Title: "Diseñado para Apps, SaaS y Marcas Digitales",
+      val3Desc: "Lanzamiento en 48-72 horas para software, apps moviles, eSIM, VPN, educacion, streaming y marcas globales sin retrasos de envio.",
+      packagesEyebrow: "PAQUETES DE COLABORACION",
+      packagesTitle: "Tarifas Transparentes para Primeros Socios",
+      packagesLead: "Pensado para eliminar el riesgo inicial. Prueba en un solo mercado o despliega en los tres idiomas con derechos de uso publicitario incluidos.",
+      pkg1Tier: "Prueba en 1 Mercado",
+      pkg1Name: "Piloto de Un Mercado",
+      pkg1Badge: "Tarifa Piloto",
+      pkg1MicroNote: "Micro-prueba de formato único o creativo de 15s desde EUR 95.",
+      pkg1F1: "1 Reel editorial 4K a medida (DE, EN o ES)",
+      pkg1F2: "Story con enlace directo y seguimiento UTM",
+      pkg1F3: "30 días de código Spark Ads / Paid Usage incluido",
+      pkg1F4: "Storyboard de concepto en 24h antes de producir",
+      pkg2Ribbon: "Más Popular · 3 Mercados",
+      pkg2Tier: "Lanzamiento Global",
+      pkg2Name: "Tri-Continental 3 en 1",
+      pkg2Badge: "Tarifa Primeros 3 Casos",
+      pkg2MicroNote: "Los 3 idiomas + TikTok en español + opcion YouTube Shorts EN en un brief.",
+      pkg2F1: "Lanzamiento nativo en Instagram DE, EN y ES",
+      pkg2F2: "Incluye publicacion doble en TikTok (@destellodogukan)",
+      pkg2F3: "30 días de derechos Meta Partnership y Spark Ads",
+      pkg2F4: "Informe completo de rendimiento a los 7 días",
+      pkg3Tier: "Alineado a Resultados",
+      pkg3Name: "Híbrido Base + Comisión",
+      pkg3Badge: "Producción Garantizada",
+      pkg3Plus: "+ 15-20%",
+      pkg3MicroNote: "Ideal para apps de suscripcion, SaaS, VPN y eSIM con alto LTV.",
+      pkg3F1: "Tarifa base fija para cubrir la produccion 4K",
+      pkg3F2: "Enlace medible o código de descuento exclusivo",
+      pkg3F3: "Opcional +30 días de Ad Code para escalar ventas",
+      pkg3F4: "Sin publicaciones puramente gratuitas de afiliado",
+      pkgCta: "Elegir Este Paquete",
+      guaranteeTitle: "Garantía Make-Good Sin Riesgo",
+      guaranteeDesc: "Si una integracion queda por debajo de nuestra mediana de los ultimos 10 Reels en 30 días, incluimos una segunda integracion o +30 días extra de Ad Code sin costo adicional.",
+      payoutTitle: "Pagos Globales y Facturación",
+      payoutDesc: "Cobros flexibles por SEPA / Transferencia (IBAN), Wise, Payoneer o Cripto (USDC/USDT). Acuerdo y factura disponibles bajo solicitud.",
+      shippingTitle: "Prioridad Digital y Política de Aduanas",
+      shippingDesc: "Apps y servicios digitales se lanzan en 48-72h. Productos físicos hacia Türkiye solo con aduanas pagadas por la marca (DDP) o distribución local.",
+      contactEyebrow: "MESA DIRECTA DE ALIANZAS",
+      contactTitle: "Recibe un Concepto de 15s en 24 Horas",
+      contactLead: "Cuéntanos sobre tu marca y mercado objetivo. Te enviaremos una propuesta narrativa de 15 segundos sin compromiso.",
+      directEmailLabel: "Correo Directo de Alianzas",
+      copyBtn: "Copiar",
+      copiedBtn: "Copiado",
       step1: "Concepto en 24h",
-      step2: "Aprobacion de Borrador",
-      step3: "Lanzamiento Multilingue",
-      payoutTitle: "Pagos Globales Flexibles",
-      payoutBody: "Pagos globales flexibles: SEPA / Transferencia (IBAN), Wise, Payoneer o Cripto (USDC/USDT). Contrato y factura incluidos.",
-      contactEyebrow: "BRIEF EN UN CLIC",
-      contactTitle: "Recibe un Concepto Visual de 15 Segundos en 24 Horas",
-      contactLead: "Elige tu paquete y mercado objetivo. El boton abrira un correo prellenado directamente para Dogukan Hakan.",
-      labelPackage: "Paquete Seleccionado",
-      labelMarket: "Mercado Principal",
-      labelBrand: "Marca / Producto (opcional)",
-      brandPlaceholder: "ej. NordVPN, EcoFlow, PetLab",
-      btnSendEmail: "Abrir Correo Prellenado",
-      btnCopyEmail: "Copiar correo:",
-      copiedMsg: "dogukanhakann@gmail.com copiado al portapapeles.",
-      footerTag: "Red Multilingue 100% Organica de Ciencia y Naturaleza",
-      themeLight: "Claro",
-      themeDark: "Oscuro",
-      statFollowers: "Seguidores",
-      statViews30d: "Vistas 30d",
-      statViewers30d: "Espectadores 30d",
-      statReach30d: "Alcance 30d",
-      statLikes30d: "Me gusta 30d",
-      statShares30d: "Compartidos 30d",
-      statSaves30d: "Guardados 30d",
-      visitIg: "Perfil Instagram",
-      visitTikTok: "Perfil TikTok",
-      watchExample: "Ver publicacion ->",
-      selectPackageBtn: "Elegir Paquete",
-      recommendedBadge: "Recomendado / Mas Popular",
-      sourceLiveNote: "Sincronizado en vivo desde public_metrics.json",
-      sourceFallbackNote: "Cargado desde respaldo interno",
-      pkgSelectOptions: {
-        pilot: "First-Partner Pilot: €120 / $129 (micro-prueba desde €95)",
-        tricontinental: "Tri-Continental 3-in-1: €195 / $210 (Oferta Case-Study)",
-        hybrid: "Hybrid Performance (€120 base + 15-20% comision)"
-      },
-      benefits: [
-        { num: "01", title: "Cero Cuellos de Botella", body: "Sin retrasos logisticos ni agendas complejas. Entregamos un guion visual de 15 segundos en 24 horas." },
-        { num: "02", title: "Visuales 4K de Nivel Estudio", body: "Ritmo documental, graficos limpios y locucion nativa pensados para maximizar la retencion." },
-        { num: "03", title: "Localizacion Nativa en 3 Idiomas", body: "Ganchos adaptados culturalmente para aleman, ingles y espanol - nunca traducciones literales." },
-        { num: "04", title: "Listo para Paid Ads (Spark Ads)", body: "Piezas verticales 9:16 listas para Meta Partnership Ads y TikTok Spark Ads desde el primer dia." }
-      ],
-      verticals: ["Productos Digitales", "Apps Moviles", "SaaS e IA", "eSIM y Viajes", "Educacion e Idiomas", "Mascotas y Naturaleza"],
-      packages: [
-        {
-          id: "pilot",
-          name: "Single-Market Pilot",
-          standardPrice: "Estandar €250",
-          anchorLabel: "First-Partner Pilot",
-          price: "€120 ($129)",
-          microNote: "Opcion de micro-prueba de formato unico disponible desde €95",
-          recommended: false,
-          desc: "Prueba de bajo riesgo en un solo mercado clave (DE, EN o ES).",
-          items: [
-            "1 Reel editorial 4K a medida (DE, EN o ES)",
-            "1 Story con enlace (24h)",
-            "Codigo de Paid Usage / Spark Ads por 30 dias",
-            "Enlace UTM rastreado y resumen de metricas"
-          ]
-        },
-        {
-          id: "tricontinental",
-          name: "Tri-Continental 3-in-1",
-          standardPrice: "Estandar €550",
-          anchorLabel: "Oferta First-3 Case-Study",
-          price: "€195 ($210)",
-          microNote: null,
-          recommended: true,
-          desc: "Lanzamiento simultaneo y nativo en DE + EN + ES (IG + TikTok) con derechos de pauta.",
-          items: [
-            "3 Reels 4K localizados nativamente (DE + EN + ES)",
-            "Publicacion dual en TikTok en espanol",
-            "Derechos de Paid Usage / Spark Ads por 30 dias",
-            "Resumen unificado de rendimiento multimercado"
-          ]
-        },
-        {
-          id: "hybrid",
-          name: "Hybrid Performance",
-          standardPrice: null,
-          anchorLabel: "Alineacion por Resultados",
-          price: "€120 base + 15-20% comision",
-          microNote: null,
-          recommended: false,
-          desc: "Base de produccion garantizada + codigo de descuento/referido rastreado.",
-          items: [
-            "Base de produccion garantizada (€120)",
-            "15-20% de comision rastreada por descuento o referido",
-            "Codigo promocional y enlace en Story",
-            "Opcion de escalar el gancho ganador a mas idiomas"
-          ]
-        }
-      ],
-      channelsMeta: {
-        weltgeistdogukan: { langLabel: "DE - DACH Tier-1", role: "Alemania, Austria y Suiza - audiencia de alto poder adquisitivo" },
-        destellodogukan: { langLabel: "ES - IG + TikTok Dual Engine", role: "Espana y Latinoamerica - motor viral de ciencia y descubrimiento" },
-        iamdogukanhakan: { langLabel: "EN - US / Anglo Core", role: "Estados Unidos, Reino Unido, Canada y Australia" }
-      }
+      step2: "Aprobación",
+      step3: "Lanzamiento",
+      formBrand: "Marca / Empresa",
+      formPackage: "Paquete Preferido",
+      formMarket: "Mercado Objetivo",
+      formGoal: "Objetivo de Campaña (Opcional)",
+      formSubmit: "Abrir Correo Prellenado",
+      optGlobal: "Tri-Continental 3 en 1 (EUR 195 / $210)",
+      optPilot: "Piloto de Un Mercado (EUR 120 / $129)",
+      optHybrid: "Híbrido Base + Comisión (EUR 120 + 15-20%)",
+      optCustom: "Campaña a Medida / Spec-Ad",
+      footerCopy: "Red Multilingüe 100% Orgánica de Ciencia y Naturaleza",
+      watchLink: "Ver video ->",
+      openProfile: "Abrir perfil",
+      followersLbl: "Seguidores",
+      subsLbl: "Suscriptores",
+      liveViewsLbl: "Vistas 30d",
+      totalViewsLbl: "Vistas Totales",
+      sharesLbl: "Compartidos 30d",
+      videosLbl: "Videos",
+      femaleLbl: "Mujeres",
+      maleLbl: "Hombres",
+      ageCoreLbl: "Compradores (25-54)",
+      ageTotalLbl: "Adultos totales (25+)",
+      peakDatasetLbl: "Capacidad Pico Mensual (M)",
+      liveDatasetLbl: "Volumen Activo Actual (M)"
     }
   };
 
-  function track(eventName, props) {
-    try {
-      const key = window.MEDIA_KIT_POSTHOG_KEY;
-      if (!key) return;
-      const host = (window.MEDIA_KIT_POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/$/, "");
-      const payload = {
-        api_key: key,
-        event: eventName,
-        distinct_id: "media_kit_visitor",
-        properties: Object.assign({
-          lang: state.lang,
-          theme: state.theme,
-          page_url: window.location.href
-        }, props || {})
-      };
-      fetch(host + "/capture/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        keepalive: true
-      }).catch(function () {});
-    } catch (_) {}
+  let state = {
+    lang: "en",
+    market: "de",
+    filter: "all",
+    data: null,
+    charts: {}
+  };
+
+  function fmtNum(n) {
+    if (n === null || n === undefined || Number.isNaN(Number(n))) return "-";
+    return new Intl.NumberFormat("en-US").format(Math.round(Number(n)));
   }
 
-  function formatCompact(num) {
-    if (num === null || num === undefined || Number.isNaN(Number(num))) return "-";
-    const n = Number(num);
-    if (n >= 1000000) return (n / 1000000).toFixed(2).replace(/\.?0+$/, "") + "M";
-    if (n >= 10000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
-    return n.toLocaleString("en-US");
+  function fmtCompact(n) {
+    if (n === null || n === undefined || Number.isNaN(Number(n))) return "-";
+    const v = Number(n);
+    if (v >= 1000000) return (v / 1000000).toFixed(2).replace(/\.00$/, "") + "M";
+    if (v >= 1000) return (v / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+    return String(Math.round(v));
   }
 
-  function formatExact(num) {
-    if (num === null || num === undefined || Number.isNaN(Number(num))) return "-";
-    return Number(num).toLocaleString("en-US");
+  function flagHtml(code) {
+    return `<span class="flag-slot" aria-hidden="true">${FLAGS[code] || ""}</span>`;
   }
 
-  function getViews30d(acc) {
-    if (!acc) return null;
-    if (acc.icerik_goruntulenme_30g !== undefined && acc.icerik_goruntulenme_30g !== null) {
-      return Number(acc.icerik_goruntulenme_30g);
-    }
-    if (acc.goruntulenme_30g !== undefined && acc.goruntulenme_30g !== null) {
-      return Number(acc.goruntulenme_30g);
-    }
-    return null;
+  function hydrateStaticFlags() {
+    document.querySelectorAll(".flag-slot[data-flag]").forEach((el) => {
+      const code = el.getAttribute("data-flag");
+      if (FLAGS[code]) el.innerHTML = FLAGS[code];
+    });
   }
 
-  function readQueryLang() {
+  function detectLang() {
     const params = new URLSearchParams(window.location.search);
-    const q = (params.get("lang") || "").toLowerCase().trim();
-    if (q === "de" || q === "en" || q === "es") return q;
-    return null;
+    const q = (params.get("lang") || "").toLowerCase();
+    if (I18N[q]) return q;
+    const saved = localStorage.getItem("dh_kit_lang");
+    if (I18N[saved]) return saved;
+    return "en";
   }
 
   function applyTheme(theme) {
-    state.theme = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", state.theme);
-    try {
-      localStorage.setItem("mk_theme", state.theme);
-    } catch (_) {}
-    updateThemeButton();
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("dh_kit_theme", theme);
+    if (state.data) renderCharts();
   }
 
-  function updateThemeButton() {
-    const t = I18N[state.lang];
-    const iconEl = document.getElementById("themeIcon");
-    const labelEl = document.getElementById("themeLabel");
-    if (!iconEl || !labelEl) return;
-    if (state.theme === "dark") {
-      iconEl.innerHTML = "&#9788;";
-      labelEl.textContent = t.themeLight;
-    } else {
-      iconEl.innerHTML = "&#9790;";
-      labelEl.textContent = t.themeDark;
-    }
-  }
-
-  function applyLang(lang, updateUrl) {
-    if (!I18N[lang]) lang = "en";
-    state.lang = lang;
-    document.documentElement.lang = lang;
-    try {
-      localStorage.setItem("mk_lang", lang);
-    } catch (_) {}
-
-    if (updateUrl) {
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", lang);
-        window.history.replaceState({}, "", url.toString());
-      } catch (_) {}
-    }
-
-    document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-    });
-
-    const t = I18N[lang];
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      const key = el.getAttribute("data-i18n");
-      if (t[key]) {
-        el.textContent = t[key];
-      }
-    });
-
-    const brandInput = document.getElementById("brandInput");
-    if (brandInput) brandInput.placeholder = t.brandPlaceholder;
-
-    const pkgSelect = document.getElementById("pkgSelect");
-    if (pkgSelect && t.pkgSelectOptions) {
-      Array.prototype.forEach.call(pkgSelect.options, function (opt) {
-        if (t.pkgSelectOptions[opt.value]) {
-          opt.textContent = t.pkgSelectOptions[opt.value];
-        }
+  function initTheme() {
+    const saved = localStorage.getItem("dh_kit_theme");
+    applyTheme(saved === "light" ? "light" : "dark");
+    const btn = document.getElementById("themeToggle");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
       });
     }
-
-    updateThemeButton();
-    renderAll();
-    updateMailto();
   }
 
-  async function tryFetchJson(urls) {
-    for (let i = 0; i < urls.length; i++) {
-      try {
-        const res = await fetch(urls[i], { cache: "no-store" });
-        if (res.ok) {
-          return { data: await res.json(), url: urls[i] };
-        }
-      } catch (_) {}
-    }
-    return null;
-  }
-
-  async function loadLiveData() {
-    const liveRes = await tryFetchJson([PUBLIC_METRICS_URL]);
-    if (liveRes && liveRes.data) {
-      const d = liveRes.data;
-      state.son = {
-        tarih: (d.summary && d.summary.tarih) || d.generated_at || "2026-11-27",
-        instagram: d.instagram || {},
-        threads: d.threads || {}
-      };
-      state.deep = d;
-      state.dataOrigin = "live";
-      renderAll();
-      return;
-    }
-
-    const fallbackRes = await tryFetchJson(["./media_kit_fallback.json"]);
-    const fallback = fallbackRes ? fallbackRes.data : {};
-    state.son = fallback.son_fallback || {};
-    state.deep = fallback;
-    state.dataOrigin = "fallback";
-    renderAll();
-  }
-
-  function getActiveAccounts() {
-    const ig = (state.son && state.son.instagram) || {};
-    const keys = ["weltgeistdogukan", "destellodogukan", "iamdogukanhakan"];
-    return keys.map(function (handle) {
-      return { handle: handle, data: ig[handle] || {} };
+  function applyTranslations() {
+    const dict = I18N[state.lang] || I18N.en;
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll(".lang-pill").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-lang") === state.lang);
     });
   }
 
-  function renderKpis() {
-    const t = I18N[state.lang];
-    const accounts = getActiveAccounts();
-    const tiktok = state.deep && state.deep.tiktok && state.deep.tiktok.destellodogukan;
+  function getYouTubeEn(data) {
+    const yt = (data && data.youtube && data.youtube.iamdogukanhakan) || {};
+    return {
+      handle: yt.handle || "@iamdogukanhakan",
+      url: yt.url || "https://www.youtube.com/@iamdogukanhakan",
+      subscribers: Number(yt.subscribers || 4910),
+      total_views: Number(yt.total_views || 2489242),
+      videos: Number(yt.videos || 342),
+      views_30d: Number(yt.views_30d || 39685),
+      subs_gained_30d: Number(yt.subs_gained_30d || 80),
+      daily_30d: Array.isArray(yt.daily_30d) && yt.daily_30d.length ? yt.daily_30d : [
+        { date: "10-28", views: 2450575 },
+        { date: "11-02", views: 2451867 },
+        { date: "11-07", views: 2453114 },
+        { date: "11-11", views: 2463300 },
+        { date: "11-15", views: 2469882 },
+        { date: "11-19", views: 2472476 },
+        { date: "11-23", views: 2478025 },
+        { date: "11-27", views: 2489242 }
+      ]
+    };
+  }
 
-    let igFollowers = 0;
-    let views30d = 0;
-    let interactions30d = 0;
+  function renderSummary() {
+    const d = state.data;
+    const ig = d.instagram || {};
+    const tt = (d.tiktok && d.tiktok.destellodogukan) || { takipci: 9500, goruntulenme_dalga: 7400000 };
+    const yt = getYouTubeEn(d);
+    const peaks = d.peak_benchmarks || { network_monthly_peak: 30000000, de_monthly_peak: 13000000 };
 
-    accounts.forEach(function (item) {
-      const a = item.data;
-      igFollowers += Number(a.takipci || 0);
-      views30d += Number(getViews30d(a) || 0);
-      interactions30d += Number(a.begeni_30g || 0) + Number(a.yorum_30g || 0) + Number(a.paylasim_30g || 0) + Number(a.kaydetme_30g || 0);
-    });
+    const igFollowers = (ig.weltgeistdogukan?.takipci || 0) + (ig.destellodogukan?.takipci || 0) + (ig.iamdogukanhakan?.takipci || 0);
+    const combined = igFollowers + (tt.takipci || 0) + yt.subscribers;
+    const igViews30 = (ig.weltgeistdogukan?.icerik_goruntulenme_30g || 0) + (ig.destellodogukan?.icerik_goruntulenme_30g || 0) + (ig.iamdogukanhakan?.icerik_goruntulenme_30g || 0);
+    const footprint = igViews30 + (tt.goruntulenme_dalga || 0) + yt.total_views;
 
-    const combined = igFollowers + Number((tiktok && tiktok.takipci) || 0);
-    const dateStr = (state.son && state.son.tarih) || (state.deep && state.deep.generated_at) || "2026-11-27";
+    const dateStr = d.summary?.tarih || d.generated_at || "2026-11-27";
+    document.getElementById("liveDateStamp").textContent = `Live Sync: ${dateStr}`;
+    document.getElementById("heroStripAudience").textContent = `${fmtCompact(combined)}+`;
+    document.getElementById("heroStripPeak").textContent = `${fmtCompact(peaks.network_monthly_peak)}+`;
+    document.getElementById("kpiCombined").textContent = fmtNum(combined);
+    document.getElementById("kpiCombinedFoot").textContent = `IG ${fmtCompact(igFollowers)} · TikTok ${fmtCompact(tt.takipci)} · YouTube EN ${fmtCompact(yt.subscribers)}`;
+    document.getElementById("kpiPeak").textContent = `${fmtCompact(peaks.network_monthly_peak)}+`;
+    document.getElementById("kpiFootprint").textContent = `${fmtCompact(footprint)}+`;
+    document.getElementById("kpiFootprintFoot").textContent = `Live 30d IG ${fmtCompact(igViews30)} · TikTok ${fmtCompact(tt.goruntulenme_dalga)} · YT EN ${fmtCompact(yt.total_views)}`;
 
-    document.getElementById("liveDateBadge").textContent = t.livePrefix + ": " + dateStr;
-    document.getElementById("kpiIgFollowers").textContent = formatExact(igFollowers);
-    document.getElementById("kpiCombinedFollowers").textContent = formatCompact(combined) + "+";
-    document.getElementById("kpiViews30d").textContent = formatCompact(views30d) + "+";
-    document.getElementById("kpiEng30d").textContent = formatCompact(interactions30d) + "+";
+    const ytSubEl = document.getElementById("ytChartSub");
+    if (ytSubEl) {
+      ytSubEl.textContent = `${fmtNum(yt.subscribers)} subs · ${fmtCompact(yt.total_views)} lifetime views · +${fmtCompact(yt.views_30d)} last 30d`;
+    }
 
-    const noteEl = document.getElementById("dataSourceNote");
-    if (noteEl) {
-      noteEl.textContent = (state.dataOrigin === "live" ? t.sourceLiveNote : t.sourceFallbackNote) + " (" + dateStr + ").";
+    const foot = document.getElementById("dataFootnote");
+    if (foot) {
+      foot.textContent = `Official live snapshot (${dateStr}) · Automated daily sync across Instagram & YouTube.`;
     }
   }
 
   function renderChannels() {
-    const t = I18N[state.lang];
     const grid = document.getElementById("channelGrid");
     if (!grid) return;
-    const accounts = getActiveAccounts();
-    const tiktok = state.deep && state.deep.tiktok && state.deep.tiktok.destellodogukan;
+    const d = state.data;
+    const dict = I18N[state.lang] || I18N.en;
+    const de = d.instagram?.weltgeistdogukan || {};
+    const es = d.instagram?.destellodogukan || {};
+    const en = d.instagram?.iamdogukanhakan || {};
+    const tt = d.tiktok?.destellodogukan || { takipci: 9500, goruntulenme_dalga: 7400000, paylasim: 51000, url: "https://www.tiktok.com/@destellodogukan" };
+    const yt = getYouTubeEn(d);
 
-    grid.innerHTML = accounts.map(function (item) {
-      const h = item.handle;
-      const a = item.data;
-      const meta = t.channelsMeta[h] || { langLabel: h, role: "" };
-      const views = getViews30d(a);
-
-      let extraStats = "";
-      if (a.izleyici_30g !== undefined && a.izleyici_30g !== null) {
-        extraStats += '<div class="stat-box"><span>' + t.statViewers30d + "</span><strong>" + formatCompact(a.izleyici_30g) + "</strong></div>";
+    const cards = [
+      {
+        accent: "var(--accent-de)",
+        flags: ["DE", "AT", "CH"],
+        platform: "Instagram · German DACH",
+        handle: "@weltgeistdogukan",
+        market: "95.7% DACH (Germany 82.3%, Austria 8.0%, Switzerland 5.4%)",
+        url: "https://www.instagram.com/weltgeistdogukan/",
+        m1: [fmtNum(de.takipci), dict.followersLbl],
+        m2: [fmtCompact(de.icerik_goruntulenme_30g), dict.liveViewsLbl],
+        m3: [fmtCompact(de.paylasim_30g), dict.sharesLbl],
+        footLeft: "97% aged 25+ · 63.9% female",
+        footRight: "Peak: 13M+ / mo"
+      },
+      {
+        accent: "var(--accent-es)",
+        flags: ["ES", "MX", "AR", "CO"],
+        platform: "Instagram + TikTok · Spanish Dual Engine",
+        handle: "@destellodogukan",
+        market: "Spain & Latin America dual-platform drop (IG + TikTok)",
+        url: "https://www.instagram.com/destellodogukan/",
+        m1: [fmtNum((es.takipci || 0) + (tt.takipci || 0)), `${dict.followersLbl} (IG+TT)`],
+        m2: [fmtCompact(tt.goruntulenme_dalga), "TikTok Wave"],
+        m3: [fmtCompact((es.paylasim_30g || 0) + (tt.paylasim || 0)), "Shares"],
+        footLeft: `IG ${fmtCompact(es.takipci)} + TikTok ${fmtCompact(tt.takipci)} (95% FYP)`,
+        footRight: "Dual-Platform Drop"
+      },
+      {
+        accent: "var(--accent-en)",
+        flags: ["US", "GB", "CA", "AU"],
+        platform: "Instagram · US & Anglo Core",
+        handle: "@iamdogukanhakan",
+        market: "51.4% Direct US · 65.1% Anglo Tier-1 (US, UK, CA, AU)",
+        url: "https://www.instagram.com/iamdogukanhakan/",
+        m1: [fmtNum(en.takipci), dict.followersLbl],
+        m2: [fmtCompact(en.icerik_goruntulenme_30g), dict.liveViewsLbl],
+        m3: [fmtCompact(en.paylasim_30g), dict.sharesLbl],
+        footLeft: "96.8% aged 25+ · 66.7K engaged accounts",
+        footRight: "51.4% Direct USA"
+      },
+      {
+        accent: "var(--accent-yt)",
+        flags: ["US", "GB"],
+        platform: "YouTube Shorts · English Growth Hub",
+        handle: yt.handle,
+        market: "High-intent English Shorts library · Fast subscriber momentum",
+        url: yt.url,
+        m1: [fmtNum(yt.subscribers), dict.subsLbl],
+        m2: [fmtCompact(yt.total_views), dict.totalViewsLbl],
+        m3: [fmtNum(yt.videos), dict.videosLbl],
+        footLeft: `+${fmtCompact(yt.views_30d)} views & +${yt.subs_gained_30d} subs (30d)`,
+        footRight: "Live YouTube Sync"
       }
-      if (a.erisim_30g !== undefined && a.erisim_30g !== null) {
-        extraStats += '<div class="stat-box"><span>' + t.statReach30d + "</span><strong>" + formatCompact(a.erisim_30g) + "</strong></div>";
-      }
+    ];
 
-      let tiktokBlock = "";
-      let tiktokLink = "";
-      if (h === "destellodogukan" && tiktok) {
-        tiktokBlock =
-          '<div class="tiktok-addon">' +
-          "<strong>TikTok Dual Engine (" + formatCompact(tiktok.takipci) + " Followers)</strong>" +
-          formatCompact(tiktok.goruntulenme_dalga) + "+ Views | " +
-          formatCompact(tiktok.begeni) + " Likes | " +
-          formatCompact(tiktok.paylasim) + " Shares | " +
-          tiktok.fyp_oran + "% FYP Organic" +
-          "</div>";
-        tiktokLink = '<a class="channel-link" href="' + tiktok.url + '" target="_blank" rel="noopener noreferrer">' + t.visitTikTok + " -></a>";
-      }
-
-      return (
-        '<article class="channel-card">' +
-        '  <div class="channel-top">' +
-        '    <div>' +
-        '      <h3 class="channel-handle">@' + h + "</h3>" +
-        '      <p class="channel-role">' + meta.role + "</p>" +
-        "    </div>" +
-        '    <span class="channel-lang-pill">' + meta.langLabel + "</span>" +
-        "  </div>" +
-        '  <div class="channel-stats">' +
-        '    <div class="stat-box"><span>' + t.statFollowers + "</span><strong>" + formatExact(a.takipci) + "</strong></div>" +
-        '    <div class="stat-box"><span>' + t.statViews30d + "</span><strong>" + formatCompact(views) + "</strong></div>" +
-        '    <div class="stat-box"><span>' + t.statLikes30d + "</span><strong>" + formatCompact(a.begeni_30g) + "</strong></div>" +
-        '    <div class="stat-box"><span>' + t.statShares30d + " / " + t.statSaves30d + "</span><strong>" + formatCompact(Number(a.paylasim_30g || 0) + Number(a.kaydetme_30g || 0)) + "</strong></div>" +
-             extraStats +
-        "  </div>" +
-           tiktokBlock +
-        '  <div class="channel-links">' +
-        '    <a class="channel-link" href="https://www.instagram.com/' + h + '/" target="_blank" rel="noopener noreferrer">' + t.visitIg + " -></a>" +
-             tiktokLink +
-        "  </div>" +
-        "</article>"
-      );
-    }).join("");
+    grid.innerHTML = cards.map((c) => `
+      <article class="channel-card" style="--card-accent:${c.accent}">
+        <div class="ch-head">
+          <div class="ch-title-wrap">
+            <div class="ch-flags">
+              ${c.flags.map(flagHtml).join("")}
+              <span class="ch-platform-tag">${c.platform}</span>
+            </div>
+            <div class="ch-handle">${c.handle}</div>
+            <div class="ch-market">${c.market}</div>
+          </div>
+          <a class="ch-link" href="${c.url}" target="_blank" rel="noopener">${dict.openProfile} &rarr;</a>
+        </div>
+        <div class="ch-metrics">
+          <div class="ch-metric"><strong class="mono">${c.m1[0]}</strong><span>${c.m1[1]}</span></div>
+          <div class="ch-metric"><strong class="mono">${c.m2[0]}</strong><span>${c.m2[1]}</span></div>
+          <div class="ch-metric"><strong class="mono">${c.m3[0]}</strong><span>${c.m3[1]}</span></div>
+        </div>
+        <div class="ch-foot">
+          <span>${c.footLeft}</span>
+          <span class="ch-peak-badge mono">${c.footRight}</span>
+        </div>
+      </article>
+    `).join("");
   }
 
-  function renderBarRow(label, pct, emerald) {
-    const safePct = Math.max(0, Math.min(100, Number(pct || 0)));
-    return (
-      '<div class="bar-item">' +
-      '  <div class="bar-item-head"><span>' + label + "</span><strong>" + safePct.toFixed(1).replace(/\.0$/, "") + "%</strong></div>" +
-      '  <div class="bar-track"><div class="bar-fill' + (emerald ? " bar-fill-emerald" : "") + '" style="width:' + safePct + '%"></div></div>' +
-      "</div>"
-    );
+  function renderGeographyAndDemographics() {
+    const demo = state.data.demographics || {};
+    const dict = I18N[state.lang] || I18N.en;
+    const m = state.market;
+    const banner = document.getElementById("geoSummaryBanner");
+    const barsEl = document.getElementById("geoBars");
+    const ageEl = document.getElementById("ageBars");
+    const tagEl = document.getElementById("demoMarketTag");
+    const centerEl = document.getElementById("donutCenterVal");
+
+    let rows = [];
+    let summary = "";
+    let female = 63.9;
+    let male = 36.1;
+    let age25Plus = 97.0;
+    let age2554 = 63.9;
+
+    if (m === "de") {
+      const de = demo.de || {};
+      rows = [
+        { code: "DE", name: de.countries?.[0]?.name?.[state.lang] || "Germany", pct: 82.3 },
+        { code: "AT", name: de.countries?.[1]?.name?.[state.lang] || "Austria", pct: 8.0 },
+        { code: "CH", name: de.countries?.[2]?.name?.[state.lang] || "Switzerland", pct: 5.4 }
+      ];
+      summary = "95.7% concentrated in DACH Tier-1 economies (Germany, Austria, Switzerland).";
+      female = de.gender_female || 63.9;
+      male = de.gender_male || 36.1;
+      age25Plus = de.age_25_plus || 97.0;
+      age2554 = de.age_25_54 || 63.9;
+      tagEl.textContent = `DACH · ${age25Plus}% 25+`;
+    } else if (m === "en") {
+      const en = demo.en || {};
+      rows = [
+        { code: "US", name: en.countries?.[0]?.name?.[state.lang] || "United States", pct: 51.4 },
+        { code: "GB", name: en.countries?.[1]?.name?.[state.lang] || "United Kingdom", pct: 5.9 },
+        { code: "CA", name: en.countries?.[2]?.name?.[state.lang] || "Canada", pct: 4.1 },
+        { code: "AU", name: en.countries?.[3]?.name?.[state.lang] || "Australia", pct: 3.7 }
+      ];
+      summary = "65.1% Tier-1 English-speaking markets led by 51.4% direct United States reach.";
+      female = en.gender_female || 60.7;
+      male = en.gender_male || 39.3;
+      age25Plus = en.age_25_plus || 96.8;
+      age2554 = en.age_25_54 || 64.0;
+      tagEl.textContent = `ANGLO · ${age25Plus}% 25+`;
+    } else {
+      const es = demo.es || {};
+      rows = [
+        { code: "MX", name: "Mexico", pct: 26.0 },
+        { code: "ES", name: state.lang === "de" ? "Spanien" : state.lang === "es" ? "España" : "Spain", pct: 22.0 },
+        { code: "AR", name: "Argentina", pct: 18.0 },
+        { code: "CO", name: "Colombia", pct: 16.0 },
+        { code: "CL", name: "Chile", pct: 11.0 }
+      ];
+      summary = "High-virality Spain & LATAM network reinforced by 95% FYP organic TikTok discovery.";
+      female = 36.0;
+      male = 64.0;
+      age25Plus = es.age_25_plus || 96.0;
+      age2554 = es.age_25_54 || 65.1;
+      tagEl.textContent = `ES/LATAM · ${age25Plus}% 25+`;
+    }
+
+    banner.textContent = summary;
+    barsEl.innerHTML = rows.map((r) => `
+      <div class="geo-row">
+        <div class="geo-row-head">
+          <span class="geo-country">${flagHtml(r.code)}<span>${r.name}</span></span>
+          <strong class="mono">${r.pct.toFixed(1)}%</strong>
+        </div>
+        <div class="geo-track">
+          <div class="geo-fill" style="width:${Math.min(100, r.pct)}%"></div>
+        </div>
+      </div>
+    `).join("");
+
+    centerEl.textContent = `${age25Plus.toFixed(0)}%`;
+    ageEl.innerHTML = `
+      <div class="geo-row">
+        <div class="geo-row-head"><span>${dict.ageTotalLbl}</span><strong class="mono">${age25Plus.toFixed(1)}%</strong></div>
+        <div class="geo-track"><div class="geo-fill" style="width:${age25Plus}%"></div></div>
+      </div>
+      <div class="geo-row">
+        <div class="geo-row-head"><span>${dict.ageCoreLbl}</span><strong class="mono">${age2554.toFixed(1)}%</strong></div>
+        <div class="geo-track"><div class="geo-fill" style="width:${age2554}%"></div></div>
+      </div>
+      <div class="geo-row">
+        <div class="geo-row-head"><span>${dict.femaleLbl} / ${dict.maleLbl}</span><strong class="mono">${female.toFixed(1)}% / ${male.toFixed(1)}%</strong></div>
+        <div class="geo-track"><div class="geo-fill" style="width:${female}%"></div></div>
+      </div>
+    `;
+
+    renderGenderChart(female, male);
   }
 
-  function renderDemographics() {
-    const grid = document.getElementById("demoGrid");
-    if (!grid || !state.deep || !state.deep.demographics) return;
-    const d = state.deep.demographics;
-    const lang = state.lang;
-
-    const deTitle = { en: "DE @weltgeistdogukan - Geography", de: "DE @weltgeistdogukan - Geografie", es: "DE @weltgeistdogukan - Geografia" }[lang];
-    const enTitle = { en: "EN @iamdogukanhakan - Geography", de: "EN @iamdogukanhakan - Geografie", es: "EN @iamdogukanhakan - Geografia" }[lang];
-    const esTitle = { en: "ES @destellodogukan - Dual Discovery", de: "ES @destellodogukan - Dual-Reichweite", es: "ES @destellodogukan - Alcance Dual" }[lang];
-    const ageTitle = { en: "Age & Gender Maturity (All Hubs)", de: "Alters- & Geschlechterstruktur", es: "Madurez Demografica y Genero" }[lang];
-
-    const deBars = (d.de.countries || []).map(function (c) {
-      return renderBarRow((c.name && c.name[lang]) || c.code, c.pct, false);
-    }).join("");
-
-    const enBars = (d.en.countries || []).map(function (c) {
-      return renderBarRow((c.name && c.name[lang]) || c.code, c.pct, false);
-    }).join("");
-
-    const esBars = (d.es.regions || []).map(function (r) {
-      return renderBarRow((r.name && r.name[lang]) || r.code, r.pct, false);
-    }).join("") + renderBarRow("TikTok For You Page (Organic)", d.es.fyp_organic, true);
-
-    const ageBars = [
-      renderBarRow("DE Aged 25+ (" + d.de.age_25_54 + "% core 25-54)", d.de.age_25_plus, true),
-      renderBarRow("EN Aged 25+ (Adult US/Anglo)", d.en.age_25_plus, true),
-      renderBarRow("ES Core Working Adults (25-54)", d.es.age_25_54, false),
-      renderBarRow("DE Gender Split (" + d.de.gender_female + "% W / " + d.de.gender_male + "% M)", d.de.gender_female, false),
-      renderBarRow("EN Gender Split (" + d.en.gender_female + "% W / " + d.en.gender_male + "% M)", d.en.gender_female, false)
-    ].join("");
-
-    grid.innerHTML =
-      '<article class="demo-card">' +
-      '  <div class="demo-card-head"><h3>' + deTitle + '</h3><span class="demo-highlight">' + d.de.dach_total + "% DACH</span></div>" +
-      '  <div class="bar-list">' + deBars + "</div>" +
-      '  <p class="demo-subnote">Tier-1 European purchasing power across Germany, Austria, and Switzerland.</p>' +
-      "</article>" +
-      '<article class="demo-card">' +
-      '  <div class="demo-card-head"><h3>' + enTitle + '</h3><span class="demo-highlight">' + d.en.anglo_total + "% Anglo Tier-1</span></div>" +
-      '  <div class="bar-list">' + enBars + "</div>" +
-      '  <p class="demo-subnote">Direct US-majority entry (51.4%) complemented by UK, Canada, and Australia.</p>' +
-      "</article>" +
-      '<article class="demo-card">' +
-      '  <div class="demo-card-head"><h3>' + esTitle + '</h3><span class="demo-highlight">' + d.es.fyp_organic + "% FYP Organic</span></div>" +
-      '  <div class="bar-list">' + esBars + "</div>" +
-      '  <p class="demo-subnote">' + ((d.es.gender_note && d.es.gender_note[lang]) || "") + "</p>" +
-      "</article>" +
-      '<article class="demo-card">' +
-      '  <div class="demo-card-head"><h3>' + ageTitle + '</h3><span class="demo-highlight">96%+ Aged 25+</span></div>' +
-      '  <div class="bar-list">' + ageBars + "</div>" +
-      '  <p class="demo-subnote">Adult decision-makers and credit-card holders, not teen dance traffic.</p>' +
-      "</article>";
+  function chartPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    return {
+      text: cs.getPropertyValue("--text-muted").trim() || "#a1a6b3",
+      grid: cs.getPropertyValue("--border").trim() || "rgba(255,255,255,0.08)",
+      gold: cs.getPropertyValue("--gold").trim() || "#d4af6a",
+      de: cs.getPropertyValue("--accent-de").trim() || "#6aa2ff",
+      en: cs.getPropertyValue("--accent-en").trim() || "#34c38f",
+      yt: cs.getPropertyValue("--accent-yt").trim() || "#ef4444"
+    };
   }
 
-  function renderExamples() {
-    const grid = document.getElementById("examplesGrid");
-    if (!grid || !state.deep || !state.deep.examples) return;
-    const t = I18N[state.lang];
-    const ex = state.deep.examples;
-    const filter = state.showcaseFilter;
-
-    let items = [];
-    ["de", "es", "en"].forEach(function (langKey) {
-      if (filter === "all" || filter === langKey) {
-        (ex[langKey] || []).forEach(function (entry) {
-          items.push(Object.assign({ langKey: langKey }, entry));
-        });
+  function renderGenderChart(female, male) {
+    if (typeof Chart === "undefined") return;
+    const canvas = document.getElementById("genderChart");
+    if (!canvas) return;
+    const pal = chartPalette();
+    const dict = I18N[state.lang] || I18N.en;
+    if (state.charts.gender) state.charts.gender.destroy();
+    state.charts.gender = new Chart(canvas, {
+      type: "doughnut",
+      data: {
+        labels: [dict.femaleLbl, dict.maleLbl],
+        datasets: [{
+          data: [female, male],
+          backgroundColor: [pal.gold, pal.de],
+          borderWidth: 0,
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "72%",
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.label}: ${ctx.raw}%`
+            }
+          }
+        }
       }
     });
+  }
 
-    grid.innerHTML = items.map(function (item) {
-      const title = (item.title && item.title[state.lang]) || (item.title && item.title.en) || "";
-      const summary = (item.summary && item.summary[state.lang]) || (item.summary && item.summary.en) || "";
-      return (
-        '<a class="example-card" href="' + item.url + '" target="_blank" rel="noopener noreferrer" data-example-id="' + item.id + '">' +
-        '  <div class="example-meta">' +
-        '    <span class="example-lang">' + item.langKey.toUpperCase() + " · " + item.format + "</span>" +
-        '    <span class="example-metric">' + item.metric_badge + "</span>" +
-        "  </div>" +
-        "  <h3>" + title + "</h3>" +
-        "  <p>" + summary + "</p>" +
-        '  <div class="example-footer">' +
-        "    <span>" + item.secondary_metric + "</span>" +
-        '    <span class="example-cta">' + t.watchExample + "</span>" +
-        "  </div>" +
-        "</a>"
-      );
-    }).join("");
+  function renderCharts() {
+    if (typeof Chart === "undefined" || !state.data) return;
+    const pal = chartPalette();
+    const dict = I18N[state.lang] || I18N.en;
+    const ig = state.data.instagram || {};
+    const tt = state.data.tiktok?.destellodogukan || { goruntulenme_dalga: 7400000 };
+    const yt = getYouTubeEn(state.data);
+    const peaks = state.data.peak_benchmarks || { de_monthly_peak: 13000000, es_combined_peak: 9900000, en_combined_peak: 4200000 };
 
-    grid.querySelectorAll(".example-card").forEach(function (card) {
-      card.addEventListener("click", function () {
-        track("example_click", { example_id: card.getAttribute("data-example-id") });
+    const reachCanvas = document.getElementById("reachChart");
+    if (reachCanvas) {
+      if (state.charts.reach) state.charts.reach.destroy();
+      const liveDe = Number(((ig.weltgeistdogukan?.icerik_goruntulenme_30g || 0) / 1e6).toFixed(2));
+      const liveEs = Number((((ig.destellodogukan?.icerik_goruntulenme_30g || 0) + (tt.goruntulenme_dalga || 0)) / 1e6).toFixed(2));
+      const liveEn = Number((((ig.iamdogukanhakan?.icerik_goruntulenme_30g || 0) + (yt.total_views || 0)) / 1e6).toFixed(2));
+
+      state.charts.reach = new Chart(reachCanvas, {
+        type: "bar",
+        data: {
+          labels: ["DACH (DE)", "Spain & LATAM (ES)", "US & Anglo (EN)"],
+          datasets: [
+            {
+              label: dict.peakDatasetLbl,
+              data: [
+                Number((peaks.de_monthly_peak / 1e6).toFixed(1)),
+                Number((peaks.es_combined_peak / 1e6).toFixed(1)),
+                Number((peaks.en_combined_peak / 1e6).toFixed(1))
+              ],
+              backgroundColor: pal.gold,
+              borderRadius: 6,
+              barPercentage: 0.7
+            },
+            {
+              label: dict.liveDatasetLbl,
+              data: [liveDe, liveEs, liveEn],
+              backgroundColor: pal.en,
+              borderRadius: 6,
+              barPercentage: 0.7
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: pal.text, boxWidth: 12, font: { size: 11 } }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: pal.text, font: { size: 11 } } },
+            y: {
+              grid: { color: pal.grid },
+              ticks: {
+                color: pal.text,
+                font: { size: 11 },
+                callback: (v) => `${v}M`
+              }
+            }
+          }
+        }
       });
-    });
+    }
+
+    const ytCanvas = document.getElementById("ytGrowthChart");
+    if (ytCanvas) {
+      if (state.charts.yt) state.charts.yt.destroy();
+      const series = yt.daily_30d;
+      state.charts.yt = new Chart(ytCanvas, {
+        type: "line",
+        data: {
+          labels: series.map((p) => String(p.date).slice(-5)),
+          datasets: [{
+            label: "Total Views",
+            data: series.map((p) => p.views),
+            borderColor: pal.yt,
+            backgroundColor: "rgba(239, 68, 68, 0.12)",
+            fill: true,
+            tension: 0.35,
+            pointRadius: 3,
+            pointBackgroundColor: pal.yt
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${fmtNum(ctx.raw)} views`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: pal.text, font: { size: 10 } } },
+            y: {
+              grid: { color: pal.grid },
+              ticks: {
+                color: pal.text,
+                font: { size: 10 },
+                maxTicksLimit: 5,
+                callback: (v) => (Number(v) / 1e6).toFixed(2) + "M"
+              }
+            }
+          }
+        }
+      });
+    }
+
+    renderGeographyAndDemographics();
   }
 
-  function renderBenefits() {
-    const t = I18N[state.lang];
-    const bGrid = document.getElementById("benefitsGrid");
-    const vPills = document.getElementById("verticalsPills");
-    if (bGrid) {
-      bGrid.innerHTML = t.benefits.map(function (b) {
-        return (
-          '<article class="benefit-card">' +
-          '  <div class="benefit-num">' + b.num + "</div>" +
-          "  <h3>" + b.title + "</h3>" +
-          "  <p>" + b.body + "</p>" +
-          "</article>"
-        );
-      }).join("");
-    }
-    if (vPills) {
-      vPills.innerHTML = t.verticals.map(function (v) {
-        return '<span class="vertical-pill">' + v + "</span>";
-      }).join("");
-    }
-  }
-
-  function renderPackages() {
-    const t = I18N[state.lang];
-    const grid = document.getElementById("packagesGrid");
+  function renderShowcase() {
+    const grid = document.getElementById("showcaseGrid");
     if (!grid) return;
+    const dict = I18N[state.lang] || I18N.en;
+    const ex = state.data.examples || {};
+    const flagMap = { de: "DE", es: "ES", en: "US" };
+    const langs = state.filter === "all" ? ["de", "es", "en"] : [state.filter];
 
-    grid.innerHTML = t.packages.map(function (pkg) {
-      const badgeHtml = pkg.recommended ? '<span class="package-badge">' + t.recommendedBadge + "</span>" : "";
-      const anchorHtml = (pkg.standardPrice || pkg.anchorLabel)
-        ? '<div class="package-anchor-row">' +
-          (pkg.standardPrice ? '<span class="package-standard-price">' + pkg.standardPrice + "</span>" : "") +
-          (pkg.anchorLabel ? '<span class="package-anchor-tag">' + pkg.anchorLabel + "</span>" : "") +
-          "</div>"
-        : "";
-      const microHtml = pkg.microNote ? '<p class="package-micro-note">' + pkg.microNote + "</p>" : "";
-      const listHtml = pkg.items.map(function (li) { return "<li>" + li + "</li>"; }).join("");
-      return (
-        '<article class="package-card' + (pkg.recommended ? " recommended" : "") + '">' +
-          badgeHtml +
-        "  <h3>" + pkg.name + "</h3>" +
-        '  <div class="package-price-wrap">' +
-             anchorHtml +
-        '    <div class="package-price">' + pkg.price + "</div>" +
-             microHtml +
-        "  </div>" +
-        '  <p class="package-desc">' + pkg.desc + "</p>" +
-        '  <ul class="package-list">' + listHtml + "</ul>" +
-        '  <button type="button" class="btn ' + (pkg.recommended ? "btn-primary" : "btn-ghost") + ' package-btn" data-select-pkg="' + pkg.id + '">' + t.selectPackageBtn + "</button>" +
-        "</article>"
-      );
-    }).join("");
-
-    grid.querySelectorAll("[data-select-pkg]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const pkgId = btn.getAttribute("data-select-pkg");
-        state.selectedPackage = pkgId;
-        const select = document.getElementById("pkgSelect");
-        if (select) select.value = pkgId;
-        updateMailto();
-        track("package_select", { package_id: pkgId });
-        const contact = document.getElementById("contact");
-        if (contact) contact.scrollIntoView({ behavior: "smooth" });
+    const items = [];
+    langs.forEach((lk) => {
+      (ex[lk] || []).slice(0, state.filter === "all" ? 2 : 3).forEach((item) => {
+        items.push({ lang: lk, ...item });
       });
     });
+
+    grid.innerHTML = items.map((item) => `
+      <article class="example-card">
+        <div class="ex-top">
+          <span class="ex-lang">${flagHtml(flagMap[item.lang])} ${item.lang.toUpperCase()} · ${item.format}</span>
+          <span class="ex-badge">${item.metric_badge}</span>
+        </div>
+        <h3>${item.title?.[state.lang] || item.title?.en || ""}</h3>
+        <p>${item.summary?.[state.lang] || item.summary?.en || ""}</p>
+        <div class="ex-foot">
+          <span class="ex-sec">${item.secondary_metric || ""}</span>
+          <a class="ex-watch" href="${item.url}" target="_blank" rel="noopener">${dict.watchLink}</a>
+        </div>
+      </article>
+    `).join("");
   }
 
-  function updateMailto() {
-    const btn = document.getElementById("mailtoBtn");
-    const pkgSelect = document.getElementById("pkgSelect");
-    const marketSelect = document.getElementById("marketSelect");
-    const brandInput = document.getElementById("brandInput");
-    if (!btn || !pkgSelect || !marketSelect) return;
-
-    const pkgText = pkgSelect.options[pkgSelect.selectedIndex].text;
-    const marketText = marketSelect.value;
-    const brandName = (brandInput && brandInput.value.trim()) || "[Brand Name]";
-
-    const subject = "15-Second Concept Request: " + brandName + " (" + pkgText + ")";
-    const body = [
-      "Hi Dogukan,",
-      "",
-      "We saw your multilingual Media Kit and would like to request a 15-second visual integration concept.",
-      "",
-      "- Brand / Product: " + brandName,
-      "- Package Interest: " + pkgText,
-      "- Target Market(s): " + marketText,
-      "- Preferred Language: " + state.lang.toUpperCase(),
-      "",
-      "Best regards,"
-    ].join("\n");
-
-    btn.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  }
-
-  function renderAll() {
-    renderKpis();
-    renderChannels();
-    renderDemographics();
-    renderExamples();
-    renderBenefits();
-    renderPackages();
-  }
-
-  function init() {
-    const qLang = readQueryLang();
-    let savedLang = null;
-    let savedTheme = null;
-    try {
-      savedLang = localStorage.getItem("mk_lang");
-      savedTheme = localStorage.getItem("mk_theme");
-    } catch (_) {}
-
-    applyTheme(savedTheme || "dark");
-    applyLang(qLang || savedLang || "en", Boolean(qLang));
-
-    document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const nextLang = btn.getAttribute("data-lang");
-        applyLang(nextLang, true);
-        track("language_switch", { next_lang: nextLang });
+  function wireInteractions() {
+    document.querySelectorAll(".lang-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.getAttribute("data-lang");
+        localStorage.setItem("dh_kit_lang", state.lang);
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", state.lang);
+        window.history.replaceState({}, "", url.toString());
+        applyTranslations();
+        if (state.data) {
+          renderChannels();
+          renderShowcase();
+          renderCharts();
+        }
       });
     });
 
-    const themeBtn = document.getElementById("themeToggle");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", function () {
-        const nextTheme = state.theme === "dark" ? "light" : "dark";
-        applyTheme(nextTheme);
-        track("theme_toggle", { next_theme: nextTheme });
-      });
-    }
-
-    document.querySelectorAll("[data-showcase-filter]").forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        const filter = tab.getAttribute("data-showcase-filter");
-        state.showcaseFilter = filter;
-        document.querySelectorAll("[data-showcase-filter]").forEach(function (other) {
-          other.classList.toggle("active", other === tab);
-        });
-        renderExamples();
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.market = btn.getAttribute("data-market");
+        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        if (state.data) renderGeographyAndDemographics();
       });
     });
 
-    ["pkgSelect", "marketSelect", "brandInput"].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener("input", updateMailto);
-        el.addEventListener("change", updateMailto);
-      }
+    document.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+        if (state.data) renderShowcase();
+      });
     });
 
-    const mailtoBtn = document.getElementById("mailtoBtn");
-    if (mailtoBtn) {
-      mailtoBtn.addEventListener("click", function () {
-        track("concept_request_click", {
-          package: document.getElementById("pkgSelect").value,
-          market: document.getElementById("marketSelect").value
-        });
+    document.querySelectorAll(".pkg-select-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-pkg");
+        const sel = document.getElementById("pkgSelect");
+        if (sel && val) sel.value = val;
       });
-    }
+    });
 
     const copyBtn = document.getElementById("copyEmailBtn");
     if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        const feedback = document.getElementById("copyFeedback");
-        const msg = I18N[state.lang].copiedMsg;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(CONTACT_EMAIL).then(function () {
-            if (feedback) feedback.textContent = msg;
-          }).catch(function () {
-            if (feedback) feedback.textContent = CONTACT_EMAIL;
-          });
-        } else if (feedback) {
-          feedback.textContent = CONTACT_EMAIL;
+      copyBtn.addEventListener("click", async () => {
+        const dict = I18N[state.lang] || I18N.en;
+        try {
+          await navigator.clipboard.writeText("dogukanhakann@gmail.com");
+          copyBtn.textContent = dict.copiedBtn;
+          setTimeout(() => { copyBtn.textContent = dict.copyBtn; }, 1800);
+        } catch (e) {
+          window.location.href = "mailto:dogukanhakann@gmail.com";
         }
-        track("email_copy");
       });
     }
 
-    loadLiveData();
-    track("pageview");
+    const form = document.getElementById("briefForm");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const brand = (document.getElementById("brandInput")?.value || "Our Brand").trim();
+        const pkgSel = document.getElementById("pkgSelect");
+        const pkgText = pkgSel ? pkgSel.options[pkgSel.selectedIndex].text : "Tri-Continental 3-in-1";
+        const market = document.getElementById("marketSelect")?.value || "DE + EN + ES";
+        const goal = (document.getElementById("goalInput")?.value || "Brand awareness and conversions").trim();
+        const subject = `Partnership Brief: ${brand} x Dogukan Hakan (${state.lang.toUpperCase()})`;
+        const body = [
+          "Hi Dogukan,",
+          "",
+          `We reviewed your live media kit and would like a custom 15-second integration concept for ${brand}.`,
+          "",
+          `- Package: ${pkgText}`,
+          `- Target Market: ${market}`,
+          `- Campaign Goal: ${goal}`,
+          "",
+          "Best regards,"
+        ].join("\n");
+        window.location.href = `mailto:dogukanhakann@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+    }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
+  async function boot() {
+    state.lang = detectLang();
+    hydrateStaticFlags();
+    initTheme();
+    applyTranslations();
+    wireInteractions();
+
+    try {
+      const resp = await fetch("./public_metrics.json?v=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      state.data = await resp.json();
+    } catch (err) {
+      const fb = await fetch("./media_kit_fallback.json");
+      state.data = await fb.json();
+    }
+
+    renderSummary();
+    renderChannels();
+    renderShowcase();
+    // Wait briefly if Chart.js deferred script is still parsing
+    if (typeof Chart !== "undefined") {
+      renderCharts();
+    } else {
+      window.addEventListener("load", renderCharts, { once: true });
+    }
   }
+
+  document.addEventListener("DOMContentLoaded", boot);
 })();

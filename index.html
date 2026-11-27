@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dogukan Hakan | Live Multilingual Media Kit (DE · EN · ES)</title>
-  <meta name="description" content="100% Organic multilingual science, nature and tech storytelling network across DACH (DE), US/Anglo (EN), and Spain/LATAM (ES) on Instagram and TikTok." />
+  <title>Dogukan Hakan | Multilingual Creator Network &amp; Media Kit</title>
+  <meta name="description" content="Official media kit of Dogukan Hakan. 105K+ organic multilingual science and nature audience across German (DACH), English (US/Anglo), Spanish (ES/LATAM), TikTok, and YouTube Shorts." />
+  <meta property="og:title" content="Dogukan Hakan | Multilingual Media Kit (DE · EN · ES)" />
+  <meta property="og:description" content="105K+ organic audience, up to 30M+ peak monthly reach across Instagram, TikTok, and YouTube Shorts." />
+  <meta property="og:image" content="./assets/dogukan-portrait.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <link rel="stylesheet" href="./styles.css" />
   <script>
     window.MEDIA_KIT_POSTHOG_KEY = "";
@@ -15,254 +19,500 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#top" class="brand" aria-label="Dogukan Hakan Media Network">
-        <span class="brand-mark" aria-hidden="true">DH</span>
-        <span class="brand-text">
-          <strong>Dogukan Hakan</strong>
-          <small data-i18n="brandSubtitle">Multilingual Media Network</small>
-        </span>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="#top" class="identity">
+        <img src="./assets/dogukan-portrait.jpg" alt="Dogukan Hakan portrait" class="identity-avatar" width="40" height="40" />
+        <div class="identity-meta">
+          <span class="identity-name">Dogukan Hakan</span>
+          <span class="identity-role" data-i18n="brandSubtitle">Multilingual Science &amp; Nature Studio</span>
+        </div>
       </a>
 
-      <nav class="nav-links" aria-label="Page sections">
+      <nav class="main-nav" aria-label="Primary navigation">
         <a href="#channels" data-i18n="navChannels">Channels</a>
-        <a href="#demographics" data-i18n="navDemographics">Audience</a>
-        <a href="#examples" data-i18n="navExamples">Showcase</a>
-        <a href="#packages" data-i18n="navPackages">Packages</a>
+        <a href="#analytics" data-i18n="navAnalytics">Analytics</a>
+        <a href="#showcase" data-i18n="navShowcase">Showcase</a>
+        <a href="#packages" data-i18n="navPackages">Partnerships</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
 
-      <div class="topbar-controls">
-        <div class="lang-switch" role="group" aria-label="Language selector">
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="de">DE</button>
-          <button type="button" class="lang-btn" data-lang="es">ES</button>
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-pill" data-lang="en" aria-label="English">
+            <span class="flag-slot" data-flag="US"></span><span>EN</span>
+          </button>
+          <button type="button" class="lang-pill" data-lang="de" aria-label="Deutsch">
+            <span class="flag-slot" data-flag="DE"></span><span>DE</span>
+          </button>
+          <button type="button" class="lang-pill" data-lang="es" aria-label="Espanol">
+            <span class="flag-slot" data-flag="ES"></span><span>ES</span>
+          </button>
         </div>
 
-        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle color theme" title="Toggle Light/Dark theme">
-          <span class="theme-icon" id="themeIcon" aria-hidden="true">&#9788;</span>
-          <span class="theme-label" id="themeLabel">Light</span>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle Light and Dark Theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
 
-        <a href="#contact" class="btn btn-primary btn-sm nav-cta" data-i18n="navCta">Request Concept</a>
+        <a href="#contact" class="btn btn-gold btn-compact" data-i18n="navCta">Book a Pilot</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero-badges">
-          <span class="badge badge-emerald">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span id="liveDateBadge">Live Snapshot: 2026-11-27</span>
-          </span>
-          <span class="badge badge-amber" data-i18n="organicBadge">100% Organic Growth - Zero Bots</span>
-          <span class="badge badge-neutral" data-i18n="pipelineBadge">DE + EN + ES + TikTok</span>
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="live-stamp">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="liveDateStamp">Live Sync: 2026-11-27</span>
+            </span>
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            <span class="eyebrow-text" data-i18n="organicTag">100% Organic Editorial Network</span>
+          </div>
+
+          <h1 class="display-title" data-i18n="heroTitle">
+            Curiosity travels across borders. <em>Your brand can too.</em>
+          </h1>
+
+          <p class="hero-lead" data-i18n="heroLead">
+            One documentary-grade short-form production pipeline reaching thinking adults (96%+ aged 25+) natively in German, English, and Spanish across Instagram, TikTok, and YouTube Shorts.
+          </p>
+
+          <div class="market-ribbon" aria-label="Active target regions">
+            <span class="market-chip">
+              <span class="flag-slot" data-flag="DE"></span>
+              <span class="flag-slot" data-flag="AT"></span>
+              <span class="flag-slot" data-flag="CH"></span>
+              <span data-i18n="chipDach">DACH Tier-1</span>
+            </span>
+            <span class="market-chip">
+              <span class="flag-slot" data-flag="US"></span>
+              <span class="flag-slot" data-flag="GB"></span>
+              <span class="flag-slot" data-flag="CA"></span>
+              <span data-i18n="chipAnglo">US &amp; Anglo</span>
+            </span>
+            <span class="market-chip">
+              <span class="flag-slot" data-flag="ES"></span>
+              <span class="flag-slot" data-flag="MX"></span>
+              <span class="flag-slot" data-flag="AR"></span>
+              <span data-i18n="chipEs">Spain &amp; LATAM</span>
+            </span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn btn-gold" data-i18n="heroCtaPrimary">Request a 15-Second Concept</a>
+            <a href="#packages" class="btn btn-outline" data-i18n="heroCtaSecondary">View Starter Packages</a>
+          </div>
         </div>
 
-        <h1 class="hero-title" data-i18n="heroTitle">Multilingual Science &amp; Nature Storytelling - 3 Continents, 1 Production Pipeline</h1>
-        <p class="hero-lead" data-i18n="heroLead">High-retention editorial Reels, Carousels, and TikTok explainers built for thinking adults (96%+ aged 25+). One creative brief launches natively across DACH, the US/Anglo market, and Spain/LATAM.</p>
+        <aside class="founder-card" aria-label="Creator profile">
+          <div class="portrait-frame">
+            <img src="./assets/dogukan-portrait.jpg" alt="Dogukan Hakan, Founder and Creative Director" class="portrait-img" />
+            <div class="portrait-caption">
+              <div>
+                <strong>Dogukan Hakan</strong>
+                <span data-i18n="founderTitle">Founder &amp; Creative Director</span>
+              </div>
+              <span class="organic-pill" data-i18n="organicShort">100% Organic</span>
+            </div>
+          </div>
 
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary" data-i18n="heroCtaPrimary">Request a 15-Second Concept</a>
-          <a href="#packages" class="btn btn-ghost" data-i18n="heroCtaSecondary">See Starter Packages</a>
+          <div class="founder-stats-strip">
+            <div>
+              <span class="mini-label" data-i18n="stripAudience">Total Audience</span>
+              <strong id="heroStripAudience" class="mono">105.0K+</strong>
+            </div>
+            <div>
+              <span class="mini-label" data-i18n="stripPeak">Peak Month</span>
+              <strong id="heroStripPeak" class="mono">30M+</strong>
+            </div>
+            <div>
+              <span class="mini-label" data-i18n="stripMarkets">Active Markets</span>
+              <strong class="mono">DE · EN · ES</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- KPI STRIP -->
+      <div class="shell">
+        <div class="kpi-band">
+          <article class="kpi-tile">
+            <span class="kpi-kicker" data-i18n="kpi1Label">Total Organic Audience</span>
+            <strong class="kpi-num mono" id="kpiCombined">105,038</strong>
+            <span class="kpi-foot" id="kpiCombinedFoot" data-i18n="kpi1Sub">IG 90.6K · TikTok 9.5K · YouTube EN 4.91K</span>
+          </article>
+
+          <article class="kpi-tile kpi-tile-accent">
+            <span class="kpi-kicker" data-i18n="kpi2Label">Peak Monthly Reach</span>
+            <strong class="kpi-num mono" id="kpiPeak">30M+</strong>
+            <span class="kpi-foot" data-i18n="kpi2Sub">Up to 13M+ single-month peak on German DACH</span>
+          </article>
+
+          <article class="kpi-tile">
+            <span class="kpi-kicker" data-i18n="kpi3Label">Live Multi-Platform Views</span>
+            <strong class="kpi-num mono" id="kpiFootprint">12.6M+</strong>
+            <span class="kpi-foot" id="kpiFootprintFoot" data-i18n="kpi3Sub">Live 30d IG + TikTok 7.4M wave + YT EN 2.49M</span>
+          </article>
+
+          <article class="kpi-tile">
+            <span class="kpi-kicker" data-i18n="kpi4Label">Adult Buying Power (25+)</span>
+            <strong class="kpi-num mono">96%+</strong>
+            <span class="kpi-foot" data-i18n="kpi4Sub">95.7% DACH Tier-1 · 65.1% US/UK/CA/AU</span>
+          </article>
         </div>
-
-        <div class="kpi-grid" aria-label="Live network metrics">
-          <article class="kpi-card">
-            <span class="kpi-label" data-i18n="kpiIgFollowersLabel">Active IG Followers</span>
-            <strong class="kpi-value" id="kpiIgFollowers">90,628</strong>
-            <span class="kpi-sub" data-i18n="kpiIgFollowersSub">3 active IG hubs (100% organic)</span>
-          </article>
-
-          <article class="kpi-card kpi-card-highlight">
-            <span class="kpi-label" data-i18n="kpiCombinedLabel">Combined with TikTok</span>
-            <strong class="kpi-value" id="kpiCombinedFollowers">100.1K+</strong>
-            <span class="kpi-sub" data-i18n="kpiCombinedSub">Includes @destellodogukan TikTok</span>
-          </article>
-
-          <article class="kpi-card">
-            <span class="kpi-label" data-i18n="kpiViews30dLabel">30-Day IG Content Views</span>
-            <strong class="kpi-value" id="kpiViews30d">2.72M+</strong>
-            <span class="kpi-sub" id="kpiViewsSub" data-i18n="kpiViews30dSub">+ 7.4M TikTok viral wave (ES)</span>
-          </article>
-
-          <article class="kpi-card">
-            <span class="kpi-label" data-i18n="kpiEng30dLabel">30-Day IG Interactions</span>
-            <strong class="kpi-value" id="kpiEng30d">193.2K+</strong>
-            <span class="kpi-sub" data-i18n="kpiEng30dSub">Likes, shares, saves &amp; comments</span>
-          </article>
-        </div>
-
-        <p class="data-source-note" id="dataSourceNote"></p>
       </div>
     </section>
 
+    <!-- CHANNELS -->
     <section id="channels" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="channelsEyebrow">LIVE CHANNEL ROSTER</span>
-          <h2 data-i18n="channelsTitle">Three Native Markets. Zero Agency Friction.</h2>
-          <p data-i18n="channelsLead">Metrics update automatically from our daily Instagram snapshot repository. Only active sales channels are listed below.</p>
+      <div class="shell">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="channelsEyebrow">LIVE CHANNEL ROSTER</span>
+            <h2 class="section-title" data-i18n="channelsTitle">Four Active Channels. Three Major Economies.</h2>
+          </div>
+          <p class="section-desc" data-i18n="channelsLead">
+            Daily automated sync from our official Instagram and YouTube pipelines. One brief can launch in a single target market or simultaneously across all three languages.
+          </p>
         </div>
 
         <div class="channel-grid" id="channelGrid"></div>
       </div>
     </section>
 
-    <section id="demographics" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="demoEyebrow">AUDIENCE INTELLIGENCE</span>
-          <h2 data-i18n="demoTitle">Mature, High-Purchasing-Power Buyers</h2>
-          <p data-i18n="demoLead">Over 96% of followers across our core hubs are adults aged 25+, filtered by curiosity-driven science and nature storytelling.</p>
-        </div>
-
-        <div class="demo-grid" id="demoGrid"></div>
-      </div>
-    </section>
-
-    <section id="examples" class="section">
-      <div class="container">
-        <div class="section-head section-head-row">
+    <!-- ANALYTICS & INTERACTIVE CHARTS -->
+    <section id="analytics" class="section section-tinted">
+      <div class="shell">
+        <div class="section-header">
           <div>
-            <span class="eyebrow" data-i18n="examplesEyebrow">PROVEN PERFORMANCE</span>
-            <h2 data-i18n="examplesTitle">Flagship Content Showcase</h2>
-            <p data-i18n="examplesLead">Direct links to our top-performing organic Reels and Carousels across German, Spanish, and English.</p>
+            <span class="section-kicker" data-i18n="analyticsEyebrow">AUDIENCE INTELLIGENCE</span>
+            <h2 class="section-title" data-i18n="analyticsTitle">Live Geography, Growth &amp; Buyer Demographics</h2>
           </div>
-          <div class="showcase-tabs" role="tablist" aria-label="Filter showcase by channel language">
-            <button type="button" class="tab-btn active" data-showcase-filter="all" data-i18n="filterAll">All Markets</button>
-            <button type="button" class="tab-btn" data-showcase-filter="de">DE</button>
-            <button type="button" class="tab-btn" data-showcase-filter="es">ES</button>
-            <button type="button" class="tab-btn" data-showcase-filter="en">EN</button>
-          </div>
-        </div>
-
-        <div class="examples-grid" id="examplesGrid"></div>
-      </div>
-    </section>
-
-    <section id="why" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="whyEyebrow">THE FACELESS ADVANTAGE</span>
-          <h2 data-i18n="whyTitle">Built for Brands That Demand Speed &amp; Scale</h2>
-          <p data-i18n="whyLead">Editorial documentary production removes creator ego and shipping delays while giving your team clean, ad-ready assets.</p>
-        </div>
-
-        <div class="benefits-grid" id="benefitsGrid"></div>
-
-        <div class="verticals-strip">
-          <span class="verticals-label" data-i18n="verticalsLabel">Best-Fit Sectors:</span>
-          <div class="verticals-pills" id="verticalsPills"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="packages" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="packagesEyebrow">TRANSPARENT STARTER LADDER</span>
-          <h2 data-i18n="packagesTitle">Low-Friction First Collaboration Packages</h2>
-          <p data-i18n="packagesLead">Start with a single market pilot or launch natively across three continents at once. All packages include clear usage rights.</p>
-        </div>
-
-        <div class="packages-grid" id="packagesGrid"></div>
-
-        <div class="performance-buffer" role="note">
-          <span class="buffer-badge" data-i18n="bufferBadge">Make-Good Guarantee</span>
-          <p>
-            <strong data-i18n="bufferTitle">Risk-Free Performance Buffer:</strong>
-            <span data-i18n="bufferBody">If an integration underperforms our 10-Reel median within 30 days, we deliver a complimentary follow-up integration or +30 days of free Paid Ad Code extension.</span>
+          <p class="section-desc" data-i18n="analyticsLead">
+            Short-form discovery naturally moves in viral waves. We transparently show both live rolling snapshots and proven peak capacity alongside adult buyer demographics.
           </p>
         </div>
 
-        <div class="physical-note" role="note">
-          <strong data-i18n="physicalNoteTitle">Note on physical products:</strong>
-          <span data-i18n="physicalNoteBody">Digital-first workflow; physical hardware or gear is accepted only with DDP (customs prepaid) delivery or local Turkish distribution.</span>
+        <div class="analytics-grid">
+          <!-- CHART 1: GEOGRAPHY WITH FLAGS -->
+          <article class="panel panel-geo">
+            <div class="panel-top">
+              <div>
+                <h3 data-i18n="geoPanelTitle">Geographic Distribution by Market</h3>
+                <p class="panel-sub" data-i18n="geoPanelSub">Select a market to inspect country shares</p>
+              </div>
+              <div class="seg-tabs" role="tablist" aria-label="Market demographics">
+                <button type="button" class="seg-btn active" data-market="de">
+                  <span class="flag-slot" data-flag="DE"></span> DACH
+                </button>
+                <button type="button" class="seg-btn" data-market="en">
+                  <span class="flag-slot" data-flag="US"></span> Anglo
+                </button>
+                <button type="button" class="seg-btn" data-market="es">
+                  <span class="flag-slot" data-flag="ES"></span> ES/LATAM
+                </button>
+              </div>
+            </div>
+
+            <div class="geo-summary-banner" id="geoSummaryBanner"></div>
+            <div class="geo-bars" id="geoBars"></div>
+          </article>
+
+          <!-- CHART 2: AGE & GENDER DONUT -->
+          <article class="panel panel-demo">
+            <div class="panel-top">
+              <div>
+                <h3 data-i18n="demoChartTitle">Age &amp; Gender Profile</h3>
+                <p class="panel-sub" id="demoChartSub" data-i18n="demoChartSub">High-purchasing-power adult audience (25+)</p>
+              </div>
+              <span class="mono-tag" id="demoMarketTag">DACH · 97% 25+</span>
+            </div>
+
+            <div class="demo-chart-layout">
+              <div class="donut-wrap">
+                <canvas id="genderChart" aria-label="Gender distribution chart"></canvas>
+                <div class="donut-center">
+                  <strong id="donutCenterVal" class="mono">97%</strong>
+                  <span data-i18n="age25Short">Aged 25+</span>
+                </div>
+              </div>
+              <div class="age-bars" id="ageBars"></div>
+            </div>
+          </article>
+
+          <!-- CHART 3: PEAK CAPACITY VS LIVE FOOTPRINT -->
+          <article class="panel panel-wide">
+            <div class="panel-top">
+              <div>
+                <h3 data-i18n="reachChartTitle">Viral Wave Capacity vs. Live Footprint</h3>
+                <p class="panel-sub" data-i18n="reachChartSub">Proven peak monthly reach per market compared with live 30-day rolling volume (in millions)</p>
+              </div>
+              <span class="mono-tag" data-i18n="peakNoteTag">Peak 30M+ · Live Synced</span>
+            </div>
+            <div class="chart-box chart-box-tall">
+              <canvas id="reachChart" aria-label="Peak capacity vs live reach chart"></canvas>
+            </div>
+          </article>
+
+          <!-- CHART 4: YOUTUBE EN 30D GROWTH -->
+          <article class="panel">
+            <div class="panel-top">
+              <div>
+                <h3 data-i18n="ytChartTitle">YouTube Shorts (EN) Momentum</h3>
+                <p class="panel-sub" id="ytChartSub">4,910 subscribers · 2.49M lifetime views · +39.7K last 30d</p>
+              </div>
+              <span class="flag-pair">
+                <span class="flag-slot" data-flag="US"></span>
+                <span class="flag-slot" data-flag="GB"></span>
+              </span>
+            </div>
+            <div class="chart-box">
+              <canvas id="ytGrowthChart" aria-label="YouTube Shorts 30-day cumulative views chart"></canvas>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section id="showcase" class="section">
+      <div class="shell">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="showcaseEyebrow">EDITORIAL SHOWCASE</span>
+            <h2 class="section-title" data-i18n="showcaseTitle">High-Retention Storytelling Brands Trust</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter examples by language">
+            <button type="button" class="filter-pill active" data-filter="all" data-i18n="filterAll">All Markets</button>
+            <button type="button" class="filter-pill" data-filter="de"><span class="flag-slot" data-flag="DE"></span> DE</button>
+            <button type="button" class="filter-pill" data-filter="es"><span class="flag-slot" data-flag="ES"></span> ES</button>
+            <button type="button" class="filter-pill" data-filter="en"><span class="flag-slot" data-flag="US"></span> EN</button>
+          </div>
         </div>
 
-        <div class="turnaround-box">
-          <div class="turnaround-col">
-            <h3 data-i18n="turnaroundTitle">3-Step Turnaround</h3>
-            <div class="steps-row">
-              <div class="step-pill"><span>1</span><span data-i18n="step1">Concept in 24h</span></div>
-              <span class="step-arrow" aria-hidden="true">-&gt;</span>
-              <div class="step-pill"><span>2</span><span data-i18n="step2">Draft Approval</span></div>
-              <span class="step-arrow" aria-hidden="true">-&gt;</span>
-              <div class="step-pill"><span>3</span><span data-i18n="step3">Multi-Language Launch</span></div>
-            </div>
+        <div class="showcase-grid" id="showcaseGrid"></div>
+
+        <!-- WHY BRANDS WORK WITH US -->
+        <div class="value-strip">
+          <div class="value-card">
+            <span class="value-num mono">01</span>
+            <h3 data-i18n="val1Title">Paid Ads Ready (Whitelisting &amp; Spark Ads)</h3>
+            <p data-i18n="val1Desc">Every package includes 30-day Paid Usage / Partnership Ad Code rights so your growth team can amplify winning creatives directly in Meta and TikTok Ads Manager.</p>
           </div>
-          <div class="turnaround-col">
-            <h3 data-i18n="payoutTitle">Flexible Global Payouts</h3>
-            <p data-i18n="payoutBody">Flexible global payouts: SEPA / Wire (IBAN), Wise, Payoneer or Crypto (USDC/USDT). Agreement &amp; invoice provided.</p>
+          <div class="value-card">
+            <span class="value-num mono">02</span>
+            <h3 data-i18n="val2Title">Zero Agency Bottleneck Across 3 Languages</h3>
+            <p data-i18n="val2Desc">No coordinating three separate influencers. One approved script is localized natively into German, English, and Spanish with studio-grade 4K visual storytelling.</p>
+          </div>
+          <div class="value-card">
+            <span class="value-num mono">03</span>
+            <h3 data-i18n="val3Title">Built for Digital, SaaS, Apps &amp; Global Brands</h3>
+            <p data-i18n="val3Desc">Fastest turnaround for software, mobile apps, eSIM, VPN, learning platforms, streaming, pet-tech, and science-led consumer brands. Zero shipping delays.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section section-alt">
-      <div class="container">
-        <div class="cta-card">
-          <div class="cta-content">
-            <span class="eyebrow" data-i18n="contactEyebrow">ONE-CLICK BRIEF</span>
-            <h2 data-i18n="contactTitle">Get a Custom 15-Second Visual Concept in 24 Hours</h2>
-            <p data-i18n="contactLead">Pick your preferred package and target markets below. Clicking the button pre-fills an email directly to Dogukan Hakan with your selection.</p>
-
-            <div class="cta-builder">
-              <div class="field-group">
-                <label for="pkgSelect" data-i18n="labelPackage">Selected Package</label>
-                <select id="pkgSelect">
-                  <option value="pilot">First-Partner Pilot: €120 / $129 (micro-test from €95)</option>
-                  <option value="tricontinental" selected>Tri-Continental 3-in-1: €195 / $210 (Case-Study Offer)</option>
-                  <option value="hybrid">Hybrid Performance (€120 base + 15-20% commission)</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label for="marketSelect" data-i18n="labelMarket">Primary Target Market</label>
-                <select id="marketSelect">
-                  <option value="DE + EN + ES (Tri-Continental)">DE + EN + ES (Tri-Continental)</option>
-                  <option value="DE (@weltgeistdogukan - DACH)">DE (@weltgeistdogukan - DACH)</option>
-                  <option value="ES (@destellodogukan - IG + TikTok)">ES (@destellodogukan - IG + TikTok)</option>
-                  <option value="EN (@iamdogukanhakan - US/Anglo)">EN (@iamdogukanhakan - US/Anglo)</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label for="brandInput" data-i18n="labelBrand">Brand / Product Name (optional)</label>
-                <input type="text" id="brandInput" placeholder="e.g. NordVPN, EcoFlow, PetLab" />
-              </div>
-            </div>
-
-            <div class="cta-buttons">
-              <a id="mailtoBtn" href="mailto:dogukanhakann@gmail.com" class="btn btn-primary" data-i18n="btnSendEmail">Open Pre-Filled Concept Email</a>
-              <button type="button" id="copyEmailBtn" class="btn btn-ghost">
-                <span data-i18n="btnCopyEmail">Copy Email:</span>&nbsp;<strong>dogukanhakann@gmail.com</strong>
-              </button>
-            </div>
-            <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+    <!-- PACKAGES -->
+    <section id="packages" class="section section-tinted">
+      <div class="shell">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="packagesEyebrow">PARTNERSHIP PACKAGES</span>
+            <h2 class="section-title" data-i18n="packagesTitle">Transparent First-Partner Pilot Rates</h2>
           </div>
+          <p class="section-desc" data-i18n="packagesLead">
+            Designed to remove first-campaign friction. Test performance in one market or deploy across all three languages with Paid Usage Rights included.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-head">
+              <span class="price-tier" data-i18n="pkg1Tier">Single-Market Test</span>
+              <h3 data-i18n="pkg1Name">Single-Market Pilot</h3>
+              <div class="price-anchor">
+                <span class="price-strike mono">EUR 250</span>
+                <span class="price-tag" data-i18n="pkg1Badge">First-Partner Pilot</span>
+              </div>
+              <div class="price-figure">
+                <strong class="mono">EUR 120</strong>
+                <span>/ $129</span>
+              </div>
+              <p class="price-note" data-i18n="pkg1MicroNote">Single-format micro-test or raw 15s ad creative option from EUR 95.</p>
+            </div>
+            <ul class="price-list">
+              <li data-i18n="pkg1F1">1 custom 4K editorial Reel (DE, EN, or ES)</li>
+              <li data-i18n="pkg1F2">Direct link Story frame with tracked UTM</li>
+              <li data-i18n="pkg1F3">30-day Paid Usage / Spark Ads Code included</li>
+              <li data-i18n="pkg1F4">24h concept storyboard before production</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-full pkg-select-btn" data-pkg="pilot" data-i18n="pkgCta">Select This Package</a>
+          </article>
+
+          <article class="price-card price-card-featured">
+            <div class="featured-ribbon" data-i18n="pkg2Ribbon">Most Popular · 3 Markets</div>
+            <div class="price-head">
+              <span class="price-tier" data-i18n="pkg2Tier">Global Launch</span>
+              <h3 data-i18n="pkg2Name">Tri-Continental 3-in-1</h3>
+              <div class="price-anchor">
+                <span class="price-strike mono">EUR 550</span>
+                <span class="price-tag" data-i18n="pkg2Badge">First-3 Case-Study Rate</span>
+              </div>
+              <div class="price-figure">
+                <strong class="mono">EUR 195</strong>
+                <span>/ $210</span>
+              </div>
+              <p class="price-note" data-i18n="pkg2MicroNote">All 3 languages + Spanish TikTok + English YouTube Shorts option in one brief.</p>
+            </div>
+            <ul class="price-list">
+              <li data-i18n="pkg2F1">Native localized launch across DE, EN &amp; ES Instagram</li>
+              <li data-i18n="pkg2F2">Includes Spanish TikTok (@destellodogukan) dual drop</li>
+              <li data-i18n="pkg2F3">30-day Meta Partnership &amp; Spark Ads Usage Rights</li>
+              <li data-i18n="pkg2F4">Full 7-day post-campaign performance report</li>
+            </ul>
+            <a href="#contact" class="btn btn-gold btn-full pkg-select-btn" data-pkg="global" data-i18n="pkgCta">Select This Package</a>
+          </article>
+
+          <article class="price-card">
+            <div class="price-head">
+              <span class="price-tier" data-i18n="pkg3Tier">Performance Aligned</span>
+              <h3 data-i18n="pkg3Name">Hybrid Base + Revenue Share</h3>
+              <div class="price-anchor">
+                <span class="price-tag" data-i18n="pkg3Badge">Guaranteed Production</span>
+              </div>
+              <div class="price-figure">
+                <strong class="mono">EUR 120</strong>
+                <span data-i18n="pkg3Plus">+ 15-20%</span>
+              </div>
+              <p class="price-note" data-i18n="pkg3MicroNote">Built for subscription apps, SaaS, VPNs, and eSIM platforms with strong LTV.</p>
+            </div>
+            <ul class="price-list">
+              <li data-i18n="pkg3F1">Guaranteed base fee covers 4K editorial production</li>
+              <li data-i18n="pkg3F2">Tracked referral link or custom audience discount code</li>
+              <li data-i18n="pkg3F3">Optional +30-day Paid Ad Code for performance scaling</li>
+              <li data-i18n="pkg3F4">Zero pure unpaid affiliate listings</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-full pkg-select-btn" data-pkg="hybrid" data-i18n="pkgCta">Select This Package</a>
+          </article>
+        </div>
+
+        <div class="guarantee-bar">
+          <div class="guarantee-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </div>
+          <div>
+            <strong data-i18n="guaranteeTitle">Risk-Free Make-Good Performance Buffer</strong>
+            <p data-i18n="guaranteeDesc">If a sponsored video underperforms our 10-Reel rolling median within 30 days, we deliver a complimentary follow-up integration or +30 days of free Paid Ad Code extension at zero additional cost.</p>
+          </div>
+        </div>
+
+        <div class="logistics-grid">
+          <div class="logistics-box">
+            <h4 data-i18n="payoutTitle">Global Payouts &amp; Invoicing</h4>
+            <p data-i18n="payoutDesc">Flexible worldwide settlements via SEPA / Wire Transfer (IBAN), Wise, Payoneer, or Crypto (USDC/USDT). Creator agreement and formal invoice provided upon request.</p>
+          </div>
+          <div class="logistics-box">
+            <h4 data-i18n="shippingTitle">Digital-First &amp; Customs Policy</h4>
+            <p data-i18n="shippingDesc">Digital apps, software, and services launch in 48-72 hours with zero shipping friction. Physical hardware is accepted only with DDP (customs duties prepaid) or local Turkish distribution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="shell">
+        <div class="contact-card">
+          <div class="contact-left">
+            <span class="section-kicker" data-i18n="contactEyebrow">DIRECT COLLABORATION DESK</span>
+            <h2 class="section-title" data-i18n="contactTitle">Get a Custom 15-Second Concept in 24 Hours</h2>
+            <p class="section-desc" data-i18n="contactLead">
+              Tell us your brand and target market. We will send back a tailored 15-second documentary integration angle - zero obligation.
+            </p>
+
+            <div class="direct-email-box">
+              <span class="mini-label" data-i18n="directEmailLabel">Direct Partnerships Email</span>
+              <div class="email-row">
+                <a href="mailto:dogukanhakann@gmail.com" class="mono email-link">dogukanhakann@gmail.com</a>
+                <button type="button" id="copyEmailBtn" class="btn btn-outline btn-compact" data-i18n="copyBtn">Copy</button>
+              </div>
+            </div>
+
+            <div class="turnaround-steps">
+              <div><span class="mono">01</span><span data-i18n="step1">Concept in 24h</span></div>
+              <div><span class="mono">02</span><span data-i18n="step2">Draft Approval</span></div>
+              <div><span class="mono">03</span><span data-i18n="step3">Multi-Market Drop</span></div>
+            </div>
+          </div>
+
+          <form id="briefForm" class="contact-form">
+            <label>
+              <span data-i18n="formBrand">Brand / Company Name</span>
+              <input type="text" id="brandInput" placeholder="e.g. Airalo, Headway, NordVPN" />
+            </label>
+
+            <div class="form-row-2">
+              <label>
+                <span data-i18n="formPackage">Preferred Package</span>
+                <select id="pkgSelect">
+                  <option value="global" data-i18n="optGlobal">Tri-Continental 3-in-1 (EUR 195 / $210)</option>
+                  <option value="pilot" data-i18n="optPilot">Single-Market Pilot (EUR 120 / $129)</option>
+                  <option value="hybrid" data-i18n="optHybrid">Hybrid Base + Rev Share (EUR 120 + 15-20%)</option>
+                  <option value="custom" data-i18n="optCustom">Custom Campaign / Spec-Ad</option>
+                </select>
+              </label>
+
+              <label>
+                <span data-i18n="formMarket">Target Market</span>
+                <select id="marketSelect">
+                  <option value="All 3 Markets (DE + EN + ES)">DE + EN + ES (All)</option>
+                  <option value="German DACH (@weltgeistdogukan)">German DACH (DE/AT/CH)</option>
+                  <option value="English US & Anglo (@iamdogukanhakan)">English US/UK/CA/AU</option>
+                  <option value="Spanish IG + TikTok (@destellodogukan)">Spanish ES &amp; LATAM</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span data-i18n="formGoal">Campaign Goal (Optional)</span>
+              <input type="text" id="goalInput" placeholder="e.g. App installs, Q1 awareness, Whitelisting creatives" />
+            </label>
+
+            <button type="submit" class="btn btn-gold btn-full" data-i18n="formSubmit">Open Pre-Filled Email Brief</button>
+            <p class="form-footnote" id="dataFootnote"></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Dogukan Hakan</strong> - <span data-i18n="footerTag">100% Organic Multilingual Science &amp; Nature Network</span>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <strong>Dogukan Hakan</strong>
+        <span data-i18n="footerCopy">100% Organic Multilingual Science &amp; Nature Network</span>
       </div>
       <div class="footer-links">
-        <a href="https://www.instagram.com/weltgeistdogukan/" target="_blank" rel="noopener noreferrer">@weltgeistdogukan (DE)</a>
-        <a href="https://www.instagram.com/destellodogukan/" target="_blank" rel="noopener noreferrer">@destellodogukan (ES)</a>
-        <a href="https://www.tiktok.com/@destellodogukan" target="_blank" rel="noopener noreferrer">TikTok (ES)</a>
-        <a href="https://www.instagram.com/iamdogukanhakan/" target="_blank" rel="noopener noreferrer">@iamdogukanhakan (EN)</a>
+        <a href="https://www.instagram.com/weltgeistdogukan/" target="_blank" rel="noopener">IG DE</a>
+        <a href="https://www.instagram.com/destellodogukan/" target="_blank" rel="noopener">IG ES</a>
+        <a href="https://www.tiktok.com/@destellodogukan" target="_blank" rel="noopener">TikTok ES</a>
+        <a href="https://www.instagram.com/iamdogukanhakan/" target="_blank" rel="noopener">IG EN</a>
+        <a href="https://www.youtube.com/@iamdogukanhakan" target="_blank" rel="noopener">YouTube EN</a>
       </div>
     </div>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
