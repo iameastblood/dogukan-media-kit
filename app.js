@@ -1240,11 +1240,11 @@
       copyBtn.addEventListener("click", async () => {
         const dict = I18N[state.lang] || I18N.en;
         try {
-          await navigator.clipboard.writeText("dogukanhakann@gmail.com");
+          await navigator.clipboard.writeText("collabs@dogukanhakan.com");
           copyBtn.textContent = dict.copiedBtn;
           setTimeout(() => { copyBtn.textContent = dict.copyBtn; }, 1800);
         } catch (e) {
-          window.location.href = "mailto:dogukanhakann@gmail.com";
+          window.location.href = "mailto:collabs@dogukanhakan.com";
         }
       });
     }
@@ -1270,7 +1270,7 @@
           "",
           "Best regards,"
         ].join("\n");
-        window.location.href = `mailto:dogukanhakann@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:collabs@dogukanhakan.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       });
     }
   }
