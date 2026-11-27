@@ -11,13 +11,13 @@
     "active_ig_followers": 90628,
     "tiktok_es_followers": 9500,
     "youtube_en_followers": 4910,
-    "combined_followers": 105038,
+    "combined_followers": 107168,
     "views_30d": 2721959,
     "interactions_30d": 193194,
     "youtube_en_total_views": 2489242,
     "network_monthly_peak": 30000000,
     "de_monthly_peak": 13000000,
-    "multi_platform_footprint": 12611201
+    "multi_platform_footprint": 14688455
   },
   "instagram": {
     "weltgeistdogukan": {
@@ -141,6 +141,59 @@
         {
           "date": "2026-11-27",
           "views": 2489242
+        }
+      ],
+      "source": "yt_dlp_snapshot"
+    },
+    "curious_earth1": {
+      "channel_id": "UC6oC2g8vQV_uzZFxqHzwrdA",
+      "handle": "@curious_earth1",
+      "url": "https://www.youtube.com/@curious_earth1",
+      "subscribers": 2130,
+      "total_views": 2077254,
+      "videos": 145,
+      "views_30d": 1995427,
+      "subs_gained_30d": 1971,
+      "daily_30d": [
+        {
+          "date": "2026-10-28",
+          "views": 85542
+        },
+        {
+          "date": "2026-11-01",
+          "views": 219218
+        },
+        {
+          "date": "2026-11-04",
+          "views": 479418
+        },
+        {
+          "date": "2026-11-07",
+          "views": 661934
+        },
+        {
+          "date": "2026-11-10",
+          "views": 813007
+        },
+        {
+          "date": "2026-11-14",
+          "views": 1069360
+        },
+        {
+          "date": "2026-11-17",
+          "views": 1268848
+        },
+        {
+          "date": "2026-11-20",
+          "views": 1510463
+        },
+        {
+          "date": "2026-11-24",
+          "views": 1872697
+        },
+        {
+          "date": "2026-11-27",
+          "views": 2077254
         }
       ],
       "source": "yt_dlp_snapshot"

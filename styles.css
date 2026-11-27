@@ -162,13 +162,14 @@ a {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
 }
 
 .main-nav a {
-  font-size: 0.87rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--text-muted);
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -274,6 +275,7 @@ a {
 .btn-compact {
   padding: 8px 14px;
   font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 .btn-full {
@@ -602,8 +604,7 @@ a {
 .ch-platform-tag {
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--text-soft);
   margin-left: 4px;
 }
@@ -668,6 +669,208 @@ a {
 .ch-peak-badge {
   font-weight: 600;
   color: var(--gold);
+}
+
+.market-chip-soon {
+  border-style: dashed;
+  color: var(--text-muted);
+}
+
+/* TURKISH COMING SOON BLURRED CARD */
+.channel-card-soon {
+  position: relative;
+  overflow: hidden;
+  border-style: dashed;
+}
+
+.channel-card-soon .ch-blur-layer {
+  filter: blur(5.5px);
+  opacity: 0.34;
+  user-select: none;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.channel-card-soon .ch-soon-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 10px;
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--bg-card) 82%, transparent), color-mix(in srgb, var(--bg-card) 52%, transparent));
+}
+
+.soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 16%, var(--bg-card));
+  border: 1px solid var(--border-strong);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ch-soon-overlay strong {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.ch-soon-overlay p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.ch-links-group {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* CURIOUS EARTH FLAGSHIP SECTION */
+.ce-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 34px;
+  align-items: center;
+  box-shadow: var(--shadow);
+  background-image: radial-gradient(circle at 12% 15%, color-mix(in srgb, var(--gold) 11%, transparent), transparent 45%);
+}
+
+.ce-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.ce-logo-ring {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--gold), rgba(255, 166, 0, 0.25));
+  flex-shrink: 0;
+  box-shadow: 0 10px 28px rgba(212, 175, 106, 0.22);
+}
+
+.ce-logo-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #0a0b0e;
+}
+
+.ce-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  margin: 2px 0 0;
+  line-height: 1.1;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ce-handle {
+  font-size: 0.88rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.ce-desc {
+  margin: 0 0 22px;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.ce-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ce-kpi {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ce-kpi strong {
+  font-size: 1.32rem;
+  line-height: 1.1;
+}
+
+.ce-kpi span {
+  font-size: 0.74rem;
+  color: var(--text-soft);
+}
+
+.ce-delta {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--emerald);
+  margin-top: 2px;
+}
+
+.ce-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.ce-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  color: var(--text);
+}
+
+.ce-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ce-right {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ce-rocket-tag {
+  color: var(--emerald);
+  border-color: color-mix(in srgb, var(--emerald) 40%, transparent);
 }
 
 /* ANALYTICS PANELS */
@@ -1312,6 +1515,7 @@ a {
 @media (max-width: 980px) {
   .main-nav { display: none; }
   .hero-grid,
+  .ce-banner,
   .analytics-grid,
   .contact-card {
     grid-template-columns: 1fr;
@@ -1343,9 +1547,13 @@ a {
     grid-template-columns: 1fr;
   }
   .demo-chart-layout,
+  .ce-kpis,
   .form-row-2,
   .turnaround-steps {
     grid-template-columns: 1fr;
+  }
+  .ce-banner {
+    padding: 22px;
   }
   .contact-card {
     padding: 22px;
