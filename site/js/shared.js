@@ -323,7 +323,8 @@ export function timestamp(selector, value, cached = false, live = false) {
     : { dateStyle: "medium", timeZone: "UTC" }).format(date);
   const time = element("time", "", display + (hasTime ? " UTC" : ""));
   time.dateTime = value;
-  node.replaceChildren(live ? element("span", "live-pill", t("ui.youtubeLive")) : t(cached ? "ui.snapshot" : "ui.updated") + " · ", time);
+  if (live) node.replaceChildren(element("span", "live-pill", t("ui.youtubeLive")), " · ", time);
+  else node.replaceChildren(t(cached ? "ui.snapshot" : "ui.updated") + " · ", time);
 }
 
 export function status(selector, key) {
