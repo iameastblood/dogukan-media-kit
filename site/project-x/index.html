@@ -29,7 +29,10 @@
       width: 100%;
       height: 100%;
       display: block;
+      touch-action: none;
+      cursor: grab;
     }
+    canvas#horizon.is-dragging { cursor: grabbing; }
     .px-back {
       position: fixed;
       top: clamp(16px, 3vw, 28px);
@@ -65,77 +68,85 @@
       inset: 0;
       z-index: 5;
       pointer-events: none;
+      user-select: none;
       display: grid;
       place-items: center;
     }
-    .px-core {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    .px-emblem {
+      width: clamp(64px, 12vmin, 118px);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 0 7px #ffca91aa) drop-shadow(0 0 24px #ec681c79);
+      animation: px-breathe 4.5s ease-in-out infinite;
+    }
+    .px-refraction { animation: px-refraction 4.5s ease-in-out infinite; }
+    .px-title {
+      position: absolute;
+      bottom: clamp(54px, 11vh, 118px);
       text-align: center;
-      user-select: none;
+      isolation: isolate;
+    }
+    .px-title::before {
+      content: "";
+      position: absolute;
+      inset: -1.6rem -3.5rem;
+      z-index: -1;
+      background: radial-gradient(ellipse, #06070bd9, #06070b00 71%);
     }
     .px-soon {
-      position: absolute;
-      bottom: calc(100% + clamp(38px, 8vmin, 76px));
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 90, 54, 0.42);
-      background: rgba(10, 12, 16, 0.68);
-      backdrop-filter: blur(10px);
-      font: 700 clamp(11px, 1.5vw, 13px)/1 'JetBrains Mono', monospace;
-      letter-spacing: 0.34em;
-      text-indent: 0.34em;
-      text-transform: uppercase;
-      color: #F5F6F8;
-      box-shadow: 0 0 28px rgba(255, 90, 54, 0.22);
-      animation: soonPulse 3.2s ease-in-out infinite;
+      font: 700 clamp(2.1rem, 5.4vw, 3.8rem)/1 'Space Grotesk', sans-serif;
+      letter-spacing: 0.44em;
+      text-indent: 0.44em;
+      color: #f1c8a4;
     }
-    .px-soon::before {
+    .px-soon span {
+      background: linear-gradient(110deg, transparent 35%, #fff7e5 49%, transparent 62%) 135% 0 / 235% 100% no-repeat,
+                  linear-gradient(175deg, #fff 12%, #dce1ec 43%, #edc39c 68%, #e57948 98%);
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 16px #f3a26465);
+      animation: px-title-sweep 4.5s ease-in-out infinite;
+    }
+    .px-title::after {
       content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #FF5A36;
-      box-shadow: 0 0 10px #FF5A36;
+      display: block;
+      width: 68%;
+      height: 1px;
+      margin: .8rem auto 0;
+      background: linear-gradient(90deg, transparent, #ffbc876e, transparent);
     }
-    .px-letter {
-      font: 700 clamp(44px, 9.5vmin, 96px)/1 'Space Grotesk', sans-serif;
-      letter-spacing: -0.04em;
-      color: #F5F6F8;
-      text-shadow:
-        0 0 18px rgba(255, 90, 54, 0.65),
-        0 0 46px rgba(255, 168, 92, 0.35);
-      animation: xBreath 4.6s ease-in-out infinite;
-    }
-    .px-coord {
-      position: fixed;
-      bottom: clamp(16px, 3vw, 28px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 6;
-      pointer-events: none;
+    .px-hint {
+      position: absolute;
+      bottom: clamp(16px, 2.8vh, 26px);
       font: 500 11px/1 'JetBrains Mono', monospace;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(195, 201, 214, 0.48);
+      letter-spacing: 0.13em;
+      color: rgba(195,201,214,0.44);
       white-space: nowrap;
+      transition: color .45s ease;
     }
-    @keyframes soonPulse {
-      0%, 100% { opacity: 0.78; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-2px); }
+    .is-interacted .px-hint { color: rgba(195,201,214,0.15); }
+    @media (pointer: coarse) {
+      .px-hint-desktop { display: none; }
     }
-    @keyframes xBreath {
-      0%, 100% { opacity: 0.9; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.035); }
+    @media (pointer: fine), (pointer: none) {
+      .px-hint-touch { display: none; }
+    }
+    @keyframes px-breathe {
+      0%, 100% { scale: .98; opacity: .88; }
+      50% { scale: 1.045; opacity: 1; }
+    }
+    @keyframes px-refraction {
+      0%, 24% { transform: translateX(-115px); }
+      66%, 100% { transform: translateX(170px); }
+    }
+    @keyframes px-title-sweep {
+      0%, 24% { background-position: 135% 0, 0 0; }
+      66%, 100% { background-position: -35% 0, 0 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .px-soon, .px-letter { animation: none; }
+      .px-emblem, .px-refraction, .px-soon span { animation: none; }
+      .px-refraction { display: none; }
+      .px-hint, .px-back { transition: none; }
     }
   </style>
 </head>
@@ -143,12 +154,29 @@
   <canvas id="horizon" aria-hidden="true"></canvas>
   <a class="px-back" href="/">dogukanhakan.com</a>
   <main class="px-stage" aria-label="Project X">
-    <div class="px-core">
-      <div class="px-soon">SOON</div>
-      <h1 class="px-letter">X</h1>
-    </div>
+    <svg class="px-emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <path id="px-blades" d="M14 15h17l29 34 29-34h17l4 5-36 40 36 40-4 5H89L60 71l-29 34H14l-4-5 36-40-36-40Z"/>
+        <linearGradient id="px-metal" x1="0%" x2="80%" y1="0%" y2="100%">
+          <stop stop-color="#fff3d9"/><stop offset=".38" stop-color="#e4eaf5"/>
+          <stop offset=".7" stop-color="#ad7761"/><stop offset="1" stop-color="#f9c08b"/>
+        </linearGradient>
+        <linearGradient id="px-prism">
+          <stop stop-color="#ff933a" stop-opacity="0"/><stop offset=".38" stop-color="#ffc798" stop-opacity=".6"/>
+          <stop offset=".51" stop-color="#fff9e5"/><stop offset=".66" stop-color="#b9d9ff" stop-opacity=".8"/>
+          <stop offset="1" stop-color="#ffdbb2" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="px-clip"><use href="#px-blades"/></clipPath>
+      </defs>
+      <use href="#px-blades" fill="url(#px-metal)"/>
+      <path d="m20 20 40 43 40-43M20 100l28-31m24 0 28 31" fill="none" stroke="#fff4de" stroke-opacity=".73" stroke-width=".75"/>
+      <g clip-path="url(#px-clip)">
+        <g class="px-refraction"><path d="M-53 120 31 0h42L-11 120Z" fill="url(#px-prism)"/></g>
+      </g>
+    </svg>
+    <div class="px-title"><h1 class="px-soon"><span>SOON</span></h1></div>
+    <p class="px-hint"><span class="px-hint-desktop">DRAG TO ORBIT · SCROLL TO ZOOM</span><span class="px-hint-touch">DRAG TO ORBIT · PINCH TO ZOOM</span></p>
   </main>
-  <div class="px-coord">PROJECT X · EVENT HORIZON</div>
   <script type="module" src="/js/project-x.js"></script>
 </body>
 </html>

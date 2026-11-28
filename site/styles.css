@@ -252,8 +252,6 @@ summary { cursor: pointer; font-weight: 600; }
 .channel { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .6rem; padding: .7rem; font-size: .82rem; overflow-wrap: anywhere; }
 .channel small { display: block; color: var(--muted); }
 .channel:hover { border-color: var(--ember); }
-.toast { position: fixed; z-index: 20; bottom: 1rem; right: 1rem; max-width: calc(100% - 2rem); padding: .75rem 1rem; border-radius: 7px; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); box-shadow: 0 12px 35px #0004; }
-.toast:empty { display: none; }
 
 .player { width: min(92vw, 820px); max-height: 88dvh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: 0 20px 70px #0008; }
 .player[open] { animation: arrive .3s var(--ease); }

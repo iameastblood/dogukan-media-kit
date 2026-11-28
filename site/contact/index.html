@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://dogukanhakan.com/contact">
   <link rel="stylesheet" href="/styles.css">
   
+  <link rel="stylesheet" href="/css/contact.css">
   <script type="module" src="/js/shared.js"></script>
   <script type="module" src="/js/contact.js"></script>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -62,8 +63,16 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="hero blueprint"><div class="wrap sub-hero">
-      <p class="eyebrow"><span data-i18n="contact.over">Direct collaboration desk</span></p><h1><span data-i18n="contact.heading">Work with Doğukan Hakan.</span></h1><p class="lead"><span data-i18n="contact.meta">Contact Doğukan Hakan for sponsorships, Curious Earth integrations or AI production collaborations.</span></p>
+      <p class="eyebrow"><span data-i18n="contact.over">Direct collaboration desk</span></p><h1><span data-i18n="contact.heading">Work with Doğukan Hakan.</span></h1><p class="lead"><span data-i18n="contact.meta">Contact Doğukan Hakan for sponsorships, Curious Earth integrations or documentary collaborations.</span></p>
       <div class="actions"><a class="email-link" id="email-address" href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a><button type="button" id="copy-email" class="button"><span data-i18n="contact.copy">Copy email</span></button></div>
+      <div class="email-copy-status" id="email-copy-status" role="status" aria-live="polite"></div>
+      <div class="contact-telegram">
+        <img src="/assets/logos/telegram.png" alt="" width="20" height="20" class="contact-tg-icon">
+        <span class="contact-tg-label" data-i18n="contact.telegramLabel">Telegram</span>
+        <a class="contact-tg-link" href="https://t.me/iamdogukanhakan" target="_blank" rel="noopener noreferrer">@iamdogukanhakan</a>
+        <button type="button" id="copy-telegram" class="button" aria-label="Copy handle" data-i18n-label="contact.telegramCopy"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-check" aria-hidden="true">✓</span></button>
+        <span id="telegram-status" class="contact-sr-only" role="status" aria-live="polite"></span>
+      </div>
     </div></section>
     <div class="wrap section contact-grid">
       <section class="panel brief" data-reveal>
@@ -81,7 +90,120 @@
       </section>
       <section class="channels-section" data-reveal><h2><span data-i18n="contact.channels">Official channels</span></h2><div id="channels" class="channels-grid"></div></section>
     </div>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <section class="wrap section payment-section" id="direct-support" data-reveal>
+      <header class="payment-header">
+        <p class="eyebrow"><span data-i18n="contact.payOver">Direct Payment &amp; Support</span></p>
+        <h2><span data-i18n="contact.payHeading">Crypto &amp; Bank Accounts</span></h2>
+        <p class="muted"><span data-i18n="contact.payIntro">For sponsorship invoices, direct collaborations, or supporting independent science documentaries. Hover or tap any card to reveal the full address.</span></p>
+      </header>
+      <div class="payment-deck">
+        <article class="pay-card" data-network="evm" tabindex="0" aria-labelledby="pay-evm">
+          <div class="pay-fx" aria-hidden="true"></div>
+          <div class="pay-card-head">
+            <div><h3 id="pay-evm">EVM Multi-Chain</h3><p class="pay-sub"><span data-i18n="contact.evmBadge">USDC / USDT · L1 &amp; L2</span></p></div>
+          </div>
+          <ul class="pay-networks">
+            <li title="Ethereum"><img src="/assets/crypto/eth.png" alt="" width="17" height="17" loading="lazy"><span>Ethereum</span></li>
+            <li title="BNB Chain"><img src="/assets/crypto/bnb.png" alt="" width="17" height="17" loading="lazy"><span>BNB Chain</span></li>
+            <li title="Base"><img src="/assets/crypto/base.png" alt="" width="17" height="17" loading="lazy"><span>Base</span></li>
+            <li title="Arbitrum"><img src="/assets/crypto/arb.png" alt="" width="17" height="17" loading="lazy"><span>Arbitrum</span></li>
+            <li title="Polygon"><img src="/assets/crypto/pol.png" alt="" width="17" height="17" loading="lazy"><span>Polygon</span></li>
+            <li title="Avalanche"><img src="/assets/crypto/avax.png" alt="" width="17" height="17" loading="lazy"><span>Avalanche</span></li>
+            <li title="Optimism"><img src="/assets/crypto/op.png" alt="" width="17" height="17" loading="lazy"><span>Optimism</span></li>
+          </ul>
+          <div class="pay-address">
+            <div class="pay-addr-box"><code class="pay-addr-masked" aria-hidden="true">0x8E8B •••• •••• 0a73</code><code class="pay-addr-full" dir="ltr">0x8E8BD970c518e283b59D8915a5Ce6dA7401D0a73</code></div>
+            <button class="button pay-copy-btn" type="button" aria-describedby="pay-evm"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-check" aria-hidden="true">✓</span><span data-i18n="contact.payCopy">Copy</span></button>
+          </div>
+        </article>
+        <div class="payment-crypto-grid">
+          <article class="pay-card" data-network="btc" tabindex="0" aria-labelledby="pay-btc">
+            <div class="pay-fx" aria-hidden="true"></div>
+            <div class="pay-card-head">
+              <img src="/assets/crypto/btc.png" alt="" width="34" height="34" loading="lazy">
+              <div><h3 id="pay-btc">Bitcoin</h3><p class="pay-sub">BTC · Native SegWit</p></div>
+            </div>
+            <div class="pay-address">
+              <div class="pay-addr-box"><code class="pay-addr-masked" aria-hidden="true">bc1qkd •••• •••• qvnrc</code><code class="pay-addr-full" dir="ltr">bc1qkdjccmzj8zkw292s8x4tsj5ccyda9csh7qvnrc</code></div>
+              <button class="button pay-copy-btn" type="button" aria-describedby="pay-btc"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-check" aria-hidden="true">✓</span><span data-i18n="contact.payCopy">Copy</span></button>
+            </div>
+          </article>
+          <article class="pay-card" data-network="sol" tabindex="0" aria-labelledby="pay-sol">
+            <div class="pay-fx" aria-hidden="true"></div>
+            <div class="pay-card-head">
+              <img src="/assets/crypto/sol.png" alt="" width="34" height="34" loading="lazy">
+              <div><h3 id="pay-sol">Solana</h3><p class="pay-sub">SOL · SPL / USDC</p></div>
+            </div>
+            <div class="pay-address">
+              <div class="pay-addr-box"><code class="pay-addr-masked" aria-hidden="true">7jFuoa •••• •••• qEWjv</code><code class="pay-addr-full" dir="ltr">7jFuoa8e8C6bwNnN8LEdeLp3KmveL3iXxcdfAhjqEWjv</code></div>
+              <button class="button pay-copy-btn" type="button" aria-describedby="pay-sol"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-check" aria-hidden="true">✓</span><span data-i18n="contact.payCopy">Copy</span></button>
+            </div>
+          </article>
+          <article class="pay-card" data-network="sui" tabindex="0" aria-labelledby="pay-sui">
+            <div class="pay-fx" aria-hidden="true"></div>
+            <div class="pay-card-head">
+              <img src="/assets/crypto/sui.png" alt="" width="34" height="34" loading="lazy">
+              <div><h3 id="pay-sui">Sui</h3><p class="pay-sub">SUI Network</p></div>
+            </div>
+            <div class="pay-address">
+              <div class="pay-addr-box"><code class="pay-addr-masked" aria-hidden="true">0x74ea •••• •••• 2b5f5</code><code class="pay-addr-full" dir="ltr">0x74ea16e9bfea6c5bde01a66ffe5cff476fd335680cbd12da45e73f43fc52b5f5</code></div>
+              <button class="button pay-copy-btn" type="button" aria-describedby="pay-sui"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-check" aria-hidden="true">✓</span><span data-i18n="contact.payCopy">Copy</span></button>
+            </div>
+          </article>
+          <article class="pay-card" data-network="apt" tabindex="0" aria-labelledby="pay-apt">
+            <div class="pay-fx" aria-hidden="true"></div>
+            <div class="pay-card-head">
+              <img src="/assets/crypto/apt.png" alt="" width="34" height="34" loading="lazy">
+              <div><h3 id="pay-apt">Aptos</h3><p class="pay-sub">APT Network</p></div>
+            </div>
+            <div class="pay-address">
+              <div class="pay-addr-box"><code class="pay-addr-masked" aria-hidden="true">0x16c8 •••• •••• b163a</code><code class="pay-addr-full" dir="ltr">0x16c8a9925c2e8ac47e447189a9941a5e5e65e1a83474c7816b32cecdcceb163a</code></div>
+              <button class="button pay-copy-btn" type="button" aria-describedby="pay-apt"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-check" aria-hidden="true">✓</span><span data-i18n="contact.payCopy">Copy</span></button>
+            </div>
+          </article>
+        </div>
+        <div class="payment-bank-header">
+          <h3><span data-i18n="contact.bankHeading">Bank Transfer (IBAN)</span></h3>
+          <p><span data-i18n="contact.bankRecipient">Recipient</span> <strong>Doğukan Hakan</strong></p>
+        </div>
+        <div class="payment-bank-grid">
+          <article class="pay-card" data-network="usd" tabindex="0" aria-labelledby="pay-usd">
+            <div class="pay-fx" aria-hidden="true"></div>
+            <div class="pay-card-head">
+              <img src="/assets/crypto/usd.png" alt="" width="34" height="34" loading="lazy">
+              <div><h3 id="pay-usd"><span data-i18n="contact.bankUsd">US Dollar (USD)</span></h3></div>
+            </div>
+            <div class="pay-address">
+              <div class="pay-addr-box"><code class="pay-addr-masked" aria-hidden="true">TR68 0006 •••• •••• 7021 83</code><code class="pay-addr-full" dir="ltr">TR68 0006 4000 0021 1320 7021 83</code></div>
+              <button class="button pay-copy-btn" type="button" aria-describedby="pay-usd"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-check" aria-hidden="true">✓</span><span data-i18n="contact.payCopy">Copy</span></button>
+            </div>
+          </article>
+          <article class="pay-card" data-network="eur" tabindex="0" aria-labelledby="pay-eur">
+            <div class="pay-fx" aria-hidden="true"></div>
+            <div class="pay-card-head">
+              <img src="/assets/crypto/eur.png" alt="" width="34" height="34" loading="lazy">
+              <div><h3 id="pay-eur"><span data-i18n="contact.bankEur">Euro (EUR)</span></h3></div>
+            </div>
+            <div class="pay-address">
+              <div class="pay-addr-box"><code class="pay-addr-masked" aria-hidden="true">TR51 0006 •••• •••• 7021 98</code><code class="pay-addr-full" dir="ltr">TR51 0006 4000 0021 1320 7021 98</code></div>
+              <button class="button pay-copy-btn" type="button" aria-describedby="pay-eur"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-check" aria-hidden="true">✓</span><span data-i18n="contact.payCopy">Copy</span></button>
+            </div>
+          </article>
+          <article class="pay-card" data-network="try" tabindex="0" aria-labelledby="pay-try">
+            <div class="pay-fx" aria-hidden="true"></div>
+            <div class="pay-card-head">
+              <img src="/assets/crypto/try.png" alt="" width="34" height="34" loading="lazy">
+              <div><h3 id="pay-try"><span data-i18n="contact.bankTry">Turkish Lira (TRY)</span></h3></div>
+            </div>
+            <div class="pay-address">
+              <div class="pay-addr-box"><code class="pay-addr-masked" aria-hidden="true">TR62 0006 •••• •••• 8725 39</code><code class="pay-addr-full" dir="ltr">TR62 0006 4000 0012 0003 8725 39</code></div>
+              <button class="button pay-copy-btn" type="button" aria-describedby="pay-try"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-check" aria-hidden="true">✓</span><span data-i18n="contact.payCopy">Copy</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div id="payment-status" class="contact-sr-only" role="status" aria-live="polite"></div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">

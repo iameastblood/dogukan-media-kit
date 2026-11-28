@@ -30,9 +30,24 @@ METRIC_FORMATTERS = (
 WORKER = ROOT / "src/worker.js"
 LOGOS = {
     "instagram", "youtube", "facebook", "tiktok", "tiktok-white",
-    "x", "x-white", "threads", "threads-white", "github", "github-white",
+    "x", "x-white", "threads", "threads-white", "github", "github-white", "telegram",
 }
+CRYPTO_ICONS = ("btc", "eth", "bnb", "base", "arb", "pol", "avax", "op", "sol", "sui", "apt", "usd", "eur", "try")
+GARGANTUA_MODULES = ("kerr", "colour", "shader")
+PAYMENT_ADDRESSES = (
+    "0x8E8BD970c518e283b59D8915a5Ce6dA7401D0a73",
+    "bc1qkdjccmzj8zkw292s8x4tsj5ccyda9csh7qvnrc",
+    "7jFuoa8e8C6bwNnN8LEdeLp3KmveL3iXxcdfAhjqEWjv",
+    "0x74ea16e9bfea6c5bde01a66ffe5cff476fd335680cbd12da45e73f43fc52b5f5",
+    "0x16c8a9925c2e8ac47e447189a9941a5e5e65e1a83474c7816b32cecdcceb163a",
+    "TR68 0006 4000 0021 1320 7021 83",
+    "TR51 0006 4000 0021 1320 7021 98",
+    "TR62 0006 4000 0012 0003 8725 39",
+)
 FORBIDDEN = {
+    "automation wording": re.compile(
+        r"\b(?:autonomous ai|ai systems lab|channel factory|synthetic voice|ai production collaborations)\b", re.I
+    ),
     "personal address": re.compile("dogukanhakann" + r"@gmail\.com", re.I),
     "verification claim": re.compile(r"\bveri" + r"fied\b|\bmavi\s+t[ıi]k\b", re.I),
     "private project name": re.compile(r"\b(?:KPS" + r"S|EXI" + r"T)\b", re.I),
@@ -124,7 +139,10 @@ def verify():
         *(SITE / "assets/logos" / f"{logo}.png" for logo in LOGOS),
         *(SITE / "assets" / name for name in ("dogukan-hero.jpg", "dogukan-portrait.jpg", "curious-earth-logo.png",
                                                    "ai-mascot.png")),
-        *(SITE / "assets" / name for name in ICONS), SITE / "css/kaizen-motion.css",
+        *(SITE / "assets" / name for name in ICONS), SITE / "css/kaizen-motion.css", SITE / "css/contact.css",
+        *(SITE / "assets/crypto" / f"{name}.png" for name in CRYPTO_ICONS),
+        *(SITE / "js/gargantua" / f"{name}.js" for name in GARGANTUA_MODULES),
+        SITE / "assets/project-x-sky.webp",
         SITE / "public_metrics.json", SITE / "media_kit_fallback.json", SITE / "assistant_ideas.json", SITE / "tweets_feed.json",
         ROOT / "wrangler.jsonc", WORKER,
     ]
@@ -154,7 +172,8 @@ def verify():
             errors.append(f"{where}: unresolved fragment {reference}")
 
     text_files = [path for path in SITE.rglob("*") if path.suffix in {".html", ".js", ".css", ".json", ".jsonc"}]
-    files = sorted(set(text_files + [ROOT / "wrangler.jsonc", WORKER, SITE / "assets/favicon.svg"]))
+    legacy_files = [path for path in ROOT.iterdir() if path.suffix in {".html", ".js", ".css", ".json"}]
+    files = sorted(set(text_files + legacy_files + [ROOT / "wrangler.jsonc", WORKER, SITE / "assets/favicon.svg"]))
     texts = {}
     for path in files:
         if not path.is_file():
@@ -166,6 +185,9 @@ def verify():
             errors.append(f"{where}: invalid UTF-8 ({error})")
             continue
         texts[path] = source
+        if path in legacy_files:
+            check_copy(source, where)
+            continue
         if path.suffix in {".json", ".jsonc"}:
             try:
                 payloads[path] = json.loads(source, parse_constant=reject_nonfinite)
@@ -193,7 +215,8 @@ def verify():
         ) for key in ("aktif_kampanyalar", "yaklasan_belgesel_fikirleri")
     ):
         errors.append("assistant_ideas.json: expected campaign and documentary idea lists")
-    for name in ICONS[1:]:
+    pngs = (*ICONS[1:], *(f"logos/{name}.png" for name in LOGOS), *(f"crypto/{name}.png" for name in CRYPTO_ICONS))
+    for name in pngs:
         icon = SITE / "assets" / name
         if icon.is_file() and icon.read_bytes()[:8] != bytes.fromhex("89504e470d0a1a0a"):
             errors.append(f"{name}: invalid PNG signature")
@@ -206,9 +229,9 @@ def verify():
 
     for path, parsed in markup.items():
         page = path.relative_to(SITE).as_posix()
+        for line, message in parsed.i18n_issues:
+            errors.append(f"{page}:{line}: {message}")
         if page in (*MAIN_PAGES, "404.html"):
-            for line, message in parsed.i18n_issues:
-                errors.append(f"{page}:{line}: {message}")
             checks = (
                 ("link", {"rel": "icon", "href": "/assets/favicon.svg"}),
                 ("link", {"rel": "icon", "href": "/assets/favicon-32.png", "sizes": "32x32"}),
@@ -248,15 +271,26 @@ def verify():
             errors.append(f"{page}: missing About canonical URL")
         if page in MAIN_PAGES and not any(tag == "body" and attrs.get("data-page") for tag, attrs in parsed.tags):
             errors.append(f"{page}: missing concierge page marker")
-        if page == "project-x/index.html" and any(tag == "body" and attrs.get("data-page") for tag, attrs in parsed.tags):
-            errors.append(f"{page}: unexpected concierge page marker")
+        if page == "project-x/index.html":
+            if any(tag == "body" and "data-page" in attrs for tag, attrs in parsed.tags):
+                errors.append(f"{page}: unexpected concierge page marker")
+            if not any(tag == "meta" and attrs.get("name") == "robots" and attrs.get("content") == "noindex, nofollow"
+                       for tag, attrs in parsed.tags):
+                errors.append(f"{page}: missing noindex, nofollow metadata")
         for line, reference in parsed.paths:
             check_path(reference, f"{path.relative_to(ROOT)}:{line}", path)
         if any("chart.js" in script.casefold() or "chart.umd" in script.casefold() for script in parsed.scripts):
             errors.append(f"{page}: load Chart.js through shared.js")
 
+    contact = texts.get(SITE / "contact/index.html", "")
+    addresses = re.findall(r'<code class="pay-addr-full" dir="ltr">([^<]+)</code>', contact)
+    if tuple(addresses) != PAYMENT_ADDRESSES:
+        errors.append("contact/index.html: payment addresses or IBANs differ from the V6 contract")
+
     known_keys = set().union(*(page.keys for page in markup.values()))
     for path, source in texts.items():
+        if path in legacy_files:
+            continue
         if path.suffix == ".js":
             modules = re.findall(r'''\b(?:from\s+|import\s*(?:\(\s*)?)["']([^"']+)''', source)
             literals = re.findall(r'''["'](/[a-zA-Z0-9_./-]+\.(?:js|json|png|webp|jpg|css))["']''', source)
@@ -283,6 +317,7 @@ def verify():
         known_keys.update(f"decision.{case}{ending}" for ending in
                           ("Tab", "Title", "Question", "Option1", "Option2", "Option3", "Explain"))
     known_keys.update(METRIC_FORMATTERS)
+    known_keys.update(f"contact.{kind}" for kind in ("sponsor", "studio", "ai"))
     for category in ("science", "engineering", "nature", "ancient", "climate"):
         known_keys.add(f"suggest.hint.{category}")
     for season in ("halloween", "blackfriday", "newyear"):
@@ -313,6 +348,9 @@ def verify():
                 errors.append(f"i18n/{language}.json: expected one {{count}} in {key}")
         if obsolete:
             errors.append(f"i18n/{language}.json: obsolete keys {obsolete}")
+        unused_contact = {key for key in dictionary if key.startswith("contact.") and key not in known_keys}
+        if unused_contact:
+            errors.append(f"i18n/{language}.json: unregistered Contact keys {sorted(unused_contact)}")
         if absent or extra or blank or wrong_tokens:
             errors.append(f"i18n/{language}.json: missing {sorted(absent)}, extra {sorted(extra)}, blank {blank}, placeholders {wrong_tokens}")
 
