@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try {if (localStorage.getItem('dh_theme') === 'light') document.documentElement.dataset.theme = 'light';} catch {}</script>
+  <title data-i18n="studio.title">Curious Earth Studio · Doğukan Hakan</title>
+  <meta name="description" content="Original science, engineering and natural-world documentaries from Curious Earth." data-i18n-content="studio.meta">
+  <link rel="canonical" href="https://dogukanhakan.com/curious-earth">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="/js/shared.js"></script>
+  <script type="module" src="/js/curious-earth.js"></script>
+</head>
+<body>
+  <a data-i18n="nav.skip" class="skip" href="/curious-earth#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="/">DOĞUKAN HAKAN</a>
+      <nav id="navigation" aria-label="Site navigation" data-i18n-label="nav.access"><a data-i18n="nav.home" href="/">Home</a><a data-i18n="nav.kit" href="/media-kit">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth" aria-current="page">Curious Earth</a><a data-i18n="nav.contact" href="/contact">Contact</a>
+        <a class="amg amg-mobile" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+      </nav>
+      <div class="utilities">
+        <div class="language" role="group" data-i18n-label="nav.language" aria-label="Language">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button><button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button><button type="button" data-lang="tr" lang="tr" aria-pressed="false">TR</button>
+        </div>
+        <button type="button" class="icon-button theme-button" id="theme" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.7A9 9 0 0 1 8.3 3.2 9 9 0 1 0 20.8 15.7Z"/></svg>
+        </button>
+        <a class="amg amg-desktop" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+        <button type="button" class="icon-button menu-button" id="menu" aria-controls="navigation" aria-expanded="false" data-i18n-label="nav.menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero blueprint">
+      <div class="wrap sub-hero">
+        <div class="studio-intro">
+          <div><p data-i18n="studio.over" class="eyebrow">Documentary studio</p><h1>Curious Earth.</h1><p data-i18n="studio.meta" class="lead">Original science, engineering and natural-world documentaries from Curious Earth.</p>
+          <div class="actions"><a class="button primary" href="https://www.youtube.com/@curious_earth1" target="_blank" rel="noopener noreferrer"><span class="logo" aria-hidden="true"><img src="/assets/logos/youtube.png" alt="" width="24" height="24"></span><span data-i18n="studio.watch">Watch on YouTube</span></a></div></div>
+          <img class="studio-mark" src="/assets/curious-earth-logo.png" alt="Curious Earth" width="240" height="240" fetchpriority="high">
+        </div>
+        <dl class="stats"><div><dt data-i18n="ui.subscribers">Subscribers</dt><dd id="subscribers">⋯</dd></div><div><dt data-i18n="ui.views">Views</dt><dd id="views">⋯</dd></div><div><dt data-i18n="ui.videos">Videos</dt><dd id="video-count">⋯</dd></div></dl><p class="stamp" id="data-stamp" hidden></p>
+      </div>
+    </section>
+    <section class="wrap section"><div class="section-head" data-reveal><p data-i18n="studio.breakoutOver" class="eyebrow">01 / Channel performance</p><h2 data-i18n="studio.breakout">30-day breakout curve</h2></div>
+      <article class="panel chart-panel" data-reveal>
+  <h3 data-i18n="studio.breakout">30-day breakout curve</h3><p data-i18n="studio.breakoutCopy" class="muted">Cumulative channel views at the recorded dates.</p><p id="studio-summary" class="mono muted"></p>
+  <div class="chart-box"><canvas id="studio-chart" role="img" data-i18n-label="studio.breakout" aria-label="30-day breakout curve"></canvas></div>
+  <p class="chart-notice muted" data-i18n="ui.chartUnavailable" hidden>The interactive chart could not load. View the data below.</p>
+  <details class="chart-data" hidden><summary data-i18n="ui.chartData">Chart data</summary><div></div></details>
+</article>
+    </section>
+    <section class="wrap section"><div class="section-head" data-reveal><p data-i18n="studio.filmsOver" class="eyebrow">02 / Watch the films</p><h2 data-i18n="studio.films">Top documentaries &amp; Shorts</h2></div><p class="stamp" id="video-stamp" hidden></p><div id="films" class="cinema-grid"></div><p id="films-status" class="muted" role="status" hidden></p></section>
+    <section class="wrap section"><div class="panel callout" data-reveal><p data-i18n="studio.integrationOver" class="eyebrow">03 / Partnerships</p><h2 data-i18n="studio.integration">Documentary integrations</h2><p data-i18n="studio.integrationCopy">Original films run 8–15 minutes. A dedicated 60–90 second mid-roll connects the product to the episode’s topic. Dubbing is available in up to 10 languages.</p><div class="actions"><a data-i18n="studio.inquire" class="button primary" href="/contact?type=studio" >Request a concept</a><a data-i18n="home.kit" class="button" href="/media-kit" >Brand Media Kit</a></div></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div><a class="wordmark" href="/">DOĞUKAN HAKAN</a><p data-i18n="footer.copy">Science media &amp; production systems</p></div>
+      <nav aria-label="Footer navigation" data-i18n-label="nav.footer"><a data-i18n="nav.home" href="/">Home</a><a data-i18n="nav.kit" href="/media-kit">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth" aria-current="page">Curious Earth</a><a data-i18n="nav.contact" href="/contact">Contact</a></nav>
+      <a href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a>
+    </div>
+  </footer>
+</body>
+</html>

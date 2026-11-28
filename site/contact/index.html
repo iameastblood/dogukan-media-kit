@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try {if (localStorage.getItem('dh_theme') === 'light') document.documentElement.dataset.theme = 'light';} catch {}</script>
+  <title data-i18n="contact.title">Contact · Doğukan Hakan</title>
+  <meta name="description" content="Contact Doğukan Hakan for sponsorships, Curious Earth integrations or AI production collaborations." data-i18n-content="contact.meta">
+  <link rel="canonical" href="https://dogukanhakan.com/contact">
+  <link rel="stylesheet" href="/styles.css">
+  
+  <script type="module" src="/js/shared.js"></script>
+  <script type="module" src="/js/contact.js"></script>
+</head>
+<body>
+  <a data-i18n="nav.skip" class="skip" href="/contact#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="/">DOĞUKAN HAKAN</a>
+      <nav id="navigation" aria-label="Site navigation" data-i18n-label="nav.access"><a data-i18n="nav.home" href="/">Home</a><a data-i18n="nav.kit" href="/media-kit">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth">Curious Earth</a><a data-i18n="nav.contact" href="/contact" aria-current="page">Contact</a>
+        <a class="amg amg-mobile" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+      </nav>
+      <div class="utilities">
+        <div class="language" role="group" data-i18n-label="nav.language" aria-label="Language">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button><button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button><button type="button" data-lang="tr" lang="tr" aria-pressed="false">TR</button>
+        </div>
+        <button type="button" class="icon-button theme-button" id="theme" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.7A9 9 0 0 1 8.3 3.2 9 9 0 1 0 20.8 15.7Z"/></svg>
+        </button>
+        <a class="amg amg-desktop" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+        <button type="button" class="icon-button menu-button" id="menu" aria-controls="navigation" aria-expanded="false" data-i18n-label="nav.menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero blueprint"><div class="wrap sub-hero">
+      <p data-i18n="contact.over" class="eyebrow">Direct collaboration desk</p><h1 data-i18n="contact.heading">Work with Doğukan Hakan.</h1><p data-i18n="contact.meta" class="lead">Contact Doğukan Hakan for sponsorships, Curious Earth integrations or AI production collaborations.</p>
+      <div class="actions"><a class="email-link" id="email-address" href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a><button data-i18n="contact.copy" type="button" id="copy-email" class="button">Copy email</button></div>
+    </div></section>
+    <div class="wrap section contact-grid">
+      <section class="panel brief" data-reveal>
+        <h2 data-i18n="contact.brief">Draft a brief</h2><p data-i18n="contact.info" class="muted">This opens a prefilled draft in your email app for you to review and send.</p>
+        <p id="brief-package" class="stamp" hidden></p>
+        <form id="brief">
+          <label><span data-i18n="contact.brand">Brand or organization</span><input name="brand" required maxlength="100" autocomplete="organization"></label>
+          <div class="form-row">
+            <label><span data-i18n="contact.type">Inquiry type</span><select name="type"><option data-i18n="contact.sponsor" value="sponsor">Brand sponsorship</option><option data-i18n="contact.studio" value="studio">Curious Earth integration</option><option data-i18n="contact.ai" value="ai">AI systems collaboration</option></select></label>
+            <label><span data-i18n="contact.budget">Budget</span><select name="budget"><option data-i18n="contact.discuss" value="">To discuss</option><option>€120–€195</option><option>€196–€499</option><option>€500–€999</option><option>€1,000+</option></select></label>
+          </div>
+          <label><span data-i18n="contact.message">What are you planning?</span><textarea name="message" rows="5" required maxlength="1200" data-i18n-placeholder="contact.placeholder" placeholder="Product, target market, timeline or a link to your brief"></textarea></label>
+          <button class="button primary" type="submit"><span data-i18n="contact.compose">Open email draft</span></button>
+        </form>
+      </section>
+      <section class="channels-section" data-reveal><h2 data-i18n="contact.channels">Official channels</h2><div id="channels" class="channels-grid"></div></section>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div><a class="wordmark" href="/">DOĞUKAN HAKAN</a><p data-i18n="footer.copy">Science media &amp; production systems</p></div>
+      <nav aria-label="Footer navigation" data-i18n-label="nav.footer"><a data-i18n="nav.home" href="/">Home</a><a data-i18n="nav.kit" href="/media-kit">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth">Curious Earth</a><a data-i18n="nav.contact" href="/contact" aria-current="page">Contact</a></nav>
+      <a href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a>
+    </div>
+  </footer>
+</body>
+</html>

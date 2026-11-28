@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1",
+  "schema_version": "3.0",
   "generated_at": "2026-11-27",
   "channels_active": [
     "weltgeistdogukan",
@@ -11,13 +11,13 @@
     "active_ig_followers": 90628,
     "tiktok_es_followers": 9500,
     "youtube_en_followers": 4910,
-    "combined_followers": 107168,
+    "combined_followers": 107178,
     "views_30d": 2721959,
     "interactions_30d": 193194,
-    "youtube_en_total_views": 2489242,
+    "youtube_en_total_views": 2489839,
     "network_monthly_peak": 30000000,
     "de_monthly_peak": 13000000,
-    "multi_platform_footprint": 14688455
+    "multi_platform_footprint": 14689052
   },
   "instagram": {
     "weltgeistdogukan": {
@@ -97,7 +97,7 @@
       "handle": "@iamdogukanhakan",
       "url": "https://www.youtube.com/@iamdogukanhakan",
       "subscribers": 4910,
-      "total_views": 2489242,
+      "total_views": 2489839,
       "videos": 342,
       "views_30d": 39685,
       "subs_gained_30d": 80,
@@ -143,13 +143,109 @@
           "views": 2489242
         }
       ],
-      "source": "yt_dlp_snapshot"
+      "source": "youtube_data_api_v3",
+      "fetched_at": "2026-11-27T23:51:36Z",
+      "top_videos": {
+        "source": "youtube_data_api_v3",
+        "ranking": "most_popular_public",
+        "fetched_at": "2026-11-27T23:51:36Z",
+        "items": [
+          {
+            "id": "YdaxLSqvDjg",
+            "title": "18 Animals With Sounds That Shouldn't Exist",
+            "url": "https://www.youtube.com/watch?v=YdaxLSqvDjg",
+            "thumbnail_url": "https://i.ytimg.com/vi/YdaxLSqvDjg/maxresdefault.jpg",
+            "published_at": "2026-05-02T11:58:40Z",
+            "duration_sec": 86,
+            "format": "shorts",
+            "view_count": 1808824,
+            "like_count": 23886
+          },
+          {
+            "id": "xK49-ve5KjM",
+            "title": "This Bird Sounds Like a Machine Gun, No Joke 😳",
+            "url": "https://www.youtube.com/watch?v=xK49-ve5KjM",
+            "thumbnail_url": "https://i.ytimg.com/vi/xK49-ve5KjM/maxresdefault.jpg",
+            "published_at": "2026-08-28T10:18:31Z",
+            "duration_sec": 64,
+            "format": "shorts",
+            "view_count": 193915,
+            "like_count": 2767
+          },
+          {
+            "id": "gEMjC0GF8Yg",
+            "title": "You Won't Believe This Animal Actually Exists 😨 #Nature #Scary",
+            "url": "https://www.youtube.com/watch?v=gEMjC0GF8Yg",
+            "thumbnail_url": "https://i.ytimg.com/vi/gEMjC0GF8Yg/maxresdefault.jpg",
+            "published_at": "2026-08-29T12:05:13Z",
+            "duration_sec": 64,
+            "format": "shorts",
+            "view_count": 47598,
+            "like_count": 672
+          },
+          {
+            "id": "g69mD-hrGb4",
+            "title": "Don't Go Into The Woods If You Hear This ⚠️ #birds #creepy",
+            "url": "https://www.youtube.com/watch?v=g69mD-hrGb4",
+            "thumbnail_url": "https://i.ytimg.com/vi/g69mD-hrGb4/maxresdefault.jpg",
+            "published_at": "2026-09-16T14:57:11Z",
+            "duration_sec": 64,
+            "format": "shorts",
+            "view_count": 19116,
+            "like_count": 252
+          },
+          {
+            "id": "RUhnWgV0tWM",
+            "title": "Birds With The Most Shocking Behaviors 💀 #Shorts",
+            "url": "https://www.youtube.com/watch?v=RUhnWgV0tWM",
+            "thumbnail_url": "https://i.ytimg.com/vi/RUhnWgV0tWM/maxresdefault.jpg",
+            "published_at": "2026-09-18T05:00:26Z",
+            "duration_sec": 54,
+            "format": "shorts",
+            "view_count": 12924,
+            "like_count": 239
+          },
+          {
+            "id": "dQmDww6Nam4",
+            "title": "This Parasite Eats a Fish's Tongue And Becomes It",
+            "url": "https://www.youtube.com/watch?v=dQmDww6Nam4",
+            "thumbnail_url": "https://i.ytimg.com/vi/dQmDww6Nam4/maxresdefault.jpg",
+            "published_at": "2026-04-20T07:03:51Z",
+            "duration_sec": 50,
+            "format": "shorts",
+            "view_count": 12697,
+            "like_count": 324
+          },
+          {
+            "id": "isxIiN65tbg",
+            "title": "What Actually Happens When A Seal Chooses You?",
+            "url": "https://www.youtube.com/watch?v=isxIiN65tbg",
+            "thumbnail_url": "https://i.ytimg.com/vi/isxIiN65tbg/maxresdefault.jpg",
+            "published_at": "2026-04-30T07:25:24Z",
+            "duration_sec": 42,
+            "format": "shorts",
+            "view_count": 11145,
+            "like_count": 508
+          },
+          {
+            "id": "iOHeYiIwIPM",
+            "title": "Wait, That's Not What Animals Sound Like? 🤯 #trending",
+            "url": "https://www.youtube.com/watch?v=iOHeYiIwIPM",
+            "thumbnail_url": "https://i.ytimg.com/vi/iOHeYiIwIPM/maxresdefault.jpg",
+            "published_at": "2026-09-16T10:12:16Z",
+            "duration_sec": 63,
+            "format": "shorts",
+            "view_count": 10723,
+            "like_count": 212
+          }
+        ]
+      }
     },
     "curious_earth1": {
       "channel_id": "UC6oC2g8vQV_uzZFxqHzwrdA",
       "handle": "@curious_earth1",
       "url": "https://www.youtube.com/@curious_earth1",
-      "subscribers": 2130,
+      "subscribers": 2140,
       "total_views": 2077254,
       "videos": 145,
       "views_30d": 1995427,
@@ -196,8 +292,553 @@
           "views": 2077254
         }
       ],
-      "source": "yt_dlp_snapshot"
+      "source": "youtube_data_api_v3",
+      "fetched_at": "2026-11-27T23:51:42Z",
+      "top_videos": {
+        "source": "youtube_data_api_v3",
+        "ranking": "most_popular_public",
+        "fetched_at": "2026-11-27T23:51:42Z",
+        "items": [
+          {
+            "id": "tM1FleAUMm8",
+            "title": "Why 30 Tons of Pressure Doesn't Destroy Lighthouses?",
+            "url": "https://www.youtube.com/watch?v=tM1FleAUMm8",
+            "thumbnail_url": "https://i.ytimg.com/vi/tM1FleAUMm8/maxresdefault.jpg",
+            "published_at": "2026-10-21T04:02:32Z",
+            "duration_sec": 777,
+            "format": "longform",
+            "view_count": 1420445,
+            "like_count": 3588
+          },
+          {
+            "id": "HKKlXUHMMWc",
+            "title": "Why Don't Mongolian Tents Freeze at -50°C?",
+            "url": "https://www.youtube.com/watch?v=HKKlXUHMMWc",
+            "thumbnail_url": "https://i.ytimg.com/vi/HKKlXUHMMWc/maxresdefault.jpg",
+            "published_at": "2026-11-07T05:00:10Z",
+            "duration_sec": 766,
+            "format": "longform",
+            "view_count": 505964,
+            "like_count": 2860
+          },
+          {
+            "id": "_DS1kw3ZvB4",
+            "title": "Why Didn't a 26-Meter Wave Destroy This Gas Platform?",
+            "url": "https://www.youtube.com/watch?v=_DS1kw3ZvB4",
+            "thumbnail_url": "https://i.ytimg.com/vi/_DS1kw3ZvB4/maxresdefault.jpg",
+            "published_at": "2026-11-03T20:30:52Z",
+            "duration_sec": 1037,
+            "format": "longform",
+            "view_count": 34905,
+            "like_count": 108
+          },
+          {
+            "id": "VdiO3d3sdvU",
+            "title": "What Are They Hiding? The Truth About Ancient China's Bronze Giants",
+            "url": "https://www.youtube.com/watch?v=VdiO3d3sdvU",
+            "thumbnail_url": "https://i.ytimg.com/vi/VdiO3d3sdvU/maxresdefault.jpg",
+            "published_at": "2026-09-24T15:59:12Z",
+            "duration_sec": 906,
+            "format": "longform",
+            "view_count": 7940,
+            "like_count": 27
+          },
+          {
+            "id": "W5H80fEg_Vk",
+            "title": "Why the Trees Under Venice Turned to Stone Instead of Rotting #Shorts",
+            "url": "https://www.youtube.com/watch?v=W5H80fEg_Vk",
+            "thumbnail_url": "https://i.ytimg.com/vi/W5H80fEg_Vk/maxresdefault.jpg",
+            "published_at": "2026-11-22T16:20:04Z",
+            "duration_sec": 95,
+            "format": "shorts",
+            "view_count": 6613,
+            "like_count": 366
+          },
+          {
+            "id": "f1QBZNMNh0M",
+            "title": "How Builders Carved a Temple Out of One Solid Mountain #Shorts",
+            "url": "https://www.youtube.com/watch?v=f1QBZNMNh0M",
+            "thumbnail_url": "https://i.ytimg.com/vi/f1QBZNMNh0M/maxresdefault.jpg",
+            "published_at": "2026-11-14T11:17:44Z",
+            "duration_sec": 60,
+            "format": "shorts",
+            "view_count": 6537,
+            "like_count": 160
+          },
+          {
+            "id": "sqf4iB5gvNw",
+            "title": "Why Removing a Skyscraper Crane Is Harder Than Building It?",
+            "url": "https://www.youtube.com/watch?v=sqf4iB5gvNw",
+            "thumbnail_url": "https://i.ytimg.com/vi/sqf4iB5gvNw/maxresdefault.jpg",
+            "published_at": "2026-11-15T05:17:51Z",
+            "duration_sec": 820,
+            "format": "longform",
+            "view_count": 5953,
+            "like_count": 27
+          },
+          {
+            "id": "eX4tt__MC68",
+            "title": "Could We Build This Today? The Hama Norias #engineering #architecture #history",
+            "url": "https://www.youtube.com/watch?v=eX4tt__MC68",
+            "thumbnail_url": "https://i.ytimg.com/vi/eX4tt__MC68/maxresdefault.jpg",
+            "published_at": "2026-11-13T11:41:00Z",
+            "duration_sec": 42,
+            "format": "shorts",
+            "view_count": 5215,
+            "like_count": 84
+          }
+        ]
+      }
     }
+  },
+  "instagram_top_posts": {
+    "source": "curated_viral_reels",
+    "fetched_at": "2026-11-27T23:51:46Z",
+    "ranking": "curated_plus_live_metrics",
+    "items": [
+      {
+        "id": "ig-DffMC1hD1NR",
+        "shortcode": "DffMC1hD1NR",
+        "handle": "@weltgeistdogukan",
+        "lang": "de",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DffMC1hD1NR/",
+        "title": "European Robin: Quantum Compass Migration",
+        "title_i18n": {
+          "en": "European Robin: Quantum Compass Migration",
+          "de": "Rotkehlchen: Der Quantenkompass im Auge",
+          "es": "Petirrojo europeo: Brujula cuantica natural",
+          "tr": "Kizilgerdan: Gozdeki Kuantum Pusula"
+        },
+        "view_count": 60900,
+        "like_count": 8268,
+        "comment_count": 128,
+        "metric_badge": "60.9K+ Views",
+        "secondary_metric": "8,268 Likes | 128 Comments",
+        "published_at": "2026-11-08",
+        "poster": "/assets/covers/DffMC1hD1NR.webp"
+      },
+      {
+        "id": "ig-DfL8sCyj99z",
+        "shortcode": "DfL8sCyj99z",
+        "handle": "@weltgeistdogukan",
+        "lang": "de",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DfL8sCyj99z/",
+        "title": "Portia Spider: 8mm Tactical Genius",
+        "title_i18n": {
+          "en": "Portia Spider: 8mm Tactical Genius",
+          "de": "Portia-Springspinne: 8mm Taktik-Genie",
+          "es": "Arana Portia: Genio tactico de 8 mm",
+          "tr": "Portia Orumcegi: 8 mm Taktik Dehasi"
+        },
+        "view_count": null,
+        "like_count": 6034,
+        "comment_count": 52,
+        "metric_badge": "6.0K Likes",
+        "secondary_metric": "52 Comments | DE Feed",
+        "published_at": "2026-11-01",
+        "poster": "/assets/covers/DfL8sCyj99z.webp"
+      },
+      {
+        "id": "ig-De8p0L4E0F7",
+        "shortcode": "De8p0L4E0F7",
+        "handle": "@iamdogukanhakan",
+        "lang": "en",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/De8p0L4E0F7/",
+        "title": "Kakapo: The Flightless 4kg Parrot",
+        "title_i18n": {
+          "en": "Kakapo: The Flightless 4kg Parrot",
+          "de": "Kakapo: Der flugunfahige 4-kg-Papagei",
+          "es": "Kakapo: El loro de 4 kg que olvido volar",
+          "tr": "Kakapo: Ucamayan 4 Kiloluk Papagan"
+        },
+        "view_count": null,
+        "like_count": 5149,
+        "comment_count": 72,
+        "metric_badge": "5.1K Likes",
+        "secondary_metric": "72 Comments | EN Feed",
+        "published_at": "2026-10-26",
+        "poster": "/assets/covers/De8p0L4E0F7.webp"
+      },
+      {
+        "id": "ig-Dej1dXGPGmX",
+        "shortcode": "Dej1dXGPGmX",
+        "handle": "@destellodogukan",
+        "lang": "es",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/Dej1dXGPGmX/",
+        "title": "Flying Mobility Tech: Not CGI Breakdown",
+        "title_i18n": {
+          "en": "Flying Mobility Tech: Not CGI Breakdown",
+          "de": "Flugauto-Technologie: Kein CGI-Effekt",
+          "es": "Tecnologia de movilidad aerea: Realidad sin CGI",
+          "tr": "Ucan Arac Teknolojisi: CGI Degil Gercek"
+        },
+        "view_count": null,
+        "like_count": 4354,
+        "comment_count": 108,
+        "metric_badge": "4.4K Likes",
+        "secondary_metric": "108 Comments | ES Feed",
+        "published_at": "2026-10-16",
+        "poster": "/assets/covers/Dej1dXGPGmX.webp"
+      },
+      {
+        "id": "ig-Dfogh2uj-Kh",
+        "shortcode": "Dfogh2uj-Kh",
+        "handle": "@destellodogukan",
+        "lang": "es",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/Dfogh2uj-Kh/",
+        "title": "Tiger Beetle: Equivalent to 770 km/h",
+        "title_i18n": {
+          "en": "Tiger Beetle: Equivalent to 770 km/h",
+          "de": "Sandlaufkafer: Umgerechnet 770 km/h",
+          "es": "Escarabajo tigre: Equivalente humano a 770 km/h",
+          "tr": "Kaplan Bocegi: Insan Olceginde 770 km/sa"
+        },
+        "view_count": 7177,
+        "like_count": 539,
+        "comment_count": 3,
+        "metric_badge": "7.2K+ Views",
+        "secondary_metric": "539 Likes | 3 Comments",
+        "published_at": "2026-11-12",
+        "poster": "/assets/covers/Dfogh2uj-Kh.webp"
+      },
+      {
+        "id": "ig-Dfof-MMD5PX",
+        "shortcode": "Dfof-MMD5PX",
+        "handle": "@weltgeistdogukan",
+        "lang": "de",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/Dfof-MMD5PX/",
+        "title": "Tiger Beetle: Running Faster Than Vision",
+        "title_i18n": {
+          "en": "Tiger Beetle: Running Faster Than Vision",
+          "de": "Sandlaufkafer: Schneller als das eigene Auge",
+          "es": "Escarabajo tigre: Mas rapido que su propia vista",
+          "tr": "Kaplan Bocegi: Kendi Goruntusunden Hizli"
+        },
+        "view_count": 8152,
+        "like_count": 190,
+        "comment_count": 3,
+        "metric_badge": "8.2K+ Views",
+        "secondary_metric": "190 Likes | 3 Comments",
+        "published_at": "2026-11-12",
+        "poster": "/assets/covers/Dfof-MMD5PX.webp"
+      },
+      {
+        "id": "ig-Df6mtU4k1V2",
+        "shortcode": "Df6mtU4k1V2",
+        "handle": "@iamdogukanhakan",
+        "lang": "en",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/Df6mtU4k1V2/",
+        "title": "Hummingbird Torpor: 1,260 BPM Survival",
+        "title_i18n": {
+          "en": "Hummingbird Torpor: 1,260 BPM Survival",
+          "de": "Kolibri-Torpor: Uberleben bei 1.260 Schlagen",
+          "es": "Torpor del colibri: Supervivencia a 1.260 lpm",
+          "tr": "Sinek Kusu Torporu: Dakikada 1.260 Atim"
+        },
+        "view_count": 4160,
+        "like_count": 213,
+        "comment_count": 2,
+        "metric_badge": "4.2K+ Views",
+        "secondary_metric": "213 Likes | 2 Comments",
+        "published_at": "2026-11-19",
+        "poster": "/assets/covers/Df6mtU4k1V2.webp"
+      },
+      {
+        "id": "ig-DgCGnR4D_wx",
+        "shortcode": "DgCGnR4D_wx",
+        "handle": "@weltgeistdogukan",
+        "lang": "de",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DgCGnR4D_wx/",
+        "title": "Siberian Salamander: Cryo-Survival at -40C",
+        "title_i18n": {
+          "en": "Siberian Salamander: Cryo-Survival at -40C",
+          "de": "Sibirischer Salamander: Uberleben bei -40C",
+          "es": "Salamandra siberiana: Congelada a -40C",
+          "tr": "Sibirya Semenderi: -40 Derecede Hayatta Kalma"
+        },
+        "view_count": null,
+        "like_count": 3,
+        "comment_count": 6,
+        "metric_badge": "3 Likes",
+        "secondary_metric": "6 Comments | DE Feed",
+        "published_at": "2026-11-22",
+        "poster": "/assets/covers/DgCGnR4D_wx.webp"
+      },
+      {
+        "id": "ig-DgHw2ZDNoG7",
+        "shortcode": "DgHw2ZDNoG7",
+        "handle": "@bendogukanhakan",
+        "lang": "tr",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DgHw2ZDNoG7/",
+        "title": "2,000-Year-Old Roman Concrete in Seawater",
+        "title_i18n": {
+          "en": "2,000-Year-Old Roman Concrete in Seawater",
+          "de": "2.000 Jahre alter Romischer Beton im Meer",
+          "es": "Hormigon romano de 2.000 anos bajo el mar",
+          "tr": "2.000 Yillik Roma Betonu Denizde Nasil Dayandi?"
+        },
+        "view_count": 1430,
+        "like_count": 20,
+        "comment_count": 1,
+        "metric_badge": "1.4K+ Views",
+        "secondary_metric": "20 Likes | 1 Comments",
+        "published_at": "2026-11-24",
+        "poster": "/assets/covers/DgHw2ZDNoG7.webp"
+      },
+      {
+        "id": "ig-DgJ8gwvN-Ir",
+        "shortcode": "DgJ8gwvN-Ir",
+        "handle": "@bendogukanhakan",
+        "lang": "tr",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DgJ8gwvN-Ir/",
+        "title": "Angkor Wat: Giant Stone Temple on Swamp Clay",
+        "title_i18n": {
+          "en": "Angkor Wat: Giant Stone Temple on Swamp Clay",
+          "de": "Angkor Wat: Riesentempel auf Sumpf-Ton ohne Mortel",
+          "es": "Angkor Wat: Templo gigante sobre arcilla sin mortero",
+          "tr": "Angkor: Bataklik Kilinde Harcsiz Dev Tas Anit"
+        },
+        "view_count": 1216,
+        "like_count": 13,
+        "comment_count": 0,
+        "metric_badge": "1.2K+ Views",
+        "secondary_metric": "13 Likes | 0 Comments",
+        "published_at": "2026-11-25",
+        "poster": "/assets/covers/DgJ8gwvN-Ir.webp"
+      }
+    ]
+  },
+  "ai_builder": {
+    "projects": [
+      {
+        "id": "eb-signal",
+        "name": "EB SIGNAL",
+        "category": "Autonomous Media Engine",
+        "status": "active",
+        "visibility": "public",
+        "url": "https://github.com/iameastblood/eb-signal",
+        "tags": [
+          "Python",
+          "1080p Render",
+          "Multi-Agent",
+          "News Pipeline"
+        ],
+        "summary_i18n": {
+          "en": "Automated 16:9 visual intelligence and 1080p AI engineering dispatch pipeline with deterministic quality checks.",
+          "de": "Automatisierte 16:9-Visualisierung und 1080p-KI-Nachrichtenpipeline mit deterministischen Qualitatsprufungen.",
+          "es": "Motor automatizado de inteligencia visual 16:9 y video 1080p sobre ingenieria de IA con controles deterministas.",
+          "tr": "Deterministik kalite kapilariyla calisan otomatik 16:9 gorsel istihbarat ve 1080p AI muhendislik yayin motoru."
+        }
+      },
+      {
+        "id": "amg",
+        "name": "AI Media Guard (AMG)",
+        "category": "Documentary QA & Editing",
+        "status": "active",
+        "visibility": "internal",
+        "url": null,
+        "tags": [
+          "Python",
+          "OpenCV",
+          "FFmpeg",
+          "Zero-Slop QA"
+        ],
+        "summary_i18n": {
+          "en": "Overnight autonomous documentary B-roll checking, timeline alignment, and non-destructive assembly architecture.",
+          "de": "Autonome Dokumentarfilm-B-Roll-Kontrolle, Timeline-Abgleich und verlustfreie Schnittarchitektur uber Nacht.",
+          "es": "Arquitectura autonoma nocturna de revision de B-roll documental, alineacion y ensamblaje no destructivo.",
+          "tr": "Gece boyu otonom belgesel B-roll denetimi, zaman cizelgesi hizalamasi ve tahribatsiz kurgu mimarisi."
+        }
+      },
+      {
+        "id": "motion-studio",
+        "name": "Motion Studio",
+        "category": "Broadcast Graphics",
+        "status": "active",
+        "visibility": "internal",
+        "url": null,
+        "tags": [
+          "GSAP",
+          "SVG",
+          "Manim",
+          "4K Telemetry"
+        ],
+        "summary_i18n": {
+          "en": "Broadcast-grade GSAP, SVG, and Manim documentary graphics engine generating crisp schematic overlays.",
+          "de": "Broadcast-taugliche GSAP-, SVG- und Manim-Grafikengine fur gestochen scharfe Dokumentar-Overlays.",
+          "es": "Motor grafico de nivel broadcast en GSAP, SVG y Manim para esquemas y superposiciones documentales.",
+          "tr": "Belgeseller icin GSAP, SVG ve Manim tabanli yayin kalitesinde sematik grafik ve animasyon motoru."
+        }
+      },
+      {
+        "id": "channel-factory",
+        "name": "Channel Factory",
+        "category": "Production Pipeline",
+        "status": "active",
+        "visibility": "internal",
+        "url": null,
+        "tags": [
+          "TTS",
+          "Subtitles",
+          "Scene CSV",
+          "Automation"
+        ],
+        "summary_i18n": {
+          "en": "Channel-agnostic automated YouTube production pipeline connecting script gates, voice synthesis, and final QA.",
+          "de": "Kanalunabhangige automatisierte YouTube-Produktionspipeline von Skript-Gates bis Voiceover und Endabnahme.",
+          "es": "Linea de produccion automatizada para YouTube que conecta guiones, sintesis de voz y control final.",
+          "tr": "Senaryo kapilari, ses sentezi ve son kalite kontrolunu baglayan kanaldan bagimsiz YouTube uretim hatti."
+        }
+      },
+      {
+        "id": "multi-agent-ops",
+        "name": "Multi-Agent QA & Ops",
+        "category": "Orchestration & Telemetry",
+        "status": "active",
+        "visibility": "internal",
+        "url": null,
+        "tags": [
+          "Jidoka",
+          "Poka-Yoke",
+          "Telemetry",
+          "Unit Tests"
+        ],
+        "summary_i18n": {
+          "en": "Cross-agent handshakes, live health telemetry, and morning command reporting built on Toyota Kaizen rules.",
+          "de": "Agentenubergreifende Handshakes, Live-Telemetrie und Morgen-Reporting nach Toyota-Kaizen-Prinzipien.",
+          "es": "Coordinacion multiagente, telemetria en vivo y reportes diarios disenados bajo disciplina Toyota Kaizen.",
+          "tr": "Toyota Kaizen kurallariyla kurgulanan capraz ajan el sikismalari, canli telemetri ve sabah komuta merkezi."
+        }
+      },
+      {
+        "id": "media-kit",
+        "name": "Multilingual Media Kit",
+        "category": "Public Data Pipeline",
+        "status": "active",
+        "visibility": "public",
+        "url": "https://github.com/iameastblood/dogukan-media-kit",
+        "tags": [
+          "Cloudflare",
+          "YouTube API",
+          "4 Languages",
+          "Zero-Framework"
+        ],
+        "summary_i18n": {
+          "en": "Automated 4-language live metrics pipeline, poster caching, and zero-framework web showcase.",
+          "de": "Automatisierte 4-sprachige Live-Metrik-Pipeline, Poster-Caching und Web-Showcase ohne schweres Framework.",
+          "es": "Pipeline automatizado de metricas en 4 idiomas, cache local de portadas y escaparate web ultraligero.",
+          "tr": "4 dilli otomatik canli metrik boru hatti, yerel kapak onbelleklemesi ve sifir framework web vitrini."
+        }
+      }
+    ]
+  },
+  "social": {
+    "email": "collabs@dogukanhakan.com",
+    "amg_url": "https://amg.dogukanhakan.com",
+    "x": {
+      "handle": "@eastblood_tr",
+      "url": "https://x.com/eastblood_tr"
+    },
+    "github": {
+      "handle": "iameastblood",
+      "url": "https://github.com/iameastblood"
+    },
+    "channels": [
+      {
+        "platform": "instagram",
+        "lang": "de",
+        "handle": "@weltgeistdogukan",
+        "url": "https://www.instagram.com/weltgeistdogukan/",
+        "status": "active"
+      },
+      {
+        "platform": "instagram",
+        "lang": "en",
+        "handle": "@iamdogukanhakan",
+        "url": "https://www.instagram.com/iamdogukanhakan/",
+        "status": "active"
+      },
+      {
+        "platform": "instagram",
+        "lang": "es",
+        "handle": "@destellodogukan",
+        "url": "https://www.instagram.com/destellodogukan/",
+        "status": "active"
+      },
+      {
+        "platform": "instagram",
+        "lang": "tr",
+        "handle": "@bendogukanhakan",
+        "url": "https://www.instagram.com/bendogukanhakan/",
+        "status": "coming_soon"
+      },
+      {
+        "platform": "youtube",
+        "lang": "en",
+        "handle": "@curious_earth1",
+        "url": "https://www.youtube.com/@curious_earth1",
+        "status": "active"
+      },
+      {
+        "platform": "youtube",
+        "lang": "en",
+        "handle": "@iamdogukanhakan",
+        "url": "https://www.youtube.com/@iamdogukanhakan",
+        "status": "active"
+      },
+      {
+        "platform": "tiktok",
+        "lang": "es",
+        "handle": "@destellodogukan",
+        "url": "https://www.tiktok.com/@destellodogukan",
+        "status": "active"
+      },
+      {
+        "platform": "threads",
+        "lang": "de",
+        "handle": "@weltgeistdogukan",
+        "url": "https://www.threads.net/@weltgeistdogukan",
+        "status": "active"
+      },
+      {
+        "platform": "threads",
+        "lang": "en",
+        "handle": "@iamdogukanhakan",
+        "url": "https://www.threads.net/@iamdogukanhakan",
+        "status": "active"
+      },
+      {
+        "platform": "threads",
+        "lang": "es",
+        "handle": "@destellodogukan",
+        "url": "https://www.threads.net/@destellodogukan",
+        "status": "active"
+      },
+      {
+        "platform": "x",
+        "lang": "global",
+        "handle": "@eastblood_tr",
+        "url": "https://x.com/eastblood_tr",
+        "status": "active"
+      },
+      {
+        "platform": "github",
+        "lang": "global",
+        "handle": "iameastblood",
+        "url": "https://github.com/iameastblood",
+        "status": "active"
+      }
+    ]
   },
   "peak_benchmarks": {
     "network_monthly_peak": 30000000,

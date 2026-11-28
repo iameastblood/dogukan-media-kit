@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try {if (localStorage.getItem('dh_theme') === 'light') document.documentElement.dataset.theme = 'light';} catch {}</script>
+  <title data-i18n="home.title">Doğukan Hakan · Science Media &amp; AI Systems</title>
+  <meta name="description" content="Multilingual science media, Curious Earth documentaries and the production systems behind them." data-i18n-content="home.meta">
+  <link rel="canonical" href="https://dogukanhakan.com/">
+  <link rel="stylesheet" href="/styles.css">
+  
+  <script type="module" src="/js/shared.js"></script>
+  <script type="module" src="/js/home.js"></script>
+</head>
+<body>
+  <a data-i18n="nav.skip" class="skip" href="/#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="/">DOĞUKAN HAKAN</a>
+      <nav id="navigation" aria-label="Site navigation" data-i18n-label="nav.access"><a data-i18n="nav.home" href="/" aria-current="page">Home</a><a data-i18n="nav.kit" href="/media-kit">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth">Curious Earth</a><a data-i18n="nav.contact" href="/contact">Contact</a>
+        <a class="amg amg-mobile" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+      </nav>
+      <div class="utilities">
+        <div class="language" role="group" data-i18n-label="nav.language" aria-label="Language">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button><button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button><button type="button" data-lang="tr" lang="tr" aria-pressed="false">TR</button>
+        </div>
+        <button type="button" class="icon-button theme-button" id="theme" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.7A9 9 0 0 1 8.3 3.2 9 9 0 1 0 20.8 15.7Z"/></svg>
+        </button>
+        <a class="amg amg-desktop" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+        <button type="button" class="icon-button menu-button" id="menu" aria-controls="navigation" aria-expanded="false" data-i18n-label="nav.menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero blueprint">
+      <div class="wrap hero-home">
+        <div class="hero-copy">
+          <p data-i18n="home.eyebrow" class="eyebrow">Creator · AI systems architect</p>
+          <h1><span data-i18n="home.h1">Multilingual science media.</span> <span data-i18n="home.h2" class="accent-line">Autonomous AI systems.</span></h1>
+          <p data-i18n="home.bio" class="lead">I’m Doğukan Hakan. Five years in industrial production taught me how Toyota builds quality into the line. Today I bring that discipline to science documentaries and the AI systems that help produce them.</p>
+          <div class="actions"><a data-i18n="home.kit" class="button primary" href="/media-kit" >Brand Media Kit</a><a data-i18n="home.journal" class="button" href="https://x.com/eastblood_tr" target="_blank" rel="noopener noreferrer">AI Journal</a><a data-i18n="nav.contact" class="button text-button" href="/contact" >Contact</a></div>
+          <div id="hero-social" class="social-strip"></div>
+        </div>
+        <figure class="hero-portrait">
+          <img class="portrait" src="/assets/dogukan-hero.jpg" alt="Doğukan Hakan" fetchpriority="high">
+          <figcaption><div><span class="live-dot"></span> DOĞUKAN HAKAN</div><div><strong id="portrait-audience">⋯</strong><span data-i18n="home.languages">4 languages</span></div></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap telemetry" aria-label="Metrics" data-i18n-label="kit.analytics">
+      <dl class="stats"><div><dt data-i18n="home.audience">Combined audience</dt><dd id="network">⋯</dd></div><div><dt data-i18n="home.peak">Peak monthly views</dt><dd id="network-peak">⋯</dd></div><div><dt data-i18n="home.yt">Lifetime YouTube views</dt><dd id="lifetime">⋯</dd></div><div><dt data-i18n="home.systems">Active AI systems</dt><dd id="systems">⋯</dd></div></dl><p class="stamp" id="data-stamp" hidden></p>
+    </section>
+    <section class="wrap section">
+      <div class="section-head" data-reveal><p data-i18n="home.showcaseOver" class="eyebrow">01 / Selected work</p><h2 data-i18n="home.showcase">Most popular videos</h2><p data-i18n="home.showcaseCopy">Science and engineering stories from across the network.</p></div>
+      <div class="filters" id="video-filters" role="group" data-i18n-label="home.filter" aria-label="Filter videos">
+        <button data-i18n="home.all" type="button" data-filter="all" aria-pressed="true">All Top</button>
+        <button type="button" data-filter="instagram" aria-pressed="false">Instagram</button><button type="button" data-filter="youtube" aria-pressed="false">YouTube</button><button type="button" data-filter="de" aria-pressed="false">DE</button><button type="button" data-filter="en" aria-pressed="false">EN</button><button type="button" data-filter="es" aria-pressed="false">ES</button><button type="button" data-filter="tr" aria-pressed="false">TR</button>
+      </div>
+      <p class="stamp" id="video-stamp" hidden></p>
+      <div class="reel-grid" id="reels"></div>
+      <button class="button more-videos" type="button" id="more-videos" data-i18n="home.more" hidden>Show more videos</button>
+      <p id="reel-status" class="muted" role="status" hidden></p>
+    </section>
+    <section class="wrap section">
+      <div class="section-head" data-reveal><p data-i18n="home.labOver" class="eyebrow">02 / Production engineering</p><h2 data-i18n="home.lab">AI Systems Lab</h2></div>
+      <article class="panel spotlight" data-tilt data-reveal>
+        <span class="logo" aria-hidden="true"><img src="/assets/logos/x.png" alt="" width="24" height="24" class="logo-light"><img src="/assets/logos/x-white.png" alt="" width="24" height="24" class="logo-dark"></span>
+        <div><h3><span data-i18n="home.journal">AI Journal</span> <span class="mono muted">@eastblood_tr</span></h3><p data-i18n="home.journalCopy">Field notes on AI agents, coding workflows, benchmarks and documentary production.</p></div>
+        <a data-i18n="home.follow" class="button" href="https://x.com/eastblood_tr" target="_blank" rel="noopener noreferrer">Follow @eastblood_tr</a>
+      </article>
+      <div class="bento" id="projects"></div>
+    </section>
+    <section class="wrap section">
+      <div class="section-head" data-reveal><p data-i18n="home.kaizenOver" class="eyebrow">03 / Engineering principles</p><h2 data-i18n="home.kaizen">From Toyota to the studio</h2></div>
+      <div class="pillars"><article data-reveal><span class="pillar-number">01</span><h3>Jidoka</h3><p data-i18n="home.jidoka">Stop the process when a defect appears. Fix the cause before it moves downstream.</p></article><article data-reveal><span class="pillar-number">02</span><h3>Poka-Yoke</h3><p data-i18n="home.poka">Build checks into the workflow so mistakes are caught before delivery.</p></article><article data-reveal><span class="pillar-number">03</span><h3>Mieruka</h3><p data-i18n="home.mieruka">Make status, bottlenecks and exceptions visible at a glance.</p></article><article data-reveal><span class="pillar-number">04</span><h3>Yokoten</h3><p data-i18n="home.yokoten">Carry a fix that works into the other production lines.</p></article></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div><a class="wordmark" href="/">DOĞUKAN HAKAN</a><p data-i18n="footer.copy">Science media &amp; production systems</p></div>
+      <nav aria-label="Footer navigation" data-i18n-label="nav.footer"><a data-i18n="nav.home" href="/" aria-current="page">Home</a><a data-i18n="nav.kit" href="/media-kit">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth">Curious Earth</a><a data-i18n="nav.contact" href="/contact">Contact</a></nav>
+      <a href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a>
+    </div>
+  </footer>
+</body>
+</html>

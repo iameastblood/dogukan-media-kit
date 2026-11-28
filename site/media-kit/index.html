@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try {if (localStorage.getItem('dh_theme') === 'light') document.documentElement.dataset.theme = 'light';} catch {}</script>
+  <title data-i18n="kit.title">Brand Media Kit · Doğukan Hakan</title>
+  <meta name="description" content="Audience data, pilot rates and sponsorship terms for the Doğukan Hakan creator network." data-i18n-content="kit.meta">
+  <link rel="canonical" href="https://dogukanhakan.com/media-kit">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="/js/shared.js"></script>
+  <script type="module" src="/js/media-kit.js"></script>
+</head>
+<body>
+  <a data-i18n="nav.skip" class="skip" href="/media-kit#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="/">DOĞUKAN HAKAN</a>
+      <nav id="navigation" aria-label="Site navigation" data-i18n-label="nav.access"><a data-i18n="nav.home" href="/">Home</a><a data-i18n="nav.kit" href="/media-kit" aria-current="page">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth">Curious Earth</a><a data-i18n="nav.contact" href="/contact">Contact</a>
+        <a class="amg amg-mobile" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+      </nav>
+      <div class="utilities">
+        <div class="language" role="group" data-i18n-label="nav.language" aria-label="Language">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button><button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button><button type="button" data-lang="tr" lang="tr" aria-pressed="false">TR</button>
+        </div>
+        <button type="button" class="icon-button theme-button" id="theme" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.7A9 9 0 0 1 8.3 3.2 9 9 0 1 0 20.8 15.7Z"/></svg>
+        </button>
+        <a class="amg amg-desktop" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+        <button type="button" class="icon-button menu-button" id="menu" aria-controls="navigation" aria-expanded="false" data-i18n-label="nav.menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero blueprint">
+      <div class="wrap sub-hero">
+        <p data-i18n="kit.over" class="eyebrow">Brand media kit</p><h1 data-i18n="kit.heading">One brief. Three active markets.</h1><p data-i18n="kit.intro" class="lead">Sponsor a science story in German, English or Spanish. One approved concept can run across all three, with native localization and 4K editorial production.</p>
+        <div class="actions"><a data-i18n="kit.pilot" class="button primary" href="/media-kit#packages" >See pilot packages</a><a class="button" href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a></div>
+        <dl class="stats"><div><dt data-i18n="home.audience">Combined audience</dt><dd id="network">⋯</dd></div><div><dt data-i18n="home.peak">Peak monthly views</dt><dd id="network-peak">⋯</dd></div><div><dt data-i18n="kit.footprint">Cross-platform view footprint</dt><dd id="footprint">⋯</dd></div></dl>
+        <p data-i18n="kit.footprintCopy" class="caption">Instagram last 30 days, one TikTok campaign, and lifetime views from both YouTube channels.</p><p class="stamp" id="data-stamp" hidden></p>
+      </div>
+    </section>
+    <section class="wrap section"><div class="section-head" data-reveal><p data-i18n="kit.marketsOver" class="eyebrow">01 / Distribution</p><h2 data-i18n="kit.markets">Markets &amp; channels</h2></div>
+      <div id="markets" class="market-grid"></div>
+      <details class="references" id="references" hidden><summary data-i18n="kit.examples">Campaign reference videos</summary><div class="reference-grid"></div></details>
+    </section>
+    <section class="wrap section"><div class="section-head" data-reveal><p data-i18n="kit.analyticsOver" class="eyebrow">02 / Audience data</p><h2 data-i18n="kit.analytics">Audience &amp; performance</h2></div>
+      <div class="analytics-grid">
+        <article class="panel chart-panel" data-reveal>
+  <h3 data-i18n="kit.reach">Monthly peak vs. current views</h3><p data-i18n="kit.reachCopy" class="muted">Historical benchmarks and reported 30-day views. The current series counts Instagram in all three markets and also includes YouTube in English.</p>
+  <div class="chart-box"><canvas id="reach-chart" role="img" data-i18n-label="kit.reach" aria-label="Monthly peak vs. current views"></canvas></div>
+  <p class="chart-notice muted" data-i18n="ui.chartUnavailable" hidden>The interactive chart could not load. View the data below.</p>
+  <details class="chart-data" hidden><summary data-i18n="ui.chartData">Chart data</summary><div></div></details>
+</article>
+        <article class="panel chart-panel" data-reveal>
+  <h3 data-i18n="kit.demographics">Audience demographics</h3><p class="muted"><strong id="adult-share"></strong> <span data-i18n="kit.adults">of the audience is aged 25+ across active markets.</span></p><div class="filters" id="demo-filters" role="group" aria-label="Audience demographics" data-i18n-label="kit.demographics"><button type="button" data-market="de" aria-pressed="true">DE</button><button type="button" data-market="en" aria-pressed="false">EN</button><button type="button" data-market="es" aria-pressed="false">ES</button></div><div id="geography"></div>
+  <div class="chart-box"><canvas id="demo-chart" role="img" data-i18n-label="kit.demographics" aria-label="Audience demographics"></canvas></div>
+  <p class="chart-notice muted" data-i18n="ui.chartUnavailable" hidden>The interactive chart could not load. View the data below.</p>
+  <details class="chart-data" hidden><summary data-i18n="ui.chartData">Chart data</summary><div></div></details>
+</article>
+        <article class="panel chart-panel" data-reveal>
+  <h3 data-i18n="kit.yt">English YouTube Shorts growth</h3><p data-i18n="studio.breakoutCopy" class="muted">Cumulative channel views at the recorded dates.</p><p id="yt-summary" class="mono muted"></p><p class="stamp" id="yt-stamp" hidden></p>
+  <div class="chart-box"><canvas id="yt-chart" role="img" data-i18n-label="kit.yt" aria-label="English YouTube Shorts growth"></canvas></div>
+  <p class="chart-notice muted" data-i18n="ui.chartUnavailable" hidden>The interactive chart could not load. View the data below.</p>
+  <details class="chart-data" hidden><summary data-i18n="ui.chartData">Chart data</summary><div></div></details>
+</article>
+      </div>
+    </section>
+    <section class="wrap section" id="packages"><div class="section-head" data-reveal><p data-i18n="kit.packagesOver" class="eyebrow">03 / Partnership packages</p><h2 data-i18n="kit.packages">First-3 Case-Study Pilot</h2></div>
+      <div class="pricing"><article class="panel price " data-reveal>
+        <h3 data-i18n="kit.single">Single-Market Pilot</h3><strong class="price-number">€120</strong><p data-i18n="kit.micro" class="muted">Single-format test or raw 15-second ad from €95.</p>
+        <ul><li data-i18n="kit.single1">One custom 4K Reel in DE, EN or ES</li><li data-i18n="kit.single2">Story with a tracked UTM link</li><li data-i18n="kit.single3">30 days of paid usage and a Partnership or Spark Ads code</li><li data-i18n="kit.single4">Concept storyboard within 24 hours</li></ul>
+        <a data-i18n="kit.select" class="button" href="/contact?package=single" >Inquire about this package</a>
+      </article><article class="panel price  featured" data-reveal>
+        <h3 data-i18n="kit.triple">Tri-Continental 3-in-1</h3><strong class="price-number">€195</strong>
+        <ul><li data-i18n="kit.triple1">Localized Instagram Reels in DE, EN and ES</li><li data-i18n="kit.triple2">Spanish TikTok and English YouTube Shorts distribution</li><li data-i18n="kit.triple3">30 days of Meta Partnership and Spark Ads rights</li><li data-i18n="kit.triple4">Performance report after 7 days</li></ul>
+        <a data-i18n="kit.select" class="button primary" href="/contact?package=triple" >Inquire about this package</a>
+      </article><article class="panel price " data-reveal>
+        <h3 data-i18n="kit.hybrid">Hybrid</h3><strong class="price-number">€120</strong><p data-i18n="kit.commission" class="muted">+ 15–20% commission</p>
+        <ul><li data-i18n="kit.hybrid1">Base fee covers 4K editorial production and 30 days of paid usage.</li><li data-i18n="kit.hybrid2">Tracked referral link or audience discount code</li><li data-i18n="kit.hybrid3">Custom quote for a 60–90 second Curious Earth mid-roll</li><li data-i18n="kit.hybrid4">Hybrid campaigns include a production fee.</li></ul>
+        <a data-i18n="kit.select" class="button" href="/contact?package=hybrid" >Inquire about this package</a>
+      </article></div>
+      <div class="terms"><article class="panel" data-reveal><h3 data-i18n="kit.guarantee">Make-Good guarantee</h3><p data-i18n="kit.guaranteeCopy">If the sponsored video falls below the rolling median of our last 10 Reels within 30 days, we provide a complimentary follow-up integration or extend the paid ad code by 30 days at no charge.</p></article><article class="panel" data-reveal><h3 data-i18n="kit.customs">Digital priority &amp; Türkiye delivery</h3><p data-i18n="kit.customsCopy">Apps, SaaS and digital services can launch in 48–72 hours. Even a €1 sample can require customs clearance in Türkiye. For physical products, use DDP (duties prepaid by the brand) or local distribution.</p></article><article class="panel" data-reveal><h3 data-i18n="kit.payout">Payouts &amp; invoicing</h3><p data-i18n="kit.payoutCopy">SEPA or wire transfer (IBAN), Wise, Payoneer, or crypto (USDC/USDT). Agreement and invoice available on request.</p></article></div>
+    </section>
+    <section class="wrap section"><div class="panel callout" data-reveal><h2 data-i18n="kit.cta">Get a 15-second concept in 24 hours.</h2><div class="actions"><a data-i18n="studio.inquire" class="button primary" href="/contact" >Request a concept</a><a data-i18n="nav.studio" class="button" href="/curious-earth" >Curious Earth</a></div><a href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div><a class="wordmark" href="/">DOĞUKAN HAKAN</a><p data-i18n="footer.copy">Science media &amp; production systems</p></div>
+      <nav aria-label="Footer navigation" data-i18n-label="nav.footer"><a data-i18n="nav.home" href="/">Home</a><a data-i18n="nav.kit" href="/media-kit" aria-current="page">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth">Curious Earth</a><a data-i18n="nav.contact" href="/contact">Contact</a></nav>
+      <a href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a>
+    </div>
+  </footer>
+</body>
+</html>
