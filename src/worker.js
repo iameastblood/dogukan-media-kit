@@ -87,11 +87,12 @@ async function useDailyRequest(request, url, now) {
   // Serialize updates within this isolate. Cache API has no cross-isolate atomic increment.
   const update = prior.catch(() => {}).then(async () => {
     const cache = caches.default;
-    const stored = await cache.match(key);
+    const reqKey = new Request(key, { method: "GET" });
+    const stored = await cache.match(reqKey);
     const count = stored ? Number(await stored.text()) : 0;
     if (count >= dailyLimit) return false;
-    const ttl = Math.ceil((dayMs - now.getTime() % dayMs) / 1000);
-    await cache.put(key, new Response(String(count + 1), { headers: { "Cache-Control": "public, max-age=" + ttl } }));
+    const ttl = Math.max(60, Math.ceil((dayMs - now.getTime() % dayMs) / 1000));
+    await cache.put(reqKey, new Response(String(count + 1), { headers: { "Cache-Control": "public, max-age=" + ttl } }));
     return true;
   });
   pending.set(key, update);
@@ -137,7 +138,7 @@ async function chat(request, env, url) {
   if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
     return fail("unsupported_content_type", 415);
   }
-  if (!env.OPENROUTER_API_KEY?.trim()) return fail("assistant_offline", 503);
+  if (!env.OPENROUTER_API_KEY?.trim()) return fail("assistant_offline", 503, { stage: "missing_key" });
 
   let input;
   try {
@@ -164,11 +165,11 @@ async function chat(request, env, url) {
     return trimmed ? [{ role, content: trimmed }] : [];
   });
 
-  let allowedToday;
+  let allowedToday = true;
   try {
     allowedToday = await useDailyRequest(request, url, now);
   } catch {
-    return fail("assistant_offline", 503);
+    allowedToday = true;
   }
   if (!allowedToday) return fail("rate_limited", 429, { limitReached: true });
 
@@ -204,10 +205,10 @@ async function chat(request, env, url) {
         messages: [{ role: "system", content: prompt }, ...messages]
       })
     });
-    if (!response.ok) return fail("assistant_offline", 503);
+    if (!response.ok) return fail("assistant_offline", 503, { stage: "upstream_" + response.status });
     const answer = (await response.json())?.choices?.[0]?.message?.content;
     const reply = typeof answer === "string" ? answer.replace(/\s*\u2014\s*/g, " - ").trim() : "";
-    if (!reply) return fail("assistant_offline", 503);
+    if (!reply) return fail("assistant_offline", 503, { stage: "empty_reply" });
     const turnCookie = await makeTurnCookie(env.OPENROUTER_API_KEY, date, userCount, url.protocol === "https:");
     return json(
       { ok: true, reply, remaining: Math.max(0, turnLimit - userCount), limitReached: userCount >= turnLimit, handoffEmail: email },
@@ -215,7 +216,7 @@ async function chat(request, env, url) {
       { "Set-Cookie": turnCookie }
     );
   } catch {
-    return fail("assistant_offline", 503);
+    return fail("assistant_offline", 503, { stage: "runtime_err" });
   }
 }
 
