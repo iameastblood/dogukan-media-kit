@@ -138,7 +138,8 @@ async function chat(request, env, url) {
   if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
     return fail("unsupported_content_type", 415);
   }
-  if (!env.OPENROUTER_API_KEY?.trim()) return fail("assistant_offline", 503, { stage: "missing_key" });
+  const apiKey = env.OPENROUTER_API_KEY?.trim();
+  if (!apiKey) return fail("assistant_offline", 503, { stage: "missing_key" });
 
   let input;
   try {
@@ -155,7 +156,7 @@ async function chat(request, env, url) {
   if (last?.role !== "user" || !last.content.trim()) return fail("invalid_messages", 400);
   const now = new Date();
   const date = now.toISOString().slice(0, 10);
-  const cookieCount = await readSignedTurnCount(request, env.OPENROUTER_API_KEY, date);
+  const cookieCount = await readSignedTurnCount(request, apiKey, date);
   const userCount = Math.max(allowed.filter((message) => message.role === "user").length, cookieCount + 1);
   if (userCount > turnLimit) {
     return json({ ok: true, limitReached: true, remaining: 0, reply: languages[lang][1], handoffEmail: email });
@@ -190,11 +191,10 @@ async function chat(request, env, url) {
     ].join("\n");
     const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
-      redirect: "error",
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(18_000),
       headers: {
         "Content-Type": "application/json",
-        Authorization: "Bearer " + env.OPENROUTER_API_KEY,
+        Authorization: "Bearer " + apiKey,
         "HTTP-Referer": "https://dogukanhakan.com",
         "X-Title": "Dogukan Hakan Concierge"
       },
@@ -209,7 +209,7 @@ async function chat(request, env, url) {
     const answer = (await response.json())?.choices?.[0]?.message?.content;
     const reply = typeof answer === "string" ? answer.replace(/\s*\u2014\s*/g, " - ").trim() : "";
     if (!reply) return fail("assistant_offline", 503, { stage: "empty_reply" });
-    const turnCookie = await makeTurnCookie(env.OPENROUTER_API_KEY, date, userCount, url.protocol === "https:");
+    const turnCookie = await makeTurnCookie(apiKey, date, userCount, url.protocol === "https:");
     return json(
       { ok: true, reply, remaining: Math.max(0, turnLimit - userCount), limitReached: userCount >= turnLimit, handoffEmail: email },
       200,
