@@ -1,5 +1,6 @@
 {
   "schema_version": "3.0",
+  "pipeline_version": "3.1",
   "generated_at": "2026-11-27",
   "channels_active": [
     "weltgeistdogukan",
@@ -11,7 +12,7 @@
     "active_ig_followers": 90628,
     "tiktok_es_followers": 9500,
     "youtube_en_followers": 4910,
-    "combined_followers": 107178,
+    "combined_followers": 107188,
     "views_30d": 2721959,
     "interactions_30d": 193194,
     "youtube_en_total_views": 2489839,
@@ -104,51 +105,145 @@
       "daily_30d": [
         {
           "date": "2026-10-28",
-          "views": 2450575
+          "views": 2450575,
+          "subscribers": 4830,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-10-31",
-          "views": 2451348
+          "views": 2451348,
+          "subscribers": 4832,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-04",
-          "views": 2452125
+          "views": 2452125,
+          "subscribers": 4833,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-07",
-          "views": 2453114
+          "views": 2453114,
+          "subscribers": 4835,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-10",
-          "views": 2459016
+          "views": 2459016,
+          "subscribers": 4847,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-14",
-          "views": 2468506
+          "views": 2468506,
+          "subscribers": 4867,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-17",
-          "views": 2471458
+          "views": 2471458,
+          "subscribers": 4873,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-20",
-          "views": 2472775
+          "views": 2472775,
+          "subscribers": 4875,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-24",
-          "views": 2481315
+          "views": 2481315,
+          "subscribers": 4893,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-27",
-          "views": 2489242
+          "views": 2489242,
+          "subscribers": 4909,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-28",
+          "views": 2489839,
+          "subscribers": 4910,
+          "subscribers_estimated": false
+        }
+      ],
+      "daily_history": [
+        {
+          "date": "2026-10-28",
+          "views": 2450575,
+          "subscribers": 4830,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-10-31",
+          "views": 2451348,
+          "subscribers": 4832,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-04",
+          "views": 2452125,
+          "subscribers": 4833,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-07",
+          "views": 2453114,
+          "subscribers": 4835,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-10",
+          "views": 2459016,
+          "subscribers": 4847,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-14",
+          "views": 2468506,
+          "subscribers": 4867,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-17",
+          "views": 2471458,
+          "subscribers": 4873,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-20",
+          "views": 2472775,
+          "subscribers": 4875,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-24",
+          "views": 2481315,
+          "subscribers": 4893,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-27",
+          "views": 2489242,
+          "subscribers": 4909,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-28",
+          "views": 2489839,
+          "subscribers": 4910,
+          "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-11-27T23:51:36Z",
+      "fetched_at": "2026-11-28T01:13:58Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-11-27T23:51:36Z",
+        "fetched_at": "2026-11-28T01:13:58Z",
         "items": [
           {
             "id": "YdaxLSqvDjg",
@@ -170,7 +265,7 @@
             "duration_sec": 64,
             "format": "shorts",
             "view_count": 193915,
-            "like_count": 2767
+            "like_count": 2766
           },
           {
             "id": "gEMjC0GF8Yg",
@@ -239,13 +334,19 @@
             "like_count": 212
           }
         ]
+      },
+      "top_documentaries": {
+        "source": "youtube_data_api_v3",
+        "ranking": "most_popular_longform_public",
+        "fetched_at": "2026-11-27T23:51:36Z",
+        "items": []
       }
     },
     "curious_earth1": {
       "channel_id": "UC6oC2g8vQV_uzZFxqHzwrdA",
       "handle": "@curious_earth1",
       "url": "https://www.youtube.com/@curious_earth1",
-      "subscribers": 2140,
+      "subscribers": 2150,
       "total_views": 2077254,
       "videos": 145,
       "views_30d": 1995427,
@@ -253,51 +354,145 @@
       "daily_30d": [
         {
           "date": "2026-10-28",
-          "views": 85542
+          "views": 85542,
+          "subscribers": 179,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-01",
-          "views": 219218
+          "views": 219218,
+          "subscribers": 311,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-04",
-          "views": 479418
+          "views": 479418,
+          "subscribers": 569,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-07",
-          "views": 661934
+          "views": 661934,
+          "subscribers": 749,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-10",
-          "views": 813007
+          "views": 813007,
+          "subscribers": 899,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-14",
-          "views": 1069360
+          "views": 1069360,
+          "subscribers": 1153,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-17",
-          "views": 1268848
+          "views": 1268848,
+          "subscribers": 1350,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-20",
-          "views": 1510463
+          "views": 1510463,
+          "subscribers": 1589,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-24",
-          "views": 1872697
+          "views": 1872697,
+          "subscribers": 1948,
+          "subscribers_estimated": true
         },
         {
           "date": "2026-11-27",
-          "views": 2077254
+          "views": 2077254,
+          "subscribers": 2150,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-28",
+          "views": 2077254,
+          "subscribers": 2150,
+          "subscribers_estimated": false
+        }
+      ],
+      "daily_history": [
+        {
+          "date": "2026-10-28",
+          "views": 85542,
+          "subscribers": 179,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-01",
+          "views": 219218,
+          "subscribers": 311,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-04",
+          "views": 479418,
+          "subscribers": 569,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-07",
+          "views": 661934,
+          "subscribers": 749,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-10",
+          "views": 813007,
+          "subscribers": 899,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-14",
+          "views": 1069360,
+          "subscribers": 1153,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-17",
+          "views": 1268848,
+          "subscribers": 1350,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-20",
+          "views": 1510463,
+          "subscribers": 1589,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-24",
+          "views": 1872697,
+          "subscribers": 1948,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-27",
+          "views": 2077254,
+          "subscribers": 2150,
+          "subscribers_estimated": true
+        },
+        {
+          "date": "2026-11-28",
+          "views": 2077254,
+          "subscribers": 2150,
+          "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-11-27T23:51:42Z",
+      "fetched_at": "2026-11-28T01:14:05Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-11-27T23:51:42Z",
+        "fetched_at": "2026-11-28T01:14:05Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -307,8 +502,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1420445,
-            "like_count": 3588
+            "view_count": 1423353,
+            "like_count": 3601
           },
           {
             "id": "HKKlXUHMMWc",
@@ -318,8 +513,8 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 505964,
-            "like_count": 2860
+            "view_count": 506839,
+            "like_count": 2866
           },
           {
             "id": "_DS1kw3ZvB4",
@@ -329,7 +524,7 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 34905,
+            "view_count": 35001,
             "like_count": 108
           },
           {
@@ -386,16 +581,584 @@
             "format": "shorts",
             "view_count": 5215,
             "like_count": 84
+          },
+          {
+            "id": "rtskBjLAIMg",
+            "title": "How Did the Inca Build These Walls With No Iron or Wheels?",
+            "url": "https://www.youtube.com/watch?v=rtskBjLAIMg",
+            "thumbnail_url": "https://i.ytimg.com/vi/rtskBjLAIMg/maxresdefault.jpg",
+            "published_at": "2026-10-01T08:34:04Z",
+            "duration_sec": 824,
+            "format": "longform",
+            "view_count": 3695,
+            "like_count": 33
+          },
+          {
+            "id": "mcBQcsEpJY8",
+            "title": "The World's Deepest Hole: What We Found at the Kola Superdeep Borehole",
+            "url": "https://www.youtube.com/watch?v=mcBQcsEpJY8",
+            "thumbnail_url": "https://i.ytimg.com/vi/mcBQcsEpJY8/maxresdefault.jpg",
+            "published_at": "2026-10-19T01:08:51Z",
+            "duration_sec": 696,
+            "format": "longform",
+            "view_count": 3472,
+            "like_count": 6
+          },
+          {
+            "id": "TaGdZGmUwWs",
+            "title": "How Did 20,000 People Actually Survive 85 Meters Down?",
+            "url": "https://www.youtube.com/watch?v=TaGdZGmUwWs",
+            "thumbnail_url": "https://i.ytimg.com/vi/TaGdZGmUwWs/maxresdefault.jpg",
+            "published_at": "2026-11-18T17:00:04Z",
+            "duration_sec": 855,
+            "format": "longform",
+            "view_count": 3406,
+            "like_count": 46
+          }
+        ]
+      },
+      "top_documentaries": {
+        "source": "youtube_data_api_v3",
+        "ranking": "most_popular_longform_public",
+        "fetched_at": "2026-11-28T01:14:05Z",
+        "items": [
+          {
+            "id": "tM1FleAUMm8",
+            "title": "Why 30 Tons of Pressure Doesn't Destroy Lighthouses?",
+            "url": "https://www.youtube.com/watch?v=tM1FleAUMm8",
+            "thumbnail_url": "https://i.ytimg.com/vi/tM1FleAUMm8/maxresdefault.jpg",
+            "published_at": "2026-10-21T04:02:32Z",
+            "duration_sec": 777,
+            "format": "longform",
+            "view_count": 1423353,
+            "like_count": 3601
+          },
+          {
+            "id": "HKKlXUHMMWc",
+            "title": "Why Don't Mongolian Tents Freeze at -50°C?",
+            "url": "https://www.youtube.com/watch?v=HKKlXUHMMWc",
+            "thumbnail_url": "https://i.ytimg.com/vi/HKKlXUHMMWc/maxresdefault.jpg",
+            "published_at": "2026-11-07T05:00:10Z",
+            "duration_sec": 766,
+            "format": "longform",
+            "view_count": 506839,
+            "like_count": 2866
+          },
+          {
+            "id": "_DS1kw3ZvB4",
+            "title": "Why Didn't a 26-Meter Wave Destroy This Gas Platform?",
+            "url": "https://www.youtube.com/watch?v=_DS1kw3ZvB4",
+            "thumbnail_url": "https://i.ytimg.com/vi/_DS1kw3ZvB4/maxresdefault.jpg",
+            "published_at": "2026-11-03T20:30:52Z",
+            "duration_sec": 1037,
+            "format": "longform",
+            "view_count": 35001,
+            "like_count": 108
+          },
+          {
+            "id": "VdiO3d3sdvU",
+            "title": "What Are They Hiding? The Truth About Ancient China's Bronze Giants",
+            "url": "https://www.youtube.com/watch?v=VdiO3d3sdvU",
+            "thumbnail_url": "https://i.ytimg.com/vi/VdiO3d3sdvU/maxresdefault.jpg",
+            "published_at": "2026-09-24T15:59:12Z",
+            "duration_sec": 906,
+            "format": "longform",
+            "view_count": 7940,
+            "like_count": 27
+          },
+          {
+            "id": "sqf4iB5gvNw",
+            "title": "Why Removing a Skyscraper Crane Is Harder Than Building It?",
+            "url": "https://www.youtube.com/watch?v=sqf4iB5gvNw",
+            "thumbnail_url": "https://i.ytimg.com/vi/sqf4iB5gvNw/maxresdefault.jpg",
+            "published_at": "2026-11-15T05:17:51Z",
+            "duration_sec": 820,
+            "format": "longform",
+            "view_count": 5953,
+            "like_count": 27
+          },
+          {
+            "id": "rtskBjLAIMg",
+            "title": "How Did the Inca Build These Walls With No Iron or Wheels?",
+            "url": "https://www.youtube.com/watch?v=rtskBjLAIMg",
+            "thumbnail_url": "https://i.ytimg.com/vi/rtskBjLAIMg/maxresdefault.jpg",
+            "published_at": "2026-10-01T08:34:04Z",
+            "duration_sec": 824,
+            "format": "longform",
+            "view_count": 3695,
+            "like_count": 33
+          },
+          {
+            "id": "mcBQcsEpJY8",
+            "title": "The World's Deepest Hole: What We Found at the Kola Superdeep Borehole",
+            "url": "https://www.youtube.com/watch?v=mcBQcsEpJY8",
+            "thumbnail_url": "https://i.ytimg.com/vi/mcBQcsEpJY8/maxresdefault.jpg",
+            "published_at": "2026-10-19T01:08:51Z",
+            "duration_sec": 696,
+            "format": "longform",
+            "view_count": 3472,
+            "like_count": 6
+          },
+          {
+            "id": "TaGdZGmUwWs",
+            "title": "How Did 20,000 People Actually Survive 85 Meters Down?",
+            "url": "https://www.youtube.com/watch?v=TaGdZGmUwWs",
+            "thumbnail_url": "https://i.ytimg.com/vi/TaGdZGmUwWs/maxresdefault.jpg",
+            "published_at": "2026-11-18T17:00:04Z",
+            "duration_sec": 855,
+            "format": "longform",
+            "view_count": 3406,
+            "like_count": 46
           }
         ]
       }
     }
   },
   "instagram_top_posts": {
-    "source": "curated_viral_reels",
-    "fetched_at": "2026-11-27T23:51:46Z",
+    "source": "icerik_top_posts",
+    "fetched_at": "2026-11-28T01:14:09Z",
     "ranking": "curated_plus_live_metrics",
     "items": [
+      {
+        "id": "ig-DXeTNtOFAOB",
+        "shortcode": "DXeTNtOFAOB",
+        "handle": "@iamdogukanhakan",
+        "lang": "en",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DXeTNtOFAOB/",
+        "title": "2,000 meters below the surface. Total darkness. Crushing pressure.",
+        "title_i18n": {
+          "en": "2,000 meters below the surface. Total darkness. Crushing pressure.",
+          "de": "2,000 meters below the surface. Total darkness. Crushing pressure.",
+          "es": "2,000 meters below the surface. Total darkness. Crushing pressure.",
+          "tr": "2,000 meters below the surface. Total darkness. Crushing pressure."
+        },
+        "view_count": 2663586,
+        "like_count": 152997,
+        "comment_count": 4379,
+        "metric_badge": "2.66M+ Views",
+        "secondary_metric": "152,997 Likes | 4,379 Comments",
+        "published_at": "2026-04-23",
+        "poster": "/assets/covers/DXeTNtOFAOB.webp"
+      },
+      {
+        "id": "ig-DYPXyWhoDPM",
+        "shortcode": "DYPXyWhoDPM",
+        "handle": "@destellodogukan",
+        "lang": "es",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DYPXyWhoDPM/",
+        "title": "El vencejo común pasa 10 meses seguidos en el aire. Sin aterrizar. Duerme, come y se reproduce vo...",
+        "title_i18n": {
+          "en": "El vencejo común pasa 10 meses seguidos en el aire. Sin aterrizar. Duerme, come y se reproduce vo...",
+          "de": "El vencejo común pasa 10 meses seguidos en el aire. Sin aterrizar. Duerme, come y se reproduce vo...",
+          "es": "El vencejo común pasa 10 meses seguidos en el aire. Sin aterrizar. Duerme, come y se reproduce vo...",
+          "tr": "El vencejo común pasa 10 meses seguidos en el aire. Sin aterrizar. Duerme, come y se reproduce vo..."
+        },
+        "view_count": 2256744,
+        "like_count": 8608,
+        "comment_count": 232,
+        "metric_badge": "2.26M+ Views",
+        "secondary_metric": "8,608 Likes | 232 Comments",
+        "published_at": "2026-05-12",
+        "poster": "/assets/covers/DYPXyWhoDPM.webp"
+      },
+      {
+        "id": "ig-DXWZnwkCPVU",
+        "shortcode": "DXWZnwkCPVU",
+        "handle": "@weltgeistdogukan",
+        "lang": "de",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DXWZnwkCPVU/",
+        "title": "Die Geräusche, die wir um 7 Uhr morgens hören 🌿",
+        "title_i18n": {
+          "en": "Die Geräusche, die wir um 7 Uhr morgens hören 🌿",
+          "de": "Die Geräusche, die wir um 7 Uhr morgens hören 🌿",
+          "es": "Die Geräusche, die wir um 7 Uhr morgens hören 🌿",
+          "tr": "Die Geräusche, die wir um 7 Uhr morgens hören 🌿"
+        },
+        "view_count": 1869579,
+        "like_count": 118452,
+        "comment_count": 1080,
+        "metric_badge": "1.87M+ Views",
+        "secondary_metric": "118,452 Likes | 1,080 Comments",
+        "published_at": "2026-04-20",
+        "poster": "/assets/covers/DXWZnwkCPVU.webp"
+      },
+      {
+        "id": "ig-DYUzsdxoq7J",
+        "shortcode": "DYUzsdxoq7J",
+        "handle": "@destellodogukan",
+        "lang": "es",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DYUzsdxoq7J/",
+        "title": "No lo está cuidando. Lo está convirtiendo en un depredador.",
+        "title_i18n": {
+          "en": "No lo está cuidando. Lo está convirtiendo en un depredador.",
+          "de": "No lo está cuidando. Lo está convirtiendo en un depredador.",
+          "es": "No lo está cuidando. Lo está convirtiendo en un depredador.",
+          "tr": "No lo está cuidando. Lo está convirtiendo en un depredador."
+        },
+        "view_count": 1197992,
+        "like_count": 110730,
+        "comment_count": 1294,
+        "metric_badge": "1.20M+ Views",
+        "secondary_metric": "110,730 Likes | 1,294 Comments",
+        "published_at": "2026-05-14",
+        "poster": "/assets/covers/DYUzsdxoq7J.webp"
+      },
+      {
+        "id": "ig-DXBKYY4COj1",
+        "shortcode": "DXBKYY4COj1",
+        "handle": "@weltgeistdogukan",
+        "lang": "de",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DXBKYY4COj1/",
+        "title": "Zweitausend Meter unter der Meeresoberfläche. Völlige Dunkelheit.",
+        "title_i18n": {
+          "en": "Zweitausend Meter unter der Meeresoberfläche. Völlige Dunkelheit.",
+          "de": "Zweitausend Meter unter der Meeresoberfläche. Völlige Dunkelheit.",
+          "es": "Zweitausend Meter unter der Meeresoberfläche. Völlige Dunkelheit.",
+          "tr": "Zweitausend Meter unter der Meeresoberfläche. Völlige Dunkelheit."
+        },
+        "view_count": 1159515,
+        "like_count": 38623,
+        "comment_count": 873,
+        "metric_badge": "1.16M+ Views",
+        "secondary_metric": "38,623 Likes | 873 Comments",
+        "published_at": "2026-04-12",
+        "poster": "/assets/covers/DXBKYY4COj1.webp"
+      },
+      {
+        "id": "ig-DYwkIWiPvQB",
+        "shortcode": "DYwkIWiPvQB",
+        "handle": "@destellodogukan",
+        "lang": "es",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DYwkIWiPvQB/",
+        "title": "No muere. Se disuelve en su cuerpo y se convierte en parte de ella para siempre. 🌊",
+        "title_i18n": {
+          "en": "No muere. Se disuelve en su cuerpo y se convierte en parte de ella para siempre. 🌊",
+          "de": "No muere. Se disuelve en su cuerpo y se convierte en parte de ella para siempre. 🌊",
+          "es": "No muere. Se disuelve en su cuerpo y se convierte en parte de ella para siempre. 🌊",
+          "tr": "No muere. Se disuelve en su cuerpo y se convierte en parte de ella para siempre. 🌊"
+        },
+        "view_count": 1052959,
+        "like_count": 57801,
+        "comment_count": 343,
+        "metric_badge": "1.05M+ Views",
+        "secondary_metric": "57,801 Likes | 343 Comments",
+        "published_at": "2026-05-25",
+        "poster": "/assets/covers/DYwkIWiPvQB.webp"
+      },
+      {
+        "id": "ig-DXpCu4siD9Z",
+        "shortcode": "DXpCu4siD9Z",
+        "handle": "@weltgeistdogukan",
+        "lang": "de",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DXpCu4siD9Z/",
+        "title": "Nicht jeder Stich ist gleich! 🛑 Zu wissen, was dich gebissen hat, kann den entscheidenden Untersc...",
+        "title_i18n": {
+          "en": "Nicht jeder Stich ist gleich! 🛑 Zu wissen, was dich gebissen hat, kann den entscheidenden Untersc...",
+          "de": "Nicht jeder Stich ist gleich! 🛑 Zu wissen, was dich gebissen hat, kann den entscheidenden Untersc...",
+          "es": "Nicht jeder Stich ist gleich! 🛑 Zu wissen, was dich gebissen hat, kann den entscheidenden Untersc...",
+          "tr": "Nicht jeder Stich ist gleich! 🛑 Zu wissen, was dich gebissen hat, kann den entscheidenden Untersc..."
+        },
+        "view_count": 714154,
+        "like_count": 5318,
+        "comment_count": 37,
+        "metric_badge": "714.2K+ Views",
+        "secondary_metric": "5,318 Likes | 37 Comments",
+        "published_at": "2026-04-27",
+        "poster": "/assets/covers/DXpCu4siD9Z.webp"
+      },
+      {
+        "id": "ig-DYwj_bqoPV8",
+        "shortcode": "DYwj_bqoPV8",
+        "handle": "@weltgeistdogukan",
+        "lang": "de",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DYwj_bqoPV8/",
+        "title": "Er stirbt nicht. Er löst sich in ihrem Körper auf und wird für immer ein Teil von ihr. 🌊",
+        "title_i18n": {
+          "en": "Er stirbt nicht. Er löst sich in ihrem Körper auf und wird für immer ein Teil von ihr. 🌊",
+          "de": "Er stirbt nicht. Er löst sich in ihrem Körper auf und wird für immer ein Teil von ihr. 🌊",
+          "es": "Er stirbt nicht. Er löst sich in ihrem Körper auf und wird für immer ein Teil von ihr. 🌊",
+          "tr": "Er stirbt nicht. Er löst sich in ihrem Körper auf und wird für immer ein Teil von ihr. 🌊"
+        },
+        "view_count": 702026,
+        "like_count": 12551,
+        "comment_count": 287,
+        "metric_badge": "702.0K+ Views",
+        "secondary_metric": "12,551 Likes | 287 Comments",
+        "published_at": "2026-05-25",
+        "poster": "/assets/covers/DYwj_bqoPV8.webp"
+      },
+      {
+        "id": "ig-DYPXJSYMlFG",
+        "shortcode": "DYPXJSYMlFG",
+        "handle": "@weltgeistdogukan",
+        "lang": "de",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DYPXJSYMlFG/",
+        "title": "Der Mauersegler schläft, frisst und paart sich mitten in der Luft. 10 Monate non-stop ohne Landung.",
+        "title_i18n": {
+          "en": "Der Mauersegler schläft, frisst und paart sich mitten in der Luft. 10 Monate non-stop ohne Landung.",
+          "de": "Der Mauersegler schläft, frisst und paart sich mitten in der Luft. 10 Monate non-stop ohne Landung.",
+          "es": "Der Mauersegler schläft, frisst und paart sich mitten in der Luft. 10 Monate non-stop ohne Landung.",
+          "tr": "Der Mauersegler schläft, frisst und paart sich mitten in der Luft. 10 Monate non-stop ohne Landung."
+        },
+        "view_count": 633162,
+        "like_count": 1328,
+        "comment_count": 59,
+        "metric_badge": "633.2K+ Views",
+        "secondary_metric": "1,328 Likes | 59 Comments",
+        "published_at": "2026-05-12",
+        "poster": "/assets/covers/DYPXJSYMlFG.webp"
+      },
+      {
+        "id": "ig-DYKkywxvXK0",
+        "shortcode": "DYKkywxvXK0",
+        "handle": "@destellodogukan",
+        "lang": "es",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DYKkywxvXK0/",
+        "title": "Nació sin plumas. Piel transparente. Órganos visibles. Un pico que brilla en la oscuridad.",
+        "title_i18n": {
+          "en": "Nació sin plumas. Piel transparente. Órganos visibles. Un pico que brilla en la oscuridad.",
+          "de": "Nació sin plumas. Piel transparente. Órganos visibles. Un pico que brilla en la oscuridad.",
+          "es": "Nació sin plumas. Piel transparente. Órganos visibles. Un pico que brilla en la oscuridad.",
+          "tr": "Nació sin plumas. Piel transparente. Órganos visibles. Un pico que brilla en la oscuridad."
+        },
+        "view_count": 621199,
+        "like_count": 37918,
+        "comment_count": 776,
+        "metric_badge": "621.2K+ Views",
+        "secondary_metric": "37,918 Likes | 776 Comments",
+        "published_at": "2026-05-10",
+        "poster": "/assets/covers/DYKkywxvXK0.webp"
+      },
+      {
+        "id": "ig-DXgB3U3DyG7",
+        "shortcode": "DXgB3U3DyG7",
+        "handle": "@iamdogukanhakan",
+        "lang": "en",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DXgB3U3DyG7/",
+        "title": "She didn't learn to struggle. She learned to perform it. 🐼",
+        "title_i18n": {
+          "en": "She didn't learn to struggle. She learned to perform it. 🐼",
+          "de": "She didn't learn to struggle. She learned to perform it. 🐼",
+          "es": "She didn't learn to struggle. She learned to perform it. 🐼",
+          "tr": "She didn't learn to struggle. She learned to perform it. 🐼"
+        },
+        "view_count": 464944,
+        "like_count": 33408,
+        "comment_count": 445,
+        "metric_badge": "464.9K+ Views",
+        "secondary_metric": "33,408 Likes | 445 Comments",
+        "published_at": "2026-04-24",
+        "poster": "/assets/covers/DXgB3U3DyG7.webp"
+      },
+      {
+        "id": "ig-DYRDNqrRG8_",
+        "shortcode": "DYRDNqrRG8_",
+        "handle": "@iamdogukanhakan",
+        "lang": "en",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DYRDNqrRG8_/",
+        "title": "Her name is Tahlequah.",
+        "title_i18n": {
+          "en": "Her name is Tahlequah.",
+          "de": "Her name is Tahlequah.",
+          "es": "Her name is Tahlequah.",
+          "tr": "Her name is Tahlequah."
+        },
+        "view_count": 335978,
+        "like_count": 18117,
+        "comment_count": 314,
+        "metric_badge": "336.0K+ Views",
+        "secondary_metric": "18,117 Likes | 314 Comments",
+        "published_at": "2026-05-13",
+        "poster": "/assets/covers/DYRDNqrRG8_.webp"
+      },
+      {
+        "id": "ig-DYRtsIlIlZL",
+        "shortcode": "DYRtsIlIlZL",
+        "handle": "@destellodogukan",
+        "lang": "es",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DYRtsIlIlZL/",
+        "title": "¿Puedes ver lo invisible? 👁️",
+        "title_i18n": {
+          "en": "¿Puedes ver lo invisible? 👁️",
+          "de": "¿Puedes ver lo invisible? 👁️",
+          "es": "¿Puedes ver lo invisible? 👁️",
+          "tr": "¿Puedes ver lo invisible? 👁️"
+        },
+        "view_count": 330673,
+        "like_count": 20610,
+        "comment_count": 112,
+        "metric_badge": "330.7K+ Views",
+        "secondary_metric": "20,610 Likes | 112 Comments",
+        "published_at": "2026-05-13",
+        "poster": "/assets/covers/DYRtsIlIlZL.webp"
+      },
+      {
+        "id": "ig-DYUMt0AQLU-",
+        "shortcode": "DYUMt0AQLU-",
+        "handle": "@iamdogukanhakan",
+        "lang": "en",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DYUMt0AQLU-/",
+        "title": "He saved 20 wild elephants from being shot.",
+        "title_i18n": {
+          "en": "He saved 20 wild elephants from being shot.",
+          "de": "He saved 20 wild elephants from being shot.",
+          "es": "He saved 20 wild elephants from being shot.",
+          "tr": "He saved 20 wild elephants from being shot."
+        },
+        "view_count": 204116,
+        "like_count": 32166,
+        "comment_count": 1706,
+        "metric_badge": "204.1K+ Views",
+        "secondary_metric": "32,166 Likes | 1,706 Comments",
+        "published_at": "2026-05-14",
+        "poster": "/assets/covers/DYUMt0AQLU-.webp"
+      },
+      {
+        "id": "ig-DYwj1XwMBJ5",
+        "shortcode": "DYwj1XwMBJ5",
+        "handle": "@iamdogukanhakan",
+        "lang": "en",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DYwj1XwMBJ5/",
+        "title": "He doesn't die. He dissolves into her body and becomes part of her forever. 🌊",
+        "title_i18n": {
+          "en": "He doesn't die. He dissolves into her body and becomes part of her forever. 🌊",
+          "de": "He doesn't die. He dissolves into her body and becomes part of her forever. 🌊",
+          "es": "He doesn't die. He dissolves into her body and becomes part of her forever. 🌊",
+          "tr": "He doesn't die. He dissolves into her body and becomes part of her forever. 🌊"
+        },
+        "view_count": 201910,
+        "like_count": 6051,
+        "comment_count": 192,
+        "metric_badge": "201.9K+ Views",
+        "secondary_metric": "6,051 Likes | 192 Comments",
+        "published_at": "2026-05-25",
+        "poster": "/assets/covers/DYwj1XwMBJ5.webp"
+      },
+      {
+        "id": "ig-DgHw2ZDNoG7",
+        "shortcode": "DgHw2ZDNoG7",
+        "handle": "@bendogukanhakan",
+        "lang": "tr",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DgHw2ZDNoG7/",
+        "title": "2,000-Year-Old Roman Concrete in Seawater",
+        "title_i18n": {
+          "en": "2,000-Year-Old Roman Concrete in Seawater",
+          "de": "2.000 Jahre alter Romischer Beton im Meer",
+          "es": "Hormigon romano de 2.000 anos bajo el mar",
+          "tr": "2.000 Yillik Roma Betonu Denizde Nasil Dayandi?"
+        },
+        "view_count": 1431,
+        "like_count": 20,
+        "comment_count": 1,
+        "metric_badge": "1.4K+ Views",
+        "secondary_metric": "20 Likes | 1 Comments",
+        "published_at": "2026-11-24",
+        "poster": "/assets/covers/DgHw2ZDNoG7.webp"
+      },
+      {
+        "id": "ig-DgJ8gwvN-Ir",
+        "shortcode": "DgJ8gwvN-Ir",
+        "handle": "@bendogukanhakan",
+        "lang": "tr",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DgJ8gwvN-Ir/",
+        "title": "Angkor Wat: Giant Stone Temple on Swamp Clay",
+        "title_i18n": {
+          "en": "Angkor Wat: Giant Stone Temple on Swamp Clay",
+          "de": "Angkor Wat: Riesentempel auf Sumpf-Ton ohne Mortel",
+          "es": "Angkor Wat: Templo gigante sobre arcilla sin mortero",
+          "tr": "Angkor: Bataklik Kilinde Harcsiz Dev Tas Anit"
+        },
+        "view_count": 1219,
+        "like_count": 13,
+        "comment_count": 0,
+        "metric_badge": "1.2K+ Views",
+        "secondary_metric": "13 Likes | 0 Comments",
+        "published_at": "2026-11-25",
+        "poster": "/assets/covers/DgJ8gwvN-Ir.webp"
+      },
+      {
+        "id": "ig-DgHKk8YtxEe",
+        "shortcode": "DgHKk8YtxEe",
+        "handle": "@bendogukanhakan",
+        "lang": "tr",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DgHKk8YtxEe/",
+        "title": "Minik şapkalar ve deniz kabukları çok tatlı görünse de aslında hayat kurtarıyor. Sığ sulardaki to...",
+        "title_i18n": {
+          "en": "Minik şapkalar ve deniz kabukları çok tatlı görünse de aslında hayat kurtarıyor. Sığ sulardaki to...",
+          "de": "Minik şapkalar ve deniz kabukları çok tatlı görünse de aslında hayat kurtarıyor. Sığ sulardaki to...",
+          "es": "Minik şapkalar ve deniz kabukları çok tatlı görünse de aslında hayat kurtarıyor. Sığ sulardaki to...",
+          "tr": "Minik şapkalar ve deniz kabukları çok tatlı görünse de aslında hayat kurtarıyor. Sığ sulardaki to..."
+        },
+        "view_count": 1163,
+        "like_count": 2,
+        "comment_count": 0,
+        "metric_badge": "1.2K+ Views",
+        "secondary_metric": "2 Likes | 0 Comments",
+        "published_at": "2026-11-24",
+        "poster": "/assets/covers/DgHKk8YtxEe.webp"
+      },
+      {
+        "id": "ig-DgGdcWtNSLD",
+        "shortcode": "DgGdcWtNSLD",
+        "handle": "@bendogukanhakan",
+        "lang": "tr",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DgGdcWtNSLD/",
+        "title": "Tek bir yanlış adım 50 metrelik taş zemine düşüş demek; ama Alp dağ keçileri sadece betonun içind...",
+        "title_i18n": {
+          "en": "Tek bir yanlış adım 50 metrelik taş zemine düşüş demek; ama Alp dağ keçileri sadece betonun içind...",
+          "de": "Tek bir yanlış adım 50 metrelik taş zemine düşüş demek; ama Alp dağ keçileri sadece betonun içind...",
+          "es": "Tek bir yanlış adım 50 metrelik taş zemine düşüş demek; ama Alp dağ keçileri sadece betonun içind...",
+          "tr": "Tek bir yanlış adım 50 metrelik taş zemine düşüş demek; ama Alp dağ keçileri sadece betonun içind..."
+        },
+        "view_count": 180,
+        "like_count": 4,
+        "comment_count": 0,
+        "metric_badge": "180+ Views",
+        "secondary_metric": "4 Likes | 0 Comments",
+        "published_at": "2026-11-23",
+        "poster": "/assets/covers/DgGdcWtNSLD.webp"
+      },
+      {
+        "id": "ig-DgPPRjsttok",
+        "shortcode": "DgPPRjsttok",
+        "handle": "@bendogukanhakan",
+        "lang": "tr",
+        "format": "Instagram Reel",
+        "url": "https://www.instagram.com/reel/DgPPRjsttok/",
+        "title": "Çoğu kertenkele kaçmak için kuyruğunu feda eder. Avustralyalı dikenli kuyruklu geko (Strophurus)...",
+        "title_i18n": {
+          "en": "Çoğu kertenkele kaçmak için kuyruğunu feda eder. Avustralyalı dikenli kuyruklu geko (Strophurus)...",
+          "de": "Çoğu kertenkele kaçmak için kuyruğunu feda eder. Avustralyalı dikenli kuyruklu geko (Strophurus)...",
+          "es": "Çoğu kertenkele kaçmak için kuyruğunu feda eder. Avustralyalı dikenli kuyruklu geko (Strophurus)...",
+          "tr": "Çoğu kertenkele kaçmak için kuyruğunu feda eder. Avustralyalı dikenli kuyruklu geko (Strophurus)..."
+        },
+        "view_count": 150,
+        "like_count": 3,
+        "comment_count": 1,
+        "metric_badge": "150+ Views",
+        "secondary_metric": "3 Likes | 1 Comments",
+        "published_at": "2026-11-27",
+        "poster": "/assets/covers/DgPPRjsttok.webp"
+      },
       {
         "id": "ig-DffMC1hD1NR",
         "shortcode": "DffMC1hD1NR",
@@ -411,10 +1174,10 @@
           "tr": "Kizilgerdan: Gozdeki Kuantum Pusula"
         },
         "view_count": 60900,
-        "like_count": 8268,
+        "like_count": 8276,
         "comment_count": 128,
         "metric_badge": "60.9K+ Views",
-        "secondary_metric": "8,268 Likes | 128 Comments",
+        "secondary_metric": "8,276 Likes | 128 Comments",
         "published_at": "2026-11-08",
         "poster": "/assets/covers/DffMC1hD1NR.webp"
       },
@@ -433,7 +1196,7 @@
           "tr": "Portia Orumcegi: 8 mm Taktik Dehasi"
         },
         "view_count": null,
-        "like_count": 6034,
+        "like_count": 6035,
         "comment_count": 52,
         "metric_badge": "6.0K Likes",
         "secondary_metric": "52 Comments | DE Feed",
@@ -455,9 +1218,9 @@
           "tr": "Kakapo: Ucamayan 4 Kiloluk Papagan"
         },
         "view_count": null,
-        "like_count": 5149,
+        "like_count": 5151,
         "comment_count": 72,
-        "metric_badge": "5.1K Likes",
+        "metric_badge": "5.2K Likes",
         "secondary_metric": "72 Comments | EN Feed",
         "published_at": "2026-10-26",
         "poster": "/assets/covers/De8p0L4E0F7.webp"
@@ -499,10 +1262,10 @@
           "tr": "Kaplan Bocegi: Insan Olceginde 770 km/sa"
         },
         "view_count": 7177,
-        "like_count": 539,
+        "like_count": 540,
         "comment_count": 3,
         "metric_badge": "7.2K+ Views",
-        "secondary_metric": "539 Likes | 3 Comments",
+        "secondary_metric": "540 Likes | 3 Comments",
         "published_at": "2026-11-12",
         "poster": "/assets/covers/Dfogh2uj-Kh.webp"
       },
@@ -571,52 +1334,26 @@
         "secondary_metric": "6 Comments | DE Feed",
         "published_at": "2026-11-22",
         "poster": "/assets/covers/DgCGnR4D_wx.webp"
-      },
-      {
-        "id": "ig-DgHw2ZDNoG7",
-        "shortcode": "DgHw2ZDNoG7",
-        "handle": "@bendogukanhakan",
-        "lang": "tr",
-        "format": "Instagram Reel",
-        "url": "https://www.instagram.com/reel/DgHw2ZDNoG7/",
-        "title": "2,000-Year-Old Roman Concrete in Seawater",
-        "title_i18n": {
-          "en": "2,000-Year-Old Roman Concrete in Seawater",
-          "de": "2.000 Jahre alter Romischer Beton im Meer",
-          "es": "Hormigon romano de 2.000 anos bajo el mar",
-          "tr": "2.000 Yillik Roma Betonu Denizde Nasil Dayandi?"
-        },
-        "view_count": 1430,
-        "like_count": 20,
-        "comment_count": 1,
-        "metric_badge": "1.4K+ Views",
-        "secondary_metric": "20 Likes | 1 Comments",
-        "published_at": "2026-11-24",
-        "poster": "/assets/covers/DgHw2ZDNoG7.webp"
-      },
-      {
-        "id": "ig-DgJ8gwvN-Ir",
-        "shortcode": "DgJ8gwvN-Ir",
-        "handle": "@bendogukanhakan",
-        "lang": "tr",
-        "format": "Instagram Reel",
-        "url": "https://www.instagram.com/reel/DgJ8gwvN-Ir/",
-        "title": "Angkor Wat: Giant Stone Temple on Swamp Clay",
-        "title_i18n": {
-          "en": "Angkor Wat: Giant Stone Temple on Swamp Clay",
-          "de": "Angkor Wat: Riesentempel auf Sumpf-Ton ohne Mortel",
-          "es": "Angkor Wat: Templo gigante sobre arcilla sin mortero",
-          "tr": "Angkor: Bataklik Kilinde Harcsiz Dev Tas Anit"
-        },
-        "view_count": 1216,
-        "like_count": 13,
-        "comment_count": 0,
-        "metric_badge": "1.2K+ Views",
-        "secondary_metric": "13 Likes | 0 Comments",
-        "published_at": "2026-11-25",
-        "poster": "/assets/covers/DgJ8gwvN-Ir.webp"
       }
     ]
+  },
+  "x_tweets": {
+    "handle": "@eastblood_tr",
+    "profile_url": "https://x.com/eastblood_tr",
+    "source": "manual_feed_pending",
+    "fetched_at": "2026-11-28T01:15:53Z",
+    "schema_hint": {
+      "file": "tweets.json",
+      "item_fields": [
+        "id",
+        "text",
+        "created_at",
+        "url",
+        "likes",
+        "retweets"
+      ]
+    },
+    "items": []
   },
   "ai_builder": {
     "projects": [

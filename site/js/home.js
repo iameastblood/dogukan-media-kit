@@ -1,7 +1,8 @@
-import { $, $$, ready, metrics, t, localized, element, number, count, timestamp, motion, logo, platformName, externalLink, clip, youtubeId, youtubePoster, videoStats, videoButton, playIcon, status } from "/js/shared.js";
+import { $, $$, ready, metrics, t, localized, element, number, lang, count, timestamp, motion, logo, platformName, externalLink, clip, youtubeId, youtubePoster, videoStats, videoButton, playIcon, status } from "/js/shared.js";
 
 let snapshot;
 let filter = "all";
+let sort = "views";
 const pageSize = 10;
 let limit = pageSize;
 
@@ -26,12 +27,15 @@ function renderReels() {
     return;
   }
   const instagram = (data.instagram_top_posts?.items || []).filter((item) => item.poster && item.lang).map((item) => ({ ...item, platform: "instagram" }));
-  const shorts = Object.values(data.youtube || {}).flatMap((channel) => (channel.top_videos?.items || [])
-    .filter((item) => item.format === "shorts" && youtubeId(item.id))
-    .map((item) => ({ ...item, platform: "youtube", lang: "en", handle: channel.handle })))
-    .sort((a, b) => (b.view_count ?? 0) - (a.view_count ?? 0));
-  const combined = Array.from({ length: Math.max(instagram.length, shorts.length) }, (_, index) => [instagram[index], shorts[index]]).flat().filter(Boolean);
-  const filtered = combined.filter((item) => filter === "all" || item.platform === filter || item.lang === filter);
+  const youtube = Object.values(data.youtube || {}).flatMap((channel) => (channel.top_videos?.items || [])
+    .filter((item) => youtubeId(item.id))
+    .map((item) => ({ ...item, platform: "youtube", lang: item.lang || channel.lang || "en", handle: channel.handle })));
+  const views = (item) => Number.isFinite(item.view_count) ? item.view_count : -1;
+  const likes = (item) => Number.isFinite(item.like_count) ? item.like_count : -1;
+  const filtered = [...instagram, ...youtube].filter((item) => filter === "all" || item.platform === filter || item.lang === filter);
+  filtered.sort((a, b) => sort === "views"
+    ? views(b) - views(a) || likes(b) - likes(a)
+    : likes(b) - likes(a) || views(b) - views(a));
   grid.replaceChildren(...filtered.slice(0, limit).map(reel));
   const more = $("#more-videos");
   if (more) more.hidden = filtered.length <= limit;
@@ -78,6 +82,34 @@ function projectCard(project) {
   return card;
 }
 
+function renderTweets(feed) {
+  const target = $("#tweets");
+  if (!target) return;
+  const items = (Array.isArray(feed?.items) ? feed.items : []).filter((item) =>
+    typeof item?.text === "string" && item.text.trim() && /^https:\/\/(?:www\.)?x\.com\/eastblood_tr\/status\/\d+\/?$/i.test(item.url));
+  items.sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0));
+  const date = new Intl.DateTimeFormat(lang(), { dateStyle: "medium", timeZone: "UTC" });
+  const cards = items.slice(0, 3).map((item) => {
+    const card = element("article", "panel tweet");
+    const link = externalLink(item.url, "tweet-link", t("home.tweetOpen"));
+    const meta = element("div", "tweet-meta mono");
+    if (Number.isFinite(Date.parse(item.created_at))) {
+      const time = element("time", "", date.format(new Date(item.created_at)));
+      time.dateTime = item.created_at;
+      meta.append(time);
+    }
+    const stats = [[item.likes, "ui.likes"], [item.retweets, "home.retweets"]]
+      .filter(([value]) => Number.isFinite(value)).map(([value, key]) => number(value) + " " + t(key));
+    if (stats.length) meta.append(element("span", "", stats.join(" · ")));
+    card.append(element("p", "", item.text), meta, link);
+    return card;
+  });
+  target.classList.toggle("tweet-strip", Boolean(cards.length));
+  target.replaceChildren(...(cards.length ? cards : [
+    externalLink("https://x.com/eastblood_tr", "tweet-status mono", t("home.tweetStatus"))
+  ]));
+}
+
 function render() {
   if (!snapshot) return;
   const { data, cached } = snapshot;
@@ -91,6 +123,7 @@ function render() {
   count("#systems", data ? projects.filter((item) => item.status === "active").length : undefined);
   timestamp("#data-stamp", data?.generated_at, cached);
   renderReels();
+  renderTweets(data?.x_tweets);
   if (!data) return;
   socialStrip(data);
   const grid = $("#projects");
@@ -104,6 +137,15 @@ $("#video-filters")?.addEventListener("click", (event) => {
   filter = button.dataset.filter;
   limit = pageSize;
   $$("[data-filter]").forEach((entry) => entry.setAttribute("aria-pressed", String(entry === button)));
+  renderReels();
+});
+
+$("#video-sort")?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-sort]");
+  if (!button) return;
+  sort = button.dataset.sort;
+  limit = pageSize;
+  $$("[data-sort]").forEach((entry) => entry.setAttribute("aria-pressed", String(entry === button)));
   renderReels();
 });
 

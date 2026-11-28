@@ -10,15 +10,23 @@
   <link rel="stylesheet" href="/styles.css">
   
   <script type="module" src="/js/shared.js"></script>
+  <link rel="stylesheet" href="/css/kaizen-motion.css">
+  <script type="module" src="/js/kaizen-motion.js"></script>
   <script type="module" src="/js/home.js"></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://dogukanhakan.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body data-page="home">
   <a data-i18n="nav.skip" class="skip" href="/#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="wordmark" href="/">DOĞUKAN HAKAN</a>
       <nav id="navigation" aria-label="Site navigation" data-i18n-label="nav.access"><a data-i18n="nav.home" href="/" aria-current="page">Home</a><a data-i18n="nav.kit" href="/media-kit">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth">Curious Earth</a><a data-i18n="nav.contact" href="/contact">Contact</a>
         <a class="amg amg-mobile" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+        <a class="project-pill project-mobile" href="/project-x">Project X</a>
       </nav>
       <div class="utilities">
         <div class="language" role="group" data-i18n-label="nav.language" aria-label="Language">
@@ -29,6 +37,7 @@
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.7A9 9 0 0 1 8.3 3.2 9 9 0 1 0 20.8 15.7Z"/></svg>
         </button>
         <a class="amg amg-desktop" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+        <a class="project-pill project-desktop" href="/project-x">Project X</a>
         <button type="button" class="icon-button menu-button" id="menu" aria-controls="navigation" aria-expanded="false" data-i18n-label="nav.menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
@@ -54,9 +63,15 @@
     </section>
     <section class="wrap section">
       <div class="section-head" data-reveal><p data-i18n="home.showcaseOver" class="eyebrow">01 / Selected work</p><h2 data-i18n="home.showcase">Most popular videos</h2><p data-i18n="home.showcaseCopy">Science and engineering stories from across the network.</p></div>
+      <div class="video-controls">
       <div class="filters" id="video-filters" role="group" data-i18n-label="home.filter" aria-label="Filter videos">
         <button data-i18n="home.all" type="button" data-filter="all" aria-pressed="true">All Top</button>
         <button type="button" data-filter="instagram" aria-pressed="false">Instagram</button><button type="button" data-filter="youtube" aria-pressed="false">YouTube</button><button type="button" data-filter="de" aria-pressed="false">DE</button><button type="button" data-filter="en" aria-pressed="false">EN</button><button type="button" data-filter="es" aria-pressed="false">ES</button><button type="button" data-filter="tr" aria-pressed="false">TR</button>
+      </div>
+      <div class="filters" id="video-sort" role="group" data-i18n-label="home.sort" aria-label="Sort videos">
+        <button type="button" data-sort="views" aria-pressed="true" data-i18n="home.sortViews">Most Viewed</button>
+        <button type="button" data-sort="likes" aria-pressed="false" data-i18n="home.sortLikes">Most Liked</button>
+      </div>
       </div>
       <p class="stamp" id="video-stamp" hidden></p>
       <div class="reel-grid" id="reels"></div>
@@ -70,11 +85,12 @@
         <div><h3><span data-i18n="home.journal">AI Journal</span> <span class="mono muted">@eastblood_tr</span></h3><p data-i18n="home.journalCopy">Field notes on AI agents, coding workflows, benchmarks and documentary production.</p></div>
         <a data-i18n="home.follow" class="button" href="https://x.com/eastblood_tr" target="_blank" rel="noopener noreferrer">Follow @eastblood_tr</a>
       </article>
+      <div id="tweets"></div>
       <div class="bento" id="projects"></div>
     </section>
     <section class="wrap section">
-      <div class="section-head" data-reveal><p data-i18n="home.kaizenOver" class="eyebrow">03 / Engineering principles</p><h2 data-i18n="home.kaizen">From Toyota to the studio</h2></div>
-      <div class="pillars"><article data-reveal><span class="pillar-number">01</span><h3>Jidoka</h3><p data-i18n="home.jidoka">Stop the process when a defect appears. Fix the cause before it moves downstream.</p></article><article data-reveal><span class="pillar-number">02</span><h3>Poka-Yoke</h3><p data-i18n="home.poka">Build checks into the workflow so mistakes are caught before delivery.</p></article><article data-reveal><span class="pillar-number">03</span><h3>Mieruka</h3><p data-i18n="home.mieruka">Make status, bottlenecks and exceptions visible at a glance.</p></article><article data-reveal><span class="pillar-number">04</span><h3>Yokoten</h3><p data-i18n="home.yokoten">Carry a fix that works into the other production lines.</p></article></div>
+      <div class="section-head" data-reveal><p data-i18n="home.kaizenOver" class="eyebrow">03 / Engineering principles</p><div class="toyota-stage"><h2 data-i18n="home.kaizen">From Toyota to the studio</h2><div class="toyota-morph-box" data-toyota-morph data-i18n-label="home.morph" aria-label="Toyota line to AI Studio animation"></div></div></div>
+      <div class="pillars"><article data-reveal data-kaizen-kind="jidoka"><h3>Jidoka</h3><p data-i18n="home.jidoka">Stop the process when a defect appears. Fix the cause before it moves downstream.</p></article><article data-reveal data-kaizen-kind="poka-yoke"><h3>Poka-Yoke</h3><p data-i18n="home.poka">Build checks into the workflow so mistakes are caught before delivery.</p></article><article data-reveal data-kaizen-kind="mieruka"><h3>Mieruka</h3><p data-i18n="home.mieruka">Make status, bottlenecks and exceptions visible at a glance.</p></article><article data-reveal data-kaizen-kind="yokoten"><h3>Yokoten</h3><p data-i18n="home.yokoten">Carry a fix that works into the other production lines.</p></article></div>
     </section>
   </main>
   <footer class="site-footer">

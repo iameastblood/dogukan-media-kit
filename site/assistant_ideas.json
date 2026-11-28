@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-28T01:15:53Z",
+  "source": "obsidian_17_fikir_havuzu",
+  "contact_email": "collabs@dogukanhakan.com",
+  "aktif_kampanyalar": [
+    {
+      "id": "pilot-single-channel",
+      "title": "First 3 Brand Pilot Package (Single-Channel)",
+      "price_eur": 120,
+      "anchor_price_eur": 250,
+      "narrow_test_eur": 95,
+      "currency": "EUR",
+      "status": "active",
+      "summary": "1 custom editorial Reel integration in DE, EN, or ES (or EUR 95 for a narrow TikTok/15s creative test), positioned against the EUR 250 standard rate card for our first 3 case-study partners.",
+      "deliverables": [
+        "1x dedicated editorial vertical integration (Instagram Reels or TikTok)",
+        "Story amplification with tracked link",
+        "Make-Good guarantee included"
+      ],
+      "guarantee": "Make-Good Guarantee: if 30-day views fall below the account's trailing 10-Reel median, a free second integration within 60 days or +30 days Paid Ad Code extension is provided."
+    },
+    {
+      "id": "pilot-tri-lingual-bundle",
+      "title": "3-Language Global Pilot Bundle + 30-Day Paid Ad Code",
+      "price_eur": 195,
+      "anchor_price_eur": 550,
+      "currency": "EUR",
+      "status": "active",
+      "summary": "Simultaneous launch across DE (@weltgeistdogukan), EN (@iamdogukanhakan), and ES (@destellodogukan) including 30-day Paid Ad Code (Meta Whitelisting / TikTok Spark Ads), discounted from the EUR 550 standard anchor.",
+      "deliverables": [
+        "3 localized vertical integrations (DE + EN + ES)",
+        "Cross-posting on Instagram Reels and TikTok ES",
+        "30-day Paid Ad Code (Whitelisting / Spark Ads) for lower CAC testing"
+      ],
+      "guarantee": "Make-Good Guarantee included across all 3 markets."
+    },
+    {
+      "id": "hybrid-performance-pilot",
+      "title": "Hybrid Performance Integration (SaaS / VPN / eSIM / Apps)",
+      "price_eur": 120,
+      "commission_pct": "15-20%",
+      "currency": "EUR",
+      "status": "active",
+      "summary": "EUR 120 base production fee + 15-20% tracked affiliate code or referral commission. Built for digital products and subscription apps seeking measurable ROAS with capped upfront risk.",
+      "deliverables": [
+        "1x high-retention science storytelling integration",
+        "Tracked promo code and UTM landing link",
+        "Optional 30-day Paid Ad Code add-on"
+      ],
+      "guarantee": "Make-Good Guarantee included; base production fee required (no commission-only deals)."
+    },
+    {
+      "id": "seasonal-q1-slot",
+      "title": "Q4 / Q1 Fast-Turnaround Pilot Windows",
+      "price_eur": null,
+      "currency": "EUR",
+      "status": "active",
+      "summary": "Priority 5-7 day turnaround for digital brands booking multi-market Q4/Q1 testing slots or Curious Earth mid-roll pilots before standard rate-card tiers lock in.",
+      "deliverables": [
+        "10-15s visual Spec-Ad hook concept delivered upfront",
+        "Native script adaptation across 3 core languages"
+      ],
+      "guarantee": "Zero cash refund risk via Make-Good performance protection."
+    }
+  ],
+  "yaklasan_belgesel_fikirleri": [
+    {
+      "id": "deep-sea-engineering",
+      "channel": "@curious_earth1",
+      "format": "longform_8_15m",
+      "title": "Deep-Sea Engineering: Surviving 400+ Atmospheres",
+      "theme": "Deep-Sea Engineering",
+      "summary": "Why subsea structures, autonomous abyssal probes, and wave-battered ocean infrastructure survive pressures that crush ordinary steel.",
+      "brand_integration_angle": "Natural 60-90s mid-roll bridge into rugged hardware, industrial sensors, encrypted data protection, VPNs, or engineering learning tools.",
+      "fit_sectors": [
+        "Engineering Software",
+        "Cybersecurity / VPN",
+        "Hardware",
+        "EdTech"
+      ],
+      "dubbing_languages": 10
+    },
+    {
+      "id": "extreme-climate-architecture",
+      "channel": "@curious_earth1",
+      "format": "longform_8_15m",
+      "title": "Extreme-Climate Architecture: Building for -50C & Desert Heat",
+      "theme": "Extreme-Climate Architecture",
+      "summary": "Passive thermodynamics, permafrost foundations, and ancient insulation physics that keep human habitats functional without modern grid power.",
+      "brand_integration_angle": "Seamless transition into portable power stations, thermal outdoor equipment, travel eSIMs, and sustainability tech.",
+      "fit_sectors": [
+        "Clean Energy / Power",
+        "Outdoor Gear",
+        "Travel / eSIM",
+        "Materials Science"
+      ],
+      "dubbing_languages": 10
+    },
+    {
+      "id": "cyber-subsea-data-infrastructure",
+      "channel": "@curious_earth1",
+      "format": "longform_8_15m",
+      "title": "The Hidden Internet: Subsea Fiber, Latency & Grid Resilience",
+      "theme": "Cyber & Data Infrastructure",
+      "summary": "How 99% of intercontinental data travels along ocean-floor cables thinner than a garden hose, shielded against tectonic shifts and electromagnetic storms.",
+      "brand_integration_angle": "Direct contextual hook for VPNs, cloud security, developer platforms, AI productivity tools, and fintech infrastructure.",
+      "fit_sectors": [
+        "VPN / Privacy",
+        "Cloud & DevTools",
+        "AI SaaS",
+        "Fintech"
+      ],
+      "dubbing_languages": 10
+    },
+    {
+      "id": "ancient-construction-science",
+      "channel": "@curious_earth1",
+      "format": "longform_8_15m",
+      "title": "Ancient Construction Science: Mortarless Temples & Self-Healing Concrete",
+      "theme": "Ancient Construction Science",
+      "summary": "Reverse-engineering seismic stone joints, clay-floating foundations, and volcanic marine concrete that outlast modern reinforced structures by millennia.",
+      "brand_integration_angle": "Ideal tie-in for CAD/3D design software, STEM education platforms, audiobooks, and smart research workspaces.",
+      "fit_sectors": [
+        "CAD / 3D Design",
+        "STEM EdTech",
+        "Productivity Apps",
+        "Publishing"
+      ],
+      "dubbing_languages": 10
+    },
+    {
+      "id": "autonomous-systems-bio-ai",
+      "channel": "@curious_earth1",
+      "format": "longform_8_15m",
+      "title": "Autonomous Systems: Nature's Fault-Tolerant Algorithms",
+      "theme": "Autonomous Systems",
+      "summary": "From swarm navigation to deterministic error gates, how biological precision and Toyota-style quality engineering converge in modern autonomous agents.",
+      "brand_integration_angle": "Authentic mid-roll fit for AI developer tools, code assistants, cloud automation, and tech hardware brands.",
+      "fit_sectors": [
+        "AI Developer Tools",
+        "Automation SaaS",
+        "Tech Hardware",
+        "Audio / Creator Gear"
+      ],
+      "dubbing_languages": 10
+    }
+  ],
+  "marka_notlari": {
+    "digital_saas_priority": {
+      "title": "Digital & SaaS Cash Priority (85-90%)",
+      "detail": "Primary partnership capacity is dedicated to digital products, SaaS, VPN, eSIM, productivity apps, EdTech, and gaming platforms with zero shipping friction."
+    },
+    "customs_ddp_rule": {
+      "title": "Physical Products: 1 EUR Customs / DDP Rule",
+      "detail": "Due to Turkish customs regulations on cross-border parcels above 1 EUR, physical product collaborations are accepted only when the brand pre-pays DDP customs and brokerage or ships via a local Turkish distributor."
+    },
+    "dubbing_capacity": {
+      "title": "Up to 10-Language Localization Capacity",
+      "detail": "Curious Earth longform documentary integrations (8-15 min) and multilingual short-form campaigns can be dubbed and localized into up to 10 languages with native cultural adaptation."
+    },
+    "brand_desk": {
+      "title": "Official Partnership Contact",
+      "email": "collabs@dogukanhakan.com",
+      "payment_methods": [
+        "IBAN / SEPA",
+        "Wise",
+        "Payoneer",
+        "USDC / USDT"
+      ]
+    }
+  }
+}

@@ -181,6 +181,27 @@ $("#demo-filters")?.addEventListener("click", (event) => {
   renderDemo(snapshot.data);
 });
 
+const scope = $("#pilot-scope");
+const midroll = $("#pilot-midroll");
+
+function pilotBrief() {
+  const parts = [scope.selectedOptions[0].textContent, t("kit.adIncluded")];
+  if (midroll.checked) parts.push(t("kit.midroll"));
+  return parts.join(" · ");
+}
+
+function renderEstimator() {
+  const brief = pilotBrief();
+  $("#pilot-summary").textContent = brief;
+  $("#pilot-email").href = "mailto:collabs@dogukanhakan.com?subject=" + encodeURIComponent(t("kit.pilotSubject"))
+    + "&body=" + encodeURIComponent(t("kit.pilotPrompt", { brief }));
+}
+scope.addEventListener("change", renderEstimator);
+midroll.addEventListener("change", renderEstimator);
+$("#pilot-chat").addEventListener("click", () => window.openConcierge(t("kit.pilotPrompt", { brief: pilotBrief() })));
+document.addEventListener("dh:language", renderEstimator);
+ready.then(renderEstimator);
+
 document.addEventListener("dh:language", render);
 document.addEventListener("dh:theme", renderCharts);
 window.addEventListener("load", renderCharts, { once: true });

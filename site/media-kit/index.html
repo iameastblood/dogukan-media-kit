@@ -11,14 +11,20 @@
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script type="module" src="/js/shared.js"></script>
   <script type="module" src="/js/media-kit.js"></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://dogukanhakan.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body data-page="media-kit">
   <a data-i18n="nav.skip" class="skip" href="/media-kit#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="wordmark" href="/">DOĞUKAN HAKAN</a>
       <nav id="navigation" aria-label="Site navigation" data-i18n-label="nav.access"><a data-i18n="nav.home" href="/">Home</a><a data-i18n="nav.kit" href="/media-kit" aria-current="page">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth">Curious Earth</a><a data-i18n="nav.contact" href="/contact">Contact</a>
         <a class="amg amg-mobile" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+        <a class="project-pill project-mobile" href="/project-x">Project X</a>
       </nav>
       <div class="utilities">
         <div class="language" role="group" data-i18n-label="nav.language" aria-label="Language">
@@ -29,6 +35,7 @@
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.7A9 9 0 0 1 8.3 3.2 9 9 0 1 0 20.8 15.7Z"/></svg>
         </button>
         <a class="amg amg-desktop" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
+        <a class="project-pill project-desktop" href="/project-x">Project X</a>
         <button type="button" class="icon-button menu-button" id="menu" aria-controls="navigation" aria-expanded="false" data-i18n-label="nav.menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
@@ -82,6 +89,24 @@
         <ul><li data-i18n="kit.hybrid1">Base fee covers 4K editorial production and 30 days of paid usage.</li><li data-i18n="kit.hybrid2">Tracked referral link or audience discount code</li><li data-i18n="kit.hybrid3">Custom quote for a 60–90 second Curious Earth mid-roll</li><li data-i18n="kit.hybrid4">Hybrid campaigns include a production fee.</li></ul>
         <a data-i18n="kit.select" class="button" href="/contact?package=hybrid" >Inquire about this package</a>
       </article></div>
+      <section class="panel estimator" aria-labelledby="estimate-title">
+        <h3 id="estimate-title" data-i18n="kit.estimator">Campaign &amp; pilot estimator</h3>
+        <div class="estimator-fields">
+          <label><span data-i18n="kit.scope">Market scope</span>
+            <select id="pilot-scope">
+              <option value="single" data-i18n="kit.scopeSingle">1 Market · €120</option>
+              <option value="triple" data-i18n="kit.scopeTriple">3 Markets · 3-in-1 · €195</option>
+              <option value="hybrid" data-i18n="kit.scopeHybrid">Custom Hybrid · €120+</option>
+            </select>
+          </label>
+          <label class="estimator-check"><input type="checkbox" id="pilot-midroll"> <span data-i18n="kit.midroll">Curious Earth 60–90s Mid-Roll · separate quote</span></label>
+        </div>
+        <p id="pilot-summary" class="muted" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" id="pilot-chat" class="button primary" data-i18n="kit.discussAI">Discuss with AI Concierge</button>
+          <a id="pilot-email" class="button" href="mailto:collabs@dogukanhakan.com" data-i18n="kit.draftBrief">Draft Email Brief</a>
+        </div>
+      </section>
       <div class="terms"><article class="panel" data-reveal><h3 data-i18n="kit.guarantee">Make-Good guarantee</h3><p data-i18n="kit.guaranteeCopy">If the sponsored video falls below the rolling median of our last 10 Reels within 30 days, we provide a complimentary follow-up integration or extend the paid ad code by 30 days at no charge.</p></article><article class="panel" data-reveal><h3 data-i18n="kit.customs">Digital priority &amp; Türkiye delivery</h3><p data-i18n="kit.customsCopy">Apps, SaaS and digital services can launch in 48–72 hours. Even a €1 sample can require customs clearance in Türkiye. For physical products, use DDP (duties prepaid by the brand) or local distribution.</p></article><article class="panel" data-reveal><h3 data-i18n="kit.payout">Payouts &amp; invoicing</h3><p data-i18n="kit.payoutCopy">SEPA or wire transfer (IBAN), Wise, Payoneer, or crypto (USDC/USDT). Agreement and invoice available on request.</p></article></div>
     </section>
     <section class="wrap section"><div class="panel callout" data-reveal><h2 data-i18n="kit.cta">Get a 15-second concept in 24 hours.</h2><div class="actions"><a data-i18n="studio.inquire" class="button primary" href="/contact" >Request a concept</a><a data-i18n="nav.studio" class="button" href="/curious-earth" >Curious Earth</a></div><a href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a></div></section>

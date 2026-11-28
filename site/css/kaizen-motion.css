@@ -1,0 +1,101 @@
+/* NEON Signature Motion: Toyota -> Studio Morph + 4 Kaizen Blurred-to-Live Card Backdrops */
+
+.toyota-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.toyota-morph-box {
+  position: relative;
+  width: min(100%, 380px);
+  height: 74px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.25s ease;
+}
+
+.toyota-morph-box:hover {
+  border-color: var(--ember);
+}
+
+.toyota-morph-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.toyota-morph-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font: 700 10px/1 var(--mono, monospace);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.toyota-morph-labels .is-active {
+  color: var(--ember);
+}
+
+/* 4 Kaizen Cards: Subtle blurred live code backdrop, sharpens & accelerates on hover */
+.kaizen-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.kaizen-card > *:not(.kaizen-bg-canvas) {
+  position: relative;
+  z-index: 2;
+}
+
+.kaizen-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.5;
+  filter: blur(2.2px);
+  transform: scale(1.03);
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kaizen-card:hover .kaizen-bg-canvas,
+.kaizen-card:focus-within .kaizen-bg-canvas {
+  opacity: 0.96;
+  filter: blur(0px);
+  transform: scale(1);
+}
+
+[data-theme="light"] .kaizen-bg-canvas {
+  opacity: 0.24;
+}
+
+[data-theme="light"] .kaizen-card:hover .kaizen-bg-canvas,
+[data-theme="light"] .kaizen-card:focus-within .kaizen-bg-canvas {
+  opacity: 0.62;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kaizen-bg-canvas {
+    filter: blur(1px);
+    transition: none;
+  }
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project X · Doğukan Hakan</title>
+  <meta name="description" content="Project X. Something is forming beyond the horizon. Soon.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #040508;
+      color: #F5F6F8;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    canvas#horizon {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .px-back {
+      position: fixed;
+      top: clamp(16px, 3vw, 28px);
+      left: clamp(16px, 3vw, 28px);
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 12, 16, 0.56);
+      backdrop-filter: blur(12px);
+      color: #C3C9D6;
+      text-decoration: none;
+      font: 500 12px/1 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+    .px-back:hover {
+      border-color: #FF5A36;
+      color: #F5F6F8;
+      transform: translateX(-2px);
+    }
+    .px-back::before {
+      content: "←";
+      color: #FF5A36;
+      font-weight: 700;
+    }
+    .px-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+    .px-core {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+    }
+    .px-soon {
+      position: absolute;
+      bottom: calc(100% + clamp(38px, 8vmin, 76px));
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 90, 54, 0.42);
+      background: rgba(10, 12, 16, 0.68);
+      backdrop-filter: blur(10px);
+      font: 700 clamp(11px, 1.5vw, 13px)/1 'JetBrains Mono', monospace;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      text-transform: uppercase;
+      color: #F5F6F8;
+      box-shadow: 0 0 28px rgba(255, 90, 54, 0.22);
+      animation: soonPulse 3.2s ease-in-out infinite;
+    }
+    .px-soon::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FF5A36;
+      box-shadow: 0 0 10px #FF5A36;
+    }
+    .px-letter {
+      font: 700 clamp(44px, 9.5vmin, 96px)/1 'Space Grotesk', sans-serif;
+      letter-spacing: -0.04em;
+      color: #F5F6F8;
+      text-shadow:
+        0 0 18px rgba(255, 90, 54, 0.65),
+        0 0 46px rgba(255, 168, 92, 0.35);
+      animation: xBreath 4.6s ease-in-out infinite;
+    }
+    .px-coord {
+      position: fixed;
+      bottom: clamp(16px, 3vw, 28px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      pointer-events: none;
+      font: 500 11px/1 'JetBrains Mono', monospace;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(195, 201, 214, 0.48);
+      white-space: nowrap;
+    }
+    @keyframes soonPulse {
+      0%, 100% { opacity: 0.78; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+    @keyframes xBreath {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.035); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .px-soon, .px-letter { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="horizon" aria-hidden="true"></canvas>
+  <a class="px-back" href="/">dogukanhakan.com</a>
+  <main class="px-stage" aria-label="Project X">
+    <div class="px-core">
+      <div class="px-soon">SOON</div>
+      <h1 class="px-letter">X</h1>
+    </div>
+  </main>
+  <div class="px-coord">PROJECT X · EVENT HORIZON</div>
+  <script type="module" src="/js/project-x.js"></script>
+</body>
+</html>

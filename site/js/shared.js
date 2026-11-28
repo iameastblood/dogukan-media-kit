@@ -1,3 +1,5 @@
+import { mountSeason } from "/js/seasonal.js";
+
 const root = document.documentElement;
 const languages = new Set(["en", "de", "es", "tr"]);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -100,8 +102,36 @@ async function setLanguage(code, save = false) {
 
 const queryLanguage = new URLSearchParams(location.search).get("lang")?.toLowerCase();
 const savedLanguage = stored("dh_lang");
-if (languages.has(queryLanguage)) stored("dh_lang", queryLanguage);
-export const ready = setLanguage(languages.has(queryLanguage) ? queryLanguage : languages.has(savedLanguage) ? savedLanguage : "en");
+
+async function detectLanguage() {
+  try {
+    const code = sessionStorage.getItem("dh_geo_lang");
+    if (languages.has(code)) return code;
+  } catch {}
+  const browser = (navigator.language || "").toLowerCase().split("-")[0];
+  let code = languages.has(browser) ? browser : "en";
+  try {
+    const response = await fetch("/api/geo", { signal: AbortSignal.timeout(1600) });
+    if (response.ok) {
+      const geo = await response.json();
+      if (languages.has(geo.lang)) code = geo.lang;
+    }
+  } catch {}
+  try { sessionStorage.setItem("dh_geo_lang", code); } catch {}
+  return code;
+}
+
+export const ready = (async () => {
+  const code = languages.has(queryLanguage) ? queryLanguage : languages.has(savedLanguage) ? savedLanguage : await detectLanguage();
+  if (!languageRequest) await setLanguage(code);
+})();
+
+const page = document.body.dataset.page;
+if (page) {
+  const assistant = import("/js/assistant.js");
+  window.openConcierge = (preset) => assistant.then(({ openConcierge }) => openConcierge(preset));
+  ready.then(() => mountSeason(t, element));
+}
 
 $("#theme")?.addEventListener("click", () => setTheme(root.dataset.theme === "light" ? "dark" : "light"));
 for (const node of $$("[data-lang]")) node.addEventListener("click", () => setLanguage(node.dataset.lang, true));
@@ -125,7 +155,7 @@ document.addEventListener("keydown", (event) => {
     menu.focus();
   }
 });
-matchMedia("(min-width: 900px)").addEventListener("change", () => setMenu(false));
+matchMedia("(min-width: 1050px)").addEventListener("change", () => setMenu(false));
 
 let snapshotRequest;
 export function metrics() {
@@ -481,7 +511,7 @@ export function chart(selector, type, labels, datasets, config = {}) {
         maintainAspectRatio: false,
         animation: reducedMotion.matches ? false : { duration: 400 },
         interaction: { mode: "index", intersect: false },
-        scales: { x: { ticks, grid: { display: false } }, y },
+        scales: { x: { ticks, grid: { display: false } }, ...(config.axes || { y }) },
         plugins: {
           legend: { display: datasets.length > 1, position: "bottom", labels: { color: palette.muted, boxWidth: 12 } },
           tooltip: { callbacks: { label: (ctx) => ctx.dataset.label + " · " + format(ctx.raw) } }
