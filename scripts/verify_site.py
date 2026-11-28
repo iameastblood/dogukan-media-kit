@@ -25,7 +25,7 @@ STUDIO_COUNTS = (
 )
 METRIC_FORMATTERS = (
     "flagship.subscribers", "flagship.views", "ecosystem.shorts", "ecosystem.posts",
-    "ecosystem.documentaries", "ecosystem.dubbing", "ecosystem.scripts", "ecosystem.workflows",
+    "ecosystem.documentaries", "ecosystem.dubbing",
 )
 WORKER = ROOT / "src/worker.js"
 LOGOS = {

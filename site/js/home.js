@@ -65,23 +65,6 @@ function socialStrip(data) {
   target.replaceChildren(...links);
 }
 
-function projectCard(project) {
-  const card = element("article", "panel project");
-  card.dataset.tilt = "";
-  const meta = [project.status === "active" ? t("ui.active") : project.status];
-  if (project.visibility === "internal") meta.push(t("ui.internal"));
-  card.append(element("p", "stamp", meta.join(" · ")), element("h3", "", project.name),
-    element("p", "", t("project." + project.id, {}, localized(project.summary_i18n))));
-  const link = project.visibility === "public" ? externalLink(project.url, "") : null;
-  if (link) {
-    link.append(logo("github"), element("span", "", t("ui.source")));
-    card.append(link);
-  }
-  const tags = element("ul", "tags");
-  for (const tag of project.tags || []) tags.append(element("li", "", tag));
-  if (tags.childElementCount) card.append(tags);
-  return card;
-}
 
 function renderTweets() {
   const target = $("#tweets");
@@ -181,9 +164,9 @@ function renderStudio() {
 
   const telemetry = $("#studio-telemetry");
   telemetry.hidden = !renderMetricList(telemetry, [
+    documentaries,
     dubbing,
-    metric(studio?.automation_scripts_min, "ecosystem.scripts"),
-    metric(studio?.active_ai_workflows, "ecosystem.workflows")
+    t("home.languages")
   ]);
 }
 
@@ -284,31 +267,14 @@ function renderDecision() {
   decisionPanel.append(result);
 }
 
-const systemsToggle = $("#systems-toggle");
-const systemsDrawer = $("#systems-drawer");
-systemsToggle.addEventListener("click", () => {
-  const open = systemsToggle.getAttribute("aria-expanded") === "false";
-  systemsToggle.setAttribute("aria-expanded", String(open));
-  systemsDrawer.inert = !open;
-  systemsDrawer.classList.toggle("is-open", open);
-});
-
 function render() {
   if (!snapshot) return;
   const { data } = snapshot;
-  const projects = data?.ai_builder?.projects || [];
   renderTotals();
-  count("#systems", data ? projects.filter((item) => item.status === "active").length : undefined);
+  count("#systems", data?.studio_ecosystem?.curious_earth_documentaries ?? 44);
   renderReels();
   if (!data) return;
   socialStrip(data);
-  const grid = $("#projects");
-  grid.replaceChildren(...projects.slice(0, 6).map((project, index) => {
-    const card = projectCard(project);
-    card.style.setProperty("--system-delay", index * 55 + "ms");
-    return card;
-  }));
-  if (grid) motion(grid);
 }
 
 $("#video-filters")?.addEventListener("click", (event) => {
