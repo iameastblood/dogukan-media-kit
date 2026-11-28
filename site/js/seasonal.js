@@ -1,7 +1,7 @@
 const campaigns = {
-  halloween: { start: 1024, end: 1101, offer: "Halloween campaign, with no published discount." },
-  blackfriday: { start: 1120, end: 1202, offer: "Black Friday Pilot Offer: 15% off First-3 brand bundles." },
-  newyear: { start: 1220, end: 105, offer: "New Year Q1 Launch campaign, with no published discount." }
+  halloween: { start: 1024, end: 1101, offer: "Halloween: 52%-65% off First-3 brand bundles." },
+  blackfriday: { start: 1120, end: 1202, offer: "Black Friday: 52%-65% off First-3 brand bundles." },
+  newyear: { start: 1220, end: 105, offer: "New Year: 52%-65% off First-3 brand bundles." }
 };
 
 export function getActiveSeason(now = new Date(), preview = null) {
@@ -28,7 +28,7 @@ export function mountSeason(t, element) {
 
   const bar = element("aside", "season-bar");
   const label = element("a");
-  label.href = "/media-kit#packages";
+  label.href = "/media-kit" + (season.preview ? "?season=" + season.id : "") + "#packages";
   const close = element("button", "icon-button", "×");
   close.type = "button";
   const render = () => {

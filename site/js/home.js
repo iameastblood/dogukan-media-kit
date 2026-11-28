@@ -1,6 +1,8 @@
-import { $, $$, ready, metrics, t, localized, element, number, lang, count, timestamp, motion, logo, platformName, externalLink, clip, youtubeId, youtubePoster, videoStats, videoButton, playIcon, status } from "/js/shared.js";
+import { $, $$, ready, metrics, t, localized, element, number, lang, count, timestamp, motion, logo, platformName, externalLink, clip, youtubeId, youtubePoster, videoStats, videoButton, playIcon, status, liveYoutube, openVideo, paintFlag } from "/js/shared.js";
 
 let snapshot;
+let youtube;
+let tweetFeed;
 let filter = "all";
 let sort = "views";
 const pageSize = 10;
@@ -65,7 +67,6 @@ function socialStrip(data) {
 
 function projectCard(project) {
   const card = element("article", "panel project");
-  card.dataset.reveal = "";
   card.dataset.tilt = "";
   const meta = [project.status === "active" ? t("ui.active") : project.status];
   if (project.visibility === "internal") meta.push(t("ui.internal"));
@@ -82,52 +83,197 @@ function projectCard(project) {
   return card;
 }
 
-function renderTweets(feed) {
+function renderTweets() {
   const target = $("#tweets");
-  if (!target) return;
-  const items = (Array.isArray(feed?.items) ? feed.items : []).filter((item) =>
-    typeof item?.text === "string" && item.text.trim() && /^https:\/\/(?:www\.)?x\.com\/eastblood_tr\/status\/\d+\/?$/i.test(item.url));
-  items.sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0));
+  const items = (Array.isArray(tweetFeed?.items) ? tweetFeed.items : []).filter((item) =>
+    /^\/assets\/tweets\/tweet-[1-3]\.webp$/.test(item?.image || "")
+    && /^https:\/\/(?:www\.)?x\.com\/eastblood_tr\/status\/\d+\/?$/i.test(item.url || ""));
   const date = new Intl.DateTimeFormat(lang(), { dateStyle: "medium", timeZone: "UTC" });
-  const cards = items.slice(0, 3).map((item) => {
-    const card = element("article", "panel tweet");
-    const link = externalLink(item.url, "tweet-link", t("home.tweetOpen"));
-    const meta = element("div", "tweet-meta mono");
-    if (Number.isFinite(Date.parse(item.created_at))) {
-      const time = element("time", "", date.format(new Date(item.created_at)));
-      time.dateTime = item.created_at;
+  const cards = items.slice(0, 3).map((item, index) => {
+    const card = externalLink(item.url, "panel tweet");
+    card.dataset.reveal = "";
+    card.style.setProperty("--delay", index * 80 + "ms");
+    const image = element("img");
+    image.src = item.image + "?v=" + encodeURIComponent(tweetFeed.updated_at || item.id || "");
+    image.alt = typeof item.text === "string" ? item.text.replaceAll("\u2014", " - ") : t("home.tweetOpen");
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.width = 1200;
+    image.height = 1078;
+    const meta = element("span", "tweet-meta mono");
+    const published = item.date || item.created_at;
+    if (Number.isFinite(Date.parse(published))) {
+      const time = element("time", "", date.format(new Date(published)));
+      time.dateTime = published;
       meta.append(time);
     }
-    const stats = [[item.likes, "ui.likes"], [item.retweets, "home.retweets"]]
-      .filter(([value]) => Number.isFinite(value)).map(([value, key]) => number(value) + " " + t(key));
-    if (stats.length) meta.append(element("span", "", stats.join(" · ")));
-    card.append(element("p", "", item.text), meta, link);
+    meta.append(element("span", "tweet-open", "X ↗"));
+    card.append(image, meta);
+    image.addEventListener("error", () => {
+      image.hidden = true;
+      card.prepend(element("span", "", t("home.tweetOpen")));
+    }, { once: true });
     return card;
   });
   target.classList.toggle("tweet-strip", Boolean(cards.length));
   target.replaceChildren(...(cards.length ? cards : [
     externalLink("https://x.com/eastblood_tr", "tweet-status mono", t("home.tweetStatus"))
   ]));
+  motion(target);
 }
+
+function renderTotals() {
+  const data = snapshot?.data;
+  const base = data?.youtube || {};
+  const live = youtube?.channels || {};
+  const channels = { ...base, ...live };
+  const totals = Object.values(channels).map((channel) => channel.total_views).filter(Number.isFinite);
+  const enPrevious = data?.summary?.youtube_en_followers ?? base.iamdogukanhakan?.subscribers;
+  const audience = data?.summary?.combined_followers;
+  const change = Number.isFinite(enPrevious) && live.iamdogukanhakan ? live.iamdogukanhakan.subscribers - enPrevious : 0;
+  const followers = Number.isFinite(audience) ? audience + change : undefined;
+  count("#network", followers, false, Boolean(youtube));
+  count("#portrait-audience", followers, true, Boolean(youtube));
+  count("#network-peak", data?.peak_benchmarks?.network_monthly_peak, true);
+  count("#lifetime", totals.length ? totals.reduce((sum, value) => sum + value, 0) : undefined, false, Boolean(youtube));
+  timestamp("#data-stamp", data?.generated_at, snapshot?.cached);
+}
+
+const decisions = [
+  { key: "wave", id: "tM1FleAUMm8", correct: 1 },
+  { key: "yurt", id: "HKKlXUHMMWc", correct: 2 },
+  { key: "platform", id: "_DS1kw3ZvB4", correct: 0 }
+];
+const tabs = $("#decision-tabs");
+const decisionPanel = $("#decision-content");
+let activeCase = 0;
+const answers = new Map();
+const tabButtons = decisions.map(({ key }, index) => {
+  const node = element("button");
+  node.type = "button";
+  node.id = "decision-tab-" + key;
+  node.setAttribute("role", "tab");
+  node.setAttribute("aria-controls", decisionPanel.id);
+  node.addEventListener("click", () => activateCase(index));
+  tabs.append(node);
+  return node;
+});
+
+function activateCase(index) {
+  activeCase = index;
+  renderDecision();
+  tabButtons[index].focus();
+}
+tabs.addEventListener("keydown", (event) => {
+  const offsets = { ArrowLeft: -1, ArrowRight: 1 };
+  if (!Object.hasOwn(offsets, event.key) && event.key !== "Home" && event.key !== "End") return;
+  event.preventDefault();
+  const last = decisions.length - 1;
+  activateCase(event.key === "Home" ? 0 : event.key === "End" ? last : (activeCase + offsets[event.key] + decisions.length) % decisions.length);
+});
+
+function renderDecision() {
+  for (const [index, button] of tabButtons.entries()) {
+    button.textContent = t("decision." + decisions[index].key + "Tab");
+    button.tabIndex = index === activeCase ? 0 : -1;
+    button.setAttribute("aria-selected", String(index === activeCase));
+  }
+  const { key, id, correct } = decisions[activeCase];
+  const prefix = "decision." + key;
+  const selected = answers.get(key);
+  const title = t(prefix + "Title");
+  const item = snapshot?.data?.youtube?.curious_earth1?.top_documentaries?.items?.find((entry) => entry.id === id)
+    || { id, url: "https://www.youtube.com/watch?v=" + id };
+  const info = element("div", "decision-question");
+  info.append(element("h3", "", title), element("p", "muted", t(prefix + "Question")));
+  const options = element("div", "decision-options");
+  for (const index of [0, 1, 2]) {
+    const option = element("button", "button", t(prefix + "Option" + (index + 1)));
+    option.type = "button";
+    option.setAttribute("aria-pressed", String(index === selected));
+    if (selected !== undefined && index === correct) option.classList.add("is-right");
+    if (selected === index && index !== correct) option.classList.add("is-wrong");
+    option.addEventListener("click", () => {
+      answers.set(key, index);
+      renderDecision();
+      $(".decision-options", decisionPanel).children[index].focus();
+    });
+    options.append(option);
+  }
+  info.append(options);
+  const detail = element("div", "decision-detail");
+  const preview = element("div", "decision-preview");
+  const photo = clip(item.thumbnail_url || youtubePoster(id), youtubePoster(id));
+  photo.addEventListener("error", () => {
+    if (!photo.hidden) return;
+    preview.hidden = true;
+    detail.classList.add("no-preview");
+  });
+  preview.append(photo);
+  detail.append(info, preview);
+  decisionPanel.setAttribute("aria-labelledby", tabButtons[activeCase].id);
+  decisionPanel.replaceChildren(detail);
+  if (selected === undefined) return;
+  const result = element("div", "decision-reveal");
+  result.setAttribute("aria-live", "polite");
+  const opener = element("button", "button primary", t("decision.watch"));
+  opener.type = "button";
+  opener.addEventListener("click", () => openVideo(item, "youtube", title, opener));
+  result.append(element("strong", "", t(selected === correct ? "decision.right" : "decision.wrong")),
+    element("p", "", t(prefix + "Explain")), opener);
+  decisionPanel.append(result);
+}
+
+const handles = { tr: "bendogukanhakan", en: "iamdogukanhakan", de: "weltgeistdogukan", es: "destellodogukan" };
+const hookControls = $("#hook-controls");
+let activeHook;
+for (const code of Object.keys(handles)) {
+  const button = element("button");
+  button.type = "button";
+  button.dataset.hook = code;
+  const flag = element("span", "lang-flag");
+  flag.setAttribute("aria-hidden", "true");
+  paintFlag(flag, code);
+  button.append(flag, code.toUpperCase());
+  button.addEventListener("click", () => {
+    activeHook = code;
+    renderHook();
+  });
+  hookControls.append(button);
+}
+function renderHook() {
+  const code = activeHook || lang();
+  for (const button of hookControls.children) button.setAttribute("aria-pressed", String(button.dataset.hook === code));
+  $("#hook-handle").textContent = "@" + handles[code];
+  $("#hook-line").lang = code;
+  $("#hook-line").textContent = t("hook.line." + code);
+  $("#hook-insight").textContent = t("hook.insight." + code);
+}
+
+const systemsToggle = $("#systems-toggle");
+const systemsDrawer = $("#systems-drawer");
+systemsToggle.addEventListener("click", () => {
+  const open = systemsToggle.getAttribute("aria-expanded") === "false";
+  systemsToggle.setAttribute("aria-expanded", String(open));
+  systemsDrawer.inert = !open;
+  systemsDrawer.classList.toggle("is-open", open);
+});
 
 function render() {
   if (!snapshot) return;
-  const { data, cached } = snapshot;
+  const { data } = snapshot;
   const projects = data?.ai_builder?.projects || [];
-  const channels = Object.values(data?.youtube || {});
-  const lifetime = channels.map((channel) => channel.total_views).filter(Number.isFinite);
-  count("#network", data?.summary?.combined_followers);
-  count("#portrait-audience", data?.summary?.combined_followers, true);
-  count("#network-peak", data?.peak_benchmarks?.network_monthly_peak, true);
-  count("#lifetime", lifetime.length ? lifetime.reduce((sum, value) => sum + value, 0) : undefined);
+  renderTotals();
   count("#systems", data ? projects.filter((item) => item.status === "active").length : undefined);
-  timestamp("#data-stamp", data?.generated_at, cached);
   renderReels();
-  renderTweets(data?.x_tweets);
   if (!data) return;
   socialStrip(data);
   const grid = $("#projects");
-  grid?.replaceChildren(...projects.map(projectCard));
+  grid.replaceChildren(...projects.slice(0, 6).map((project, index) => {
+    const card = projectCard(project);
+    card.style.setProperty("--system-delay", index * 55 + "ms");
+    return card;
+  }));
   if (grid) motion(grid);
 }
 
@@ -156,8 +302,23 @@ $("#more-videos")?.addEventListener("click", () => {
   $("#reels")?.children[next]?.focus();
 });
 
-document.addEventListener("dh:language", render);
+document.addEventListener("dh:language", () => {
+  render();
+  renderDecision();
+  renderHook();
+  renderTweets();
+});
 Promise.all([ready, metrics()]).then(([, result]) => {
   snapshot = result;
   render();
+});
+Promise.all([ready, liveYoutube()]).then(([, result]) => {
+  youtube = result;
+  if (youtube) renderTotals();
+});
+const tweets = fetch("/tweets_feed.json", { cache: "no-cache" })
+  .then((response) => response.ok ? response.json() : null).catch(() => null);
+Promise.all([ready, tweets]).then(([, result]) => {
+  tweetFeed = result;
+  renderTweets();
 });

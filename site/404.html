@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script>try {if (localStorage.getItem('dh_theme') === 'light') document.documentElement.dataset.theme = 'light';} catch {}</script>
-  <title data-i18n="error.titleTag">Page not found · Doğukan Hakan</title>
+  <title data-title-key="error.titleTag">Page not found · Doğukan Hakan</title>
   <meta name="description" content="Use the links below to get back to the site." data-i18n-content="error.meta">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="/styles.css">
@@ -18,38 +18,47 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <a data-i18n="nav.skip" class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main"><span data-i18n="nav.skip">Skip to content</span></a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="wordmark" href="/">DOĞUKAN HAKAN</a>
-      <nav id="navigation" aria-label="Site navigation" data-i18n-label="nav.access"><a data-i18n="nav.home" href="/">Home</a><a data-i18n="nav.kit" href="/media-kit">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth">Curious Earth</a><a data-i18n="nav.contact" href="/contact">Contact</a>
-        <a class="amg amg-mobile" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
-        <a class="project-pill project-mobile" href="/project-x">Project X</a>
+      <a class="wordmark" href="/"><img class="wordmark-logo" src="/assets/favicon.svg" alt="" width="24" height="24"><span>DOĞUKAN HAKAN</span></a>
+      <nav id="navigation" aria-label="Site navigation" data-i18n-label="nav.access"><a href="/"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7m-15-1v10h4v-5h4v5h4V10"/></svg></span><span data-i18n="nav.home">Home</span></a><a href="/media-kit"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-5m5 5V8m5 9V4"/></svg></span><span data-i18n="nav.kit">Media Kit</span></a><a href="/curious-earth"><span class="nav-ico" aria-hidden="true"><img class="nav-brand-ico" src="/assets/curious-earth-logo.png" alt="" width="18" height="18"></span><span data-i18n="nav.studio">Curious Earth</span></a><a href="/about"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg></span><span data-i18n="nav.about">About</span></a><a href="/contact"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></span><span data-i18n="nav.contact">Contact</span></a>
+        <a class="amg amg-mobile" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer"><svg class="lock-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/></svg><span>AMG Üssü</span></a>
+        <a class="project-pill project-mobile" href="/project-x"><svg class="project-x-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Project X</span></a>
       </nav>
       <div class="utilities">
-        <div class="language" role="group" data-i18n-label="nav.language" aria-label="Language">
-          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button><button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button><button type="button" data-lang="tr" lang="tr" aria-pressed="false">TR</button>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-controls="lang-menu" aria-expanded="false" data-i18n-label="nav.language" aria-label="Language">
+            <span class="lang-flag" id="lang-current-flag" aria-hidden="true"></span><span class="lang-code" id="lang-current-code">EN</span>
+            <svg class="lang-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="menu" aria-labelledby="lang-trigger" hidden>
+          <button type="button" role="menuitemradio" data-lang="en" lang="en" aria-pressed="true" aria-checked="true" tabindex="-1"><span class="lang-flag" data-flag="en" aria-hidden="true"></span><span>EN</span><small>English</small></button>
+          <button type="button" role="menuitemradio" data-lang="de" lang="de" aria-pressed="false" aria-checked="false" tabindex="-1"><span class="lang-flag" data-flag="de" aria-hidden="true"></span><span>DE</span><small>Deutsch</small></button>
+          <button type="button" role="menuitemradio" data-lang="es" lang="es" aria-pressed="false" aria-checked="false" tabindex="-1"><span class="lang-flag" data-flag="es" aria-hidden="true"></span><span>ES</span><small>Español</small></button>
+          <button type="button" role="menuitemradio" data-lang="tr" lang="tr" aria-pressed="false" aria-checked="false" tabindex="-1"><span class="lang-flag" data-flag="tr" aria-hidden="true"></span><span>TR</span><small>Türkçe</small></button>
+          </div>
         </div>
         <button type="button" class="icon-button theme-button" id="theme" aria-label="Switch to light theme">
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.7A9 9 0 0 1 8.3 3.2 9 9 0 1 0 20.8 15.7Z"/></svg>
         </button>
-        <a class="amg amg-desktop" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer">🔒 AMG Üssü</a>
-        <a class="project-pill project-desktop" href="/project-x">Project X</a>
+        <a class="amg amg-desktop" href="https://amg.dogukanhakan.com" target="_blank" rel="noopener noreferrer"><svg class="lock-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/></svg><span>AMG Üssü</span></a>
+        <a class="project-pill project-desktop" href="/project-x"><svg class="project-x-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Project X</span></a>
         <button type="button" class="icon-button menu-button" id="menu" aria-controls="navigation" aria-expanded="false" data-i18n-label="nav.menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero blueprint error-page"><div class="wrap sub-hero">
-      <p class="eyebrow">404</p><h1 data-i18n="error.title">Page not found</h1><p data-i18n="error.copy" class="lead">Use the links below to get back to the site.</p>
-      <div class="actions"><a data-i18n="nav.home" class="button primary" href="/" >Home</a><a data-i18n="nav.contact" class="button" href="/contact" >Contact</a></div>
+      <p class="eyebrow">404</p><h1><span data-i18n="error.title">Page not found</span></h1><p class="lead"><span data-i18n="error.copy">Use the links below to get back to the site.</span></p>
+      <div class="actions"><a class="button primary" href="/" ><span data-i18n="nav.home">Home</span></a><a class="button" href="/contact" ><span data-i18n="nav.contact">Contact</span></a></div>
     </div></section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <div><a class="wordmark" href="/">DOĞUKAN HAKAN</a><p data-i18n="footer.copy">Science media &amp; production systems</p></div>
-      <nav aria-label="Footer navigation" data-i18n-label="nav.footer"><a data-i18n="nav.home" href="/">Home</a><a data-i18n="nav.kit" href="/media-kit">Media Kit</a><a data-i18n="nav.studio" href="/curious-earth">Curious Earth</a><a data-i18n="nav.contact" href="/contact">Contact</a></nav>
+      <div><a class="wordmark" href="/"><img class="wordmark-logo" src="/assets/favicon.svg" alt="" width="24" height="24"><span>DOĞUKAN HAKAN</span></a><p><span data-i18n="footer.copy">Science media &amp; production systems</span></p></div>
+      <nav aria-label="Footer navigation" data-i18n-label="nav.footer"><a href="/"><span data-i18n="nav.home">Home</span></a><a href="/media-kit"><span data-i18n="nav.kit">Media Kit</span></a><a href="/curious-earth"><span data-i18n="nav.studio">Curious Earth</span></a><a href="/about"><span data-i18n="nav.about">About</span></a><a href="/contact"><span data-i18n="nav.contact">Contact</span></a></nav>
       <a href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a>
     </div>
   </footer>

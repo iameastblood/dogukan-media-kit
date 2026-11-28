@@ -1,6 +1,4 @@
-// NEON Signature Code Animations:
-// 1) "Toyota -> Studio" continuous point-morphing line animation (Car silhouette glides & morphs into Cinema Camera + Waveform)
-// 2) 4 Kaizen Pillar Cards (Jidoka, Poka-Yoke, Mieruka, Yokoten) blurred-at-rest -> crisp live hover canvas backdrops
+import { t } from "/js/shared.js";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -20,211 +18,85 @@ function lerp(a, b, t) {
   return a + (b - a) * t;
 }
 
-function easeInOutCubic(t) {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
+function setupToyotaMorph(track) {
+  const stage = track.closest(".toyota-stage");
+  const phase = stage.querySelector("#toyota-phase");
+  const replay = stage.querySelector(".toyota-replay");
+  const duration = 9600;
+  const smooth = (from, to, progress) => {
+    const value = Math.max(0, Math.min(1, (progress - from) / (to - from)));
+    return value * value * (3 - 2 * value);
+  };
+  let elapsed = 0;
+  let previous = null;
+  let visible = false;
+  let frame = 0;
+  let replayTimer;
 
-// 16 normalized control points for sleek car silhouette vs cinema studio camera body
-const CAR_PTS = [
-  [-36, 10], [-36, 2], [-30, -1], [-21, -2], [-13, -12], [6, -12], [17, -2], [31, 0],
-  [36, 4], [36, 10], [26, 10], [22, 10], [10, 10], [-10, 10], [-22, 10], [-36, 10]
-];
-
-const CAMERA_PTS = [
-  [-28, 12], [-28, -12], [-18, -12], [-14, -18], [4, -18], [8, -12], [18, -12], [18, -6],
-  [34, -13], [34, 13], [18, 6], [18, 12], [6, 12], [-8, 12], [-18, 12], [-28, 12]
-];
-
-function setupToyotaMorph(container) {
-  if (!container || container.dataset.morphBound) return;
-  container.dataset.morphBound = "true";
-
-  const canvas = document.createElement("canvas");
-  canvas.className = "toyota-morph-canvas";
-  canvas.setAttribute("aria-hidden", "true");
-  const labels = document.createElement("div");
-  labels.className = "toyota-morph-labels";
-  const lblLeft = document.createElement("span");
-  lblLeft.textContent = "TOYOTA LINE";
-  const lblRight = document.createElement("span");
-  lblRight.textContent = "AI STUDIO";
-  labels.append(lblLeft, lblRight);
-  container.replaceChildren(canvas, labels);
-
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  let w = 360;
-  let h = 74;
-  let progress = 0; // 0 = car at left, 1 = studio camera at right
-  let direction = 1;
-  let active = false;
-  let lastTs = 0;
-
-  function resize() {
-    const rect = container.getBoundingClientRect();
-    w = Math.max(240, rect.width || 360);
-    h = Math.max(68, rect.height || 74);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function paint(progress) {
+    const studio = progress >= .48;
+    const state = studio ? "studio" : "assembly";
+    if (stage.dataset.phase !== state) stage.dataset.phase = state;
+    const text = reducedMotion.matches ? t("home.phaseStatic") : t(studio ? "home.phaseStudio" : "home.phaseToyota");
+    if (text && phase.textContent !== text) phase.textContent = text;
+    const props = {
+      "car-x": lerp(4, 54, smooth(0, .56, progress)),
+      "car-alpha": smooth(0, .13, progress) * (1 - smooth(.39, .58, progress)),
+      "camera-x": lerp(41, 68, smooth(.40, .88, progress)),
+      "camera-alpha": smooth(.38, .59, progress) * (1 - smooth(.86, 1, progress)),
+      "beam-alpha": .18 + .82 * smooth(.30, .47, progress) * (1 - smooth(.51, .66, progress)),
+      "laser-progress": progress,
+      "tick-offset": -progress * 72 + "px"
+    };
+    for (const [key, value] of Object.entries(props)) track.style.setProperty("--" + key, value);
   }
 
-  resize();
-  window.addEventListener("resize", resize);
-
-  function draw(now) {
-    const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
-    lastTs = now;
-
-    if (active && !reducedMotion.matches) {
-      progress += dt * 0.38 * direction;
-      if (progress >= 1.35) {
-        progress = 1.35;
-        direction = -1;
-      } else if (progress <= -0.35) {
-        progress = -0.35;
-        direction = 1;
-      }
-    }
-
-    const clamped = Math.max(0, Math.min(1, progress));
-    const eased = easeInOutCubic(clamped);
-    const morph = easeInOutCubic(Math.max(0, Math.min(1, (clamped - 0.32) / 0.48)));
-    const c = themeColors();
-
-    lblLeft.classList.toggle("is-active", morph < 0.5);
-    lblRight.classList.toggle("is-active", morph >= 0.5);
-
-    ctx.clearRect(0, 0, w, h);
-
-    // Assembly track rail
-    const trackY = h * 0.62;
-    ctx.strokeStyle = c.line;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(18, trackY);
-    ctx.lineTo(w - 18, trackY);
-    ctx.stroke();
-
-    // Animated tick marks along assembly track
-    const tickOffset = ((now * 0.025) % 24);
-    ctx.fillStyle = c.line;
-    for (let x = 22 + tickOffset; x < w - 22; x += 24) {
-      ctx.fillRect(x, trackY - 2, 1, 4);
-    }
-
-    // Active ember progress trace
-    const objX = lerp(58, w - 74, eased);
-    const objY = h * 0.44;
-    const grad = ctx.createLinearGradient(18, trackY, objX, trackY);
-    grad.addColorStop(0, "rgba(255, 90, 54, 0.06)");
-    grad.addColorStop(1, c.ember);
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(18, trackY);
-    ctx.lineTo(objX, trackY);
-    ctx.stroke();
-
-    // Morphed silhouette (Car -> Cinema Studio Camera)
-    ctx.save();
-    ctx.translate(objX, objY);
-    ctx.strokeStyle = morph > 0.5 ? c.ember : c.bright;
-    ctx.fillStyle = morph > 0.5 ? "rgba(255, 90, 54, 0.24)" : "rgba(245, 246, 248, 0.14)";
-    ctx.lineWidth = 2.4;
-    ctx.lineJoin = "round";
-    ctx.beginPath();
-    for (let i = 0; i < CAR_PTS.length; i++) {
-      const px = lerp(CAR_PTS[i][0], CAMERA_PTS[i][0], morph);
-      const py = lerp(CAR_PTS[i][1], CAMERA_PTS[i][1], morph);
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Wheels fade out into camera lens / studio reels
-    const wheelAlpha = Math.max(0, 1 - morph * 1.4);
-    if (wheelAlpha > 0.02) {
-      ctx.strokeStyle = c.ember;
-      ctx.globalAlpha = wheelAlpha;
-      for (const wx of [-19, 19]) {
-        ctx.beginPath();
-        ctx.arc(wx, 10, 5.5, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    // Studio REC dot + audio waveform appear as morph completes
-    const studioAlpha = Math.max(0, (morph - 0.35) / 0.65);
-    if (studioAlpha > 0.02) {
-      ctx.globalAlpha = studioAlpha;
-      // Camera lens aperture ring
-      ctx.strokeStyle = c.ice;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.arc(-6, 0, 5.5, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Blinking REC indicator
-      const pulse = 0.5 + 0.5 * Math.sin(now * 0.008);
-      ctx.fillStyle = c.ember;
-      ctx.beginPath();
-      ctx.arc(-20, -6, 2.3 + pulse * 0.6, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Live studio waveform trailing behind camera
-      ctx.strokeStyle = c.ember;
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      for (let i = 0; i < 18; i++) {
-        const wx = -38 - i * 4.5;
-        const amp = Math.sin(now * 0.009 + i * 0.85) * (6 * (1 - i / 20));
-        if (i === 0) ctx.moveTo(wx, amp);
-        else ctx.lineTo(wx, amp);
-      }
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    }
-    ctx.restore();
-
-    if (active && !reducedMotion.matches) requestAnimationFrame(draw);
+  function tick(now) {
+    if (previous !== null) elapsed = (elapsed + Math.min(50, now - previous)) % duration;
+    previous = now;
+    paint(elapsed / duration);
+    frame = requestAnimationFrame(tick);
   }
 
-  // Trigger on scroll into view + replay smoothly on click/hover
-  const io = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting && !active) {
-        active = true;
-        progress = 0;
-        direction = 1;
-        lastTs = 0;
-        requestAnimationFrame(draw);
-      } else if (!entry.isIntersecting && active) {
-        active = false;
-      }
+  function sync() {
+    const running = visible && !reducedMotion.matches && !document.hidden;
+    stage.classList.toggle("stage-running", running);
+    if (running && !frame) frame = requestAnimationFrame(tick);
+    if (!running && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previous = null;
     }
-  }, { threshold: 0.2 });
-  io.observe(container);
+    replay.hidden = reducedMotion.matches;
+    paint(elapsed / duration);
+  }
 
-  container.addEventListener("mouseenter", () => {
-    if (reducedMotion.matches) return;
-    if (!active) {
-      active = true;
-      lastTs = 0;
-      requestAnimationFrame(draw);
-    }
-    direction = 1;
-    if (progress > 0.85) progress = 0;
+  function restart() {
+    if (reducedMotion.matches || replayTimer) return;
+    stage.classList.add("stage-replaying");
+    replayTimer = setTimeout(() => {
+      replayTimer = undefined;
+      elapsed = 0;
+      previous = null;
+      paint(0);
+      stage.classList.remove("stage-replaying");
+    }, 180);
+  }
+
+  replay.addEventListener("click", restart);
+  stage.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse" && elapsed > duration * .64) restart();
   });
-
-  // Render static initial preview frame immediately
-  progress = reducedMotion.matches ? 1 : 0.15;
-  draw(performance.now());
+  document.addEventListener("dh:language", () => paint(elapsed / duration));
+  document.addEventListener("visibilitychange", sync);
+  reducedMotion.addEventListener("change", sync);
+  if (typeof IntersectionObserver === "function") {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: .12 }).observe(track);
+  } else visible = true;
+  sync();
 }
 
 function setupKaizenCard(card, kind) {
@@ -246,6 +118,7 @@ function setupKaizenCard(card, kind) {
   let visible = false;
   let phase = Math.random() * 10;
   let lastTs = 0;
+  let rafId = 0;
 
   function resize() {
     const rect = card.getBoundingClientRect();
@@ -261,6 +134,7 @@ function setupKaizenCard(card, kind) {
   window.addEventListener("resize", resize);
 
   function render(now) {
+    rafId = 0;
     const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
     lastTs = now;
     const speed = hovered ? 1.55 : 0.35;
@@ -422,7 +296,7 @@ function setupKaizenCard(card, kind) {
       ctx.fill();
     }
 
-    if (visible && !reducedMotion.matches) requestAnimationFrame(render);
+    if (visible && !reducedMotion.matches) rafId = requestAnimationFrame(render);
   }
 
   card.addEventListener("mouseenter", () => { hovered = true; });
@@ -435,9 +309,13 @@ function setupKaizenCard(card, kind) {
       if (entry.isIntersecting && !visible) {
         visible = true;
         lastTs = 0;
-        requestAnimationFrame(render);
+        if (!rafId && !reducedMotion.matches) rafId = requestAnimationFrame(render);
       } else if (!entry.isIntersecting) {
         visible = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
       }
     }
   }, { threshold: 0.1 });

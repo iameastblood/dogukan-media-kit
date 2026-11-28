@@ -1,6 +1,7 @@
-import { $, $$, lang, ready, metrics, t, element, count, number, timestamp, motion, status, clip, logo, youtubeId, youtubePoster, videoStats, videoButton, playIcon, chart, colors } from "/js/shared.js";
+import { $, $$, lang, ready, metrics, t, element, count, number, timestamp, motion, status, clip, logo, youtubeId, youtubePoster, videoStats, videoButton, playIcon, chart, colors, liveYoutube } from "/js/shared.js";
 
 let snapshot;
+let youtube;
 let days = 30;
 const dayMs = 86_400_000;
 
@@ -79,14 +80,21 @@ function renderChart() {
   });
 }
 
+function renderTotals() {
+  const channel = snapshot?.data?.youtube?.curious_earth1;
+  const fresh = youtube?.channels.curious_earth1;
+  const totals = fresh || channel;
+  count("#subscribers", totals?.subscribers, false, Boolean(fresh));
+  count("#views", totals?.total_views, false, Boolean(fresh));
+  count("#video-count", totals?.videos, false, Boolean(fresh));
+  timestamp("#data-stamp", fresh ? youtube.fetched_at : channel?.fetched_at, snapshot?.cached, Boolean(fresh));
+}
+
 function render() {
   if (!snapshot) return;
   const { data, cached } = snapshot;
   const channel = data?.youtube?.curious_earth1;
-  count("#subscribers", channel?.subscribers);
-  count("#views", channel?.total_views);
-  count("#video-count", channel?.videos);
-  timestamp("#data-stamp", channel?.fetched_at, cached);
+  renderTotals();
   const deltas = [[channel?.views_30d, "ui.views"], [channel?.subs_gained_30d, "ui.subscribers"]]
     .filter(([value]) => Number.isFinite(value))
     .map(([value, key]) => (value > 0 ? "+" : "") + number(value) + " " + t(key));
@@ -94,8 +102,8 @@ function render() {
   if (summary) summary.textContent = deltas.length ? t("ui.last30") + " · " + deltas.join(" · ") : "";
   const valid = (item) => youtubeId(item.id) && item.title;
   const documentaries = (channel?.top_documentaries?.items || []).filter((item) => valid(item) && item.format === "longform");
-  const items = documentaries.length ? documentaries : (channel?.top_videos?.items || [])
-    .filter((item) => item.format === "longform" && valid(item));
+  const reserve = (channel?.top_videos?.items || []).filter((item) => item.format === "longform" && valid(item));
+  const items = (documentaries.length ? documentaries : reserve).slice(0, 9);
   timestamp("#video-stamp", documentaries.length ? channel.top_documentaries.fetched_at : channel?.top_videos?.fetched_at, cached);
   const grid = $("#films");
   grid?.replaceChildren(...items.map(film));
@@ -115,8 +123,91 @@ $("#studio-chat").addEventListener("click", () => window.openConcierge(t("studio
 
 document.addEventListener("dh:language", render);
 document.addEventListener("dh:theme", renderChart);
-window.addEventListener("load", renderChart, { once: true });
+document.addEventListener("dh:charts", renderChart);
 Promise.all([ready, metrics()]).then(([, result]) => {
   snapshot = result;
   render();
 });
+Promise.all([ready, liveYoutube()]).then(([, result]) => {
+  youtube = result;
+  if (youtube) renderTotals();
+});
+
+const suggestion = $("#suggest-form");
+const submit = $("button[type=submit]", suggestion);
+const result = $("#suggest-result");
+const message = $("#suggest-status");
+const reset = $("#suggest-reset");
+const fallback = $("#suggest-fallback");
+let sending = false;
+let outcome = "";
+function readIdea() {
+  return Object.fromEntries([...new FormData(suggestion)].map(([key, value]) => [key, key === "website" ? value : value.trim()]));
+}
+
+function renderSuggestion() {
+  const category = suggestion.elements.category.value;
+  $("#suggest-hint").textContent = t("suggest.hint." + category);
+  $("#suggest-submit").textContent = t(sending ? "suggest.sending" : "suggest.send");
+  submit.disabled = sending;
+  suggestion.setAttribute("aria-busy", String(sending));
+  for (const field of $$("input, textarea", suggestion)) {
+    if (field.type === "radio") field.disabled = sending;
+    else field.readOnly = sending;
+  }
+  const accepted = outcome === "received" || outcome === "duplicate";
+  suggestion.hidden = accepted;
+  result.hidden = !outcome;
+  result.classList.toggle("is-success", accepted);
+  message.textContent = outcome ? t("suggest." + outcome) : "";
+  reset.hidden = !accepted;
+  fallback.hidden = !outcome || accepted || outcome === "invalid";
+  if (!fallback.hidden) {
+    const { title, details, category: type, name, email } = readIdea();
+    const text = [details, t("suggest.category") + ": " + t("suggest." + type), name, email].filter(Boolean).join("\r\n");
+    const subject = t("suggest.heading") + " · " + title.replace(/[\r\n]/g, " ");
+    fallback.href = "mailto:collabs@dogukanhakan.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+  }
+}
+
+suggestion.addEventListener("change", renderSuggestion);
+suggestion.addEventListener("input", () => {
+  if (!fallback.hidden) renderSuggestion();
+});
+suggestion.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (sending) return;
+  const idea = readIdea();
+  if (!idea.website && (idea.title.length < 5 || idea.details.length < 15)) {
+    outcome = "invalid";
+    renderSuggestion();
+    suggestion.elements[idea.title.length < 5 ? "title" : "details"].focus();
+    return;
+  }
+  sending = true;
+  outcome = "";
+  renderSuggestion();
+  try {
+    const response = await fetch("/api/suggest-doc", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...idea, lang: lang() }), signal: AbortSignal.timeout(12_000)
+    });
+    const data = await response.json();
+    outcome = response.ok && data.ok ? (data.duplicate ? "duplicate" : "received")
+      : response.status === 429 ? "limited" : response.status === 400 ? "invalid" : "offline";
+  } catch {
+    outcome = "offline";
+  } finally {
+    sending = false;
+    renderSuggestion();
+    if (!reset.hidden) reset.focus({ preventScroll: true });
+  }
+});
+reset.addEventListener("click", () => {
+  suggestion.reset();
+  outcome = "";
+  renderSuggestion();
+  suggestion.elements.title.focus();
+});
+document.addEventListener("dh:language", renderSuggestion);
+ready.then(renderSuggestion);

@@ -88,17 +88,85 @@ async function setLanguage(code, save = false) {
     url.searchParams.set("lang", code);
     history.replaceState(null, "", url);
   }
-  for (const node of $$("[data-i18n]")) {
+  for (const node of $$("span[data-i18n]")) {
     node.textContent = t(node.dataset.i18n, {}, node.textContent);
   }
   for (const [dataKey, attribute] of [["i18nLabel", "aria-label"], ["i18nPlaceholder", "placeholder"], ["i18nContent", "content"]]) {
     const selector = "[data-" + dataKey.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase()) + "]";
     for (const node of $$(selector)) node.setAttribute(attribute, t(node.dataset[dataKey], {}, node.getAttribute(attribute) || ""));
   }
-  $$("[data-lang]").forEach((node) => node.setAttribute("aria-pressed", String(node.dataset.lang === code)));
+  for (const node of $$("title[data-title-key], option[data-option-key]")) {
+    node.textContent = t(node.dataset.titleKey || node.dataset.optionKey, {}, node.textContent);
+  }
+  updateLanguageMenu(code);
   updateThemeLabel();
   document.dispatchEvent(new Event("dh:language"));
 }
+
+const flagArt = {
+  en: '<path fill="#18417d" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="5" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.7" d="M0 0l15 10M30 20 15 10M30 0 15 10M0 20l15-10"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/>',
+  de: '<path fill="#171717" d="M0 0h30v20H0z"/><path fill="#dd0000" d="M0 6.67h30V20H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/>',
+  es: '<path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/><path fill="#aa151b" d="M8 8h4v4l-2 1-2-1zm0-1h4v.6H8z"/><path stroke="#fff0cb" stroke-width=".8" d="M7 8v4m6-4v4m-3-4v4"/>',
+  tr: '<path fill="#e30a17" d="M0 0h30v20H0z"/><circle fill="#fff" cx="11" cy="10" r="5.1"/><circle fill="#e30a17" cx="12.5" cy="10" r="4.1"/><path fill="#fff" d="m19 7 .7 2.05h2.15l-1.74 1.27.67 2.05L19 11.1l-1.76 1.27.67-2.05-1.74-1.27h2.16z"/>'
+};
+
+export function paintFlag(node, code) {
+  if (!node || !Object.hasOwn(flagArt, code)) return;
+  node.innerHTML = '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false">' + flagArt[code] + '</svg>';
+}
+
+const langDropdown = $("#lang-dropdown");
+const langTrigger = $("#lang-trigger");
+const langMenu = $("#lang-menu");
+const langButtons = $$("[data-lang]");
+for (const icon of $$("[data-flag]")) paintFlag(icon, icon.dataset.flag);
+
+function updateLanguageMenu(code) {
+  const flag = $("#lang-current-flag");
+  if (!flag) return;
+  paintFlag(flag, code);
+  $("#lang-current-code").textContent = code.toUpperCase();
+  for (const button of langButtons) {
+    const selected = String(button.dataset.lang === code);
+    button.setAttribute("aria-pressed", selected);
+    button.setAttribute("aria-checked", selected);
+  }
+}
+
+function setLanguageMenu(open, returnFocus = false) {
+  if (!langMenu) return;
+  langMenu.hidden = !open;
+  langTrigger.setAttribute("aria-expanded", String(open));
+  if (open) langButtons.find((button) => button.dataset.lang === language)?.focus();
+  else if (returnFocus) langTrigger.focus();
+}
+
+updateLanguageMenu(language);
+langTrigger?.addEventListener("click", () => setLanguageMenu(langMenu.hidden));
+langTrigger?.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  event.preventDefault();
+  setLanguageMenu(true);
+});
+langMenu?.addEventListener("keydown", (event) => {
+  const index = langButtons.indexOf(document.activeElement);
+  const offset = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (offset || event.key === "Home" || event.key === "End") {
+    event.preventDefault();
+    const next = offset ? (index + offset + langButtons.length) % langButtons.length
+      : event.key === "Home" ? 0 : langButtons.length - 1;
+    langButtons[next]?.focus();
+  }
+});
+for (const button of langButtons) {
+  button.addEventListener("click", () => {
+    setLanguageMenu(false, true);
+    setLanguage(button.dataset.lang, true);
+  });
+}
+langDropdown?.addEventListener("focusout", (event) => {
+  if (!langDropdown.contains(event.relatedTarget)) setLanguageMenu(false);
+});
 
 const queryLanguage = new URLSearchParams(location.search).get("lang")?.toLowerCase();
 const savedLanguage = stored("dh_lang");
@@ -123,7 +191,10 @@ async function detectLanguage() {
 
 export const ready = (async () => {
   const code = languages.has(queryLanguage) ? queryLanguage : languages.has(savedLanguage) ? savedLanguage : await detectLanguage();
-  if (!languageRequest) await setLanguage(code);
+  if (!languageRequest) {
+    await setLanguage(code);
+    if (languages.has(queryLanguage) && lang() === queryLanguage) stored("dh_lang", queryLanguage);
+  }
 })();
 
 const page = document.body.dataset.page;
@@ -131,10 +202,10 @@ if (page) {
   const assistant = import("/js/assistant.js");
   window.openConcierge = (preset) => assistant.then(({ openConcierge }) => openConcierge(preset));
   ready.then(() => mountSeason(t, element));
+  mountBackToTop();
 }
 
 $("#theme")?.addEventListener("click", () => setTheme(root.dataset.theme === "light" ? "dark" : "light"));
-for (const node of $$("[data-lang]")) node.addEventListener("click", () => setLanguage(node.dataset.lang, true));
 
 const menu = $("#menu");
 const navigation = $("#navigation");
@@ -148,14 +219,74 @@ navigation?.addEventListener("click", (event) => {
 });
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".site-header")) setMenu(false);
+  if (!langDropdown?.contains(event.target)) setLanguageMenu(false);
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menu?.getAttribute("aria-expanded") === "true") {
+  if (event.key !== "Escape") return;
+  if (langMenu && !langMenu.hidden) {
+    setLanguageMenu(false, true);
+    return;
+  }
+  if (menu?.getAttribute("aria-expanded") === "true") {
     setMenu(false);
     menu.focus();
   }
 });
-matchMedia("(min-width: 1050px)").addEventListener("change", () => setMenu(false));
+matchMedia("(min-width: 1080px)").addEventListener("change", () => setMenu(false));
+
+function mountBackToTop() {
+  const button = element("button", "back-to-top");
+  button.type = "button";
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7m-7-7v15"/></svg>';
+  const viewport = window.visualViewport;
+  const body = document.body;
+  const update = () => {
+    const keyboard = viewport && viewport.scale <= 1.01 && window.innerHeight - viewport.height > 120;
+    const show = window.scrollY > 420 && !keyboard && body.dataset.conciergeOpen !== "true" && body.dataset.greetingOpen !== "true";
+    button.classList.toggle("is-visible", show);
+    button.tabIndex = show ? 0 : -1;
+    button.setAttribute("aria-hidden", String(!show));
+  };
+  const label = () => {
+    const text = t("backToTop", {}, "Back to top");
+    button.setAttribute("aria-label", text);
+    button.title = text;
+  };
+  button.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    ($(".site-header .wordmark") || $("#main"))?.focus({ preventScroll: true });
+  });
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  viewport?.addEventListener("resize", update);
+  new MutationObserver(update).observe(body, { attributeFilter: ["data-concierge-open", "data-greeting-open"] });
+  document.addEventListener("dh:language", label);
+  body.append(button);
+  update();
+  label();
+}
+
+export async function copyText(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+let youtubeRequest;
+export function liveYoutube() {
+  youtubeRequest ??= fetch("/api/youtube-live", { signal: AbortSignal.timeout(10_000) })
+    .then((response) => response.ok ? response.json() : null)
+    .then((data) => {
+      if (!data?.live || !Number.isFinite(Date.parse(data.fetched_at))) return null;
+      const channels = Object.fromEntries(Object.entries(data.channels || {}).filter(([, channel]) =>
+        ["subscribers", "total_views", "videos"].every((key) => Number.isSafeInteger(channel?.[key]) && channel[key] >= 0)));
+      return Object.keys(channels).length ? { fetched_at: data.fetched_at, channels } : null;
+    }).catch(() => null);
+  return youtubeRequest;
+}
 
 let snapshotRequest;
 export function metrics() {
@@ -180,7 +311,7 @@ export function number(value, compact = false) {
     : "·";
 }
 
-export function timestamp(selector, value, cached = false) {
+export function timestamp(selector, value, cached = false, live = false) {
   const node = $(selector);
   if (!node) return;
   const date = value ? new Date(value) : null;
@@ -192,7 +323,7 @@ export function timestamp(selector, value, cached = false) {
     : { dateStyle: "medium", timeZone: "UTC" }).format(date);
   const time = element("time", "", display + (hasTime ? " UTC" : ""));
   time.dateTime = value;
-  node.replaceChildren(t(cached ? "ui.snapshot" : "ui.updated") + " · ", time);
+  node.replaceChildren(live ? element("span", "live-pill", t("ui.youtubeLive")) : t(cached ? "ui.snapshot" : "ui.updated") + " · ", time);
 }
 
 export function status(selector, key) {
@@ -250,13 +381,27 @@ const countObserver = typeof IntersectionObserver === "function"
   })
   : null;
 
-export function count(selector, value, compact = false) {
+export function count(selector, value, compact = false, animateUpdate = false) {
   const node = $(selector);
   if (!node) return;
+  const previous = countValues.get(node);
   node.dataset.count = Number.isFinite(value) ? String(value) : "";
   countValues.set(node, value);
   node.textContent = number(value, compact);
-  if (!compact && Number.isFinite(value) && !reducedMotion.matches && !animated.has(node)) countObserver?.observe(node);
+  if (animateUpdate && !reducedMotion.matches && Number.isFinite(previous) && Number.isFinite(value) && previous !== value) {
+    countObserver?.unobserve(node);
+    animated.add(node);
+    const start = performance.now();
+    const tick = (now) => {
+      if (countValues.get(node) !== value) return;
+      const progress = Math.min(1, (now - start) / 620);
+      node.textContent = number(Math.round(previous + (value - previous) * (1 - (1 - progress) ** 3)), compact);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  } else if (!compact && Number.isFinite(value) && !reducedMotion.matches && !animated.has(node)) {
+    countObserver?.observe(node);
+  }
 }
 
 export function motion(scope = document) {
@@ -265,7 +410,7 @@ export function motion(scope = document) {
     if (node.dataset.revealBound || !revealObserver) return;
     node.dataset.revealBound = "true";
     if (node.getBoundingClientRect().top <= window.innerHeight + 60) return;
-    node.style.setProperty("--delay", Math.min(index % 5, 4) * 35 + "ms");
+    if (!node.style.getPropertyValue("--delay")) node.style.setProperty("--delay", Math.min(index % 5, 4) * 35 + "ms");
     node.classList.add("reveal-pending");
     revealObserver.observe(node);
   });
@@ -455,6 +600,40 @@ export function playIcon() {
   return icon;
 }
 
+let chartRequest;
+let chartReady = false;
+let chartFailed = false;
+export function ensureChartJs() {
+  chartRequest ??= new Promise((resolve, reject) => {
+    if (typeof globalThis.Chart === "function") return resolve();
+    const script = element("script");
+    script.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js";
+    script.async = true;
+    script.onload = () => typeof globalThis.Chart === "function" ? resolve() : reject();
+    script.onerror = reject;
+    document.head.append(script);
+  }).then(() => {
+    chartReady = true;
+    document.dispatchEvent(new Event("dh:charts"));
+  }, () => {
+    chartFailed = true;
+    document.dispatchEvent(new Event("dh:charts"));
+  });
+  return chartRequest;
+}
+
+const chartPanels = $$(".chart-panel");
+if (chartPanels.length && typeof IntersectionObserver === "function") {
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    ensureChartJs();
+  }, { rootMargin: "350px" });
+  chartPanels.forEach((panel) => observer.observe(panel));
+} else if (chartPanels.length) {
+  ensureChartJs();
+}
+
 const charts = new Map();
 export function colors() {
   const style = getComputedStyle(root);
@@ -467,16 +646,16 @@ export function chart(selector, type, labels, datasets, config = {}) {
   const panel = canvas.closest(".chart-panel");
   const box = canvas.parentElement;
   const notice = $(".chart-notice", panel);
+  const noticeLabel = $("span", notice);
   const details = $(".chart-data", panel);
   charts.get(canvas)?.destroy();
   charts.delete(canvas);
   const available = Boolean(labels.length && datasets.some((series) => series.data.some(Number.isFinite)));
-  const canChart = available && typeof globalThis.Chart === "function";
-  box.hidden = !canChart;
-  notice.hidden = canChart;
-  if (!canChart) details.open = available;
-  notice.textContent = t(available ? "ui.chartUnavailable" : "ui.unavailable");
-  notice.dataset.i18n = available ? "ui.chartUnavailable" : "ui.unavailable";
+  const canChart = available && chartReady;
+  box.hidden = !available || chartFailed;
+  notice.hidden = available && !chartFailed;
+  if (chartFailed) details.open = available;
+  noticeLabel.textContent = t(available ? "ui.chartUnavailable" : "ui.unavailable");
   details.hidden = !available;
   const table = element("table");
   const head = table.createTHead().insertRow();
@@ -521,7 +700,7 @@ export function chart(selector, type, labels, datasets, config = {}) {
   } catch {
     box.hidden = true;
     notice.hidden = false;
-    notice.textContent = t("ui.chartUnavailable");
+    noticeLabel.textContent = t("ui.chartUnavailable");
     details.open = true;
   }
 }

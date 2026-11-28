@@ -1,4 +1,4 @@
-"""Validate the V4 public routes, assets, translations and Worker contract."""
+"""Validate the V5 public routes, assets, translations and Worker contract."""
 import json
 import re
 import sys
@@ -9,10 +9,15 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 LANGUAGES = ("en", "de", "es", "tr")
-MAIN_PAGES = ("index.html", "media-kit/index.html", "curious-earth/index.html", "contact/index.html")
+MAIN_PAGES = ("index.html", "media-kit/index.html", "curious-earth/index.html", "about/index.html", "contact/index.html")
 PAGES = (*MAIN_PAGES, "404.html", "project-x/index.html")
-MODULES = ("shared", "home", "media-kit", "curious-earth", "contact", "assistant", "seasonal", "kaizen-motion", "project-x")
-ICONS = ("favicon.svg", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "og-card.png")
+MODULES = ("shared", "home", "media-kit", "curious-earth", "contact", "assistant", "seasonal", "pricing", "about", "kaizen-motion", "project-x")
+ICONS = ("favicon.svg", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "og-card.png", "og-mediakit.png", "og-curious.png", "og-about.png")
+OG_IMAGES = {
+    "media-kit/index.html": "og-mediakit.png",
+    "curious-earth/index.html": "og-curious.png",
+    "about/index.html": "og-about.png",
+}
 WORKER = ROOT / "src/worker.js"
 LOGOS = {
     "instagram", "youtube", "facebook", "tiktok", "tiktok-white",
@@ -26,7 +31,7 @@ FORBIDDEN = {
     "OpenRouter token": re.compile(r"sk-or-", re.I),
 }
 PATH_ATTRIBUTES = {"href", "src", "poster", "action"}
-I18N_ATTRIBUTES = {"data-i18n", "data-i18n-label", "data-i18n-placeholder", "data-i18n-content"}
+I18N_ATTRIBUTES = {"data-i18n", "data-i18n-label", "data-i18n-placeholder", "data-i18n-content", "data-title-key", "data-option-key"}
 EXPECTED_WRANGLER = {
     "name": "dogukan-media-kit",
     "main": "src/worker.js",
@@ -51,9 +56,18 @@ class Markup(HTMLParser):
         self.duplicate_ids = set()
         self.scripts = []
         self.copy = []
+        self.i18n_issues = []
+        self.translated_span = False
 
     def handle_starttag(self, tag, attrs):
-        self.tags.append((tag, dict(attrs)))
+        values = dict(attrs)
+        self.tags.append((tag, values))
+        if self.translated_span:
+            self.i18n_issues.append((self.getpos()[0], "translated span contains markup"))
+        if "data-i18n" in values:
+            if tag != "span":
+                self.i18n_issues.append((self.getpos()[0], "data-i18n must be on a text-only span"))
+            self.translated_span = tag == "span"
         for attribute, value in attrs:
             if value is None:
                 continue
@@ -72,6 +86,10 @@ class Markup(HTMLParser):
                 if value in self.ids:
                     self.duplicate_ids.add(value)
                 self.ids.add(value)
+
+    def handle_endtag(self, tag):
+        if tag == "span":
+            self.translated_span = False
 
     def handle_data(self, data):
         self.copy.append(data)
@@ -95,9 +113,10 @@ def verify():
         *(SITE / "js" / f"{module}.js" for module in MODULES),
         *(SITE / "i18n" / f"{language}.json" for language in LANGUAGES),
         *(SITE / "assets/logos" / f"{logo}.png" for logo in LOGOS),
-        *(SITE / "assets" / name for name in ("dogukan-hero.jpg", "dogukan-portrait.jpg", "curious-earth-logo.png")),
+        *(SITE / "assets" / name for name in ("dogukan-hero.jpg", "dogukan-portrait.jpg", "curious-earth-logo.png",
+                                                   "ai-mascot.png", "toyota-car.png", "cinema-studio.png")),
         *(SITE / "assets" / name for name in ICONS), SITE / "css/kaizen-motion.css",
-        SITE / "public_metrics.json", SITE / "media_kit_fallback.json", SITE / "assistant_ideas.json",
+        SITE / "public_metrics.json", SITE / "media_kit_fallback.json", SITE / "assistant_ideas.json", SITE / "tweets_feed.json",
         ROOT / "wrangler.jsonc", WORKER,
     ]
     for path in required:
@@ -156,7 +175,7 @@ def verify():
             check_copy(source, where)
 
     if payloads.get(ROOT / "wrangler.jsonc") != EXPECTED_WRANGLER:
-        errors.append("wrangler.jsonc: routing or asset settings differ from the V4 contract")
+        errors.append("wrangler.jsonc: routing or asset settings differ from the V5 contract")
 
     ideas = payloads.get(SITE / "assistant_ideas.json")
     if not isinstance(ideas, dict) or any(
@@ -169,36 +188,48 @@ def verify():
         icon = SITE / "assets" / name
         if icon.is_file() and icon.read_bytes()[:8] != bytes.fromhex("89504e470d0a1a0a"):
             errors.append(f"{name}: invalid PNG signature")
-    if not all(f'"{route}"' in texts.get(WORKER, "") for route in ("/api/geo", "/api/chat")):
+    if not all(f'"{route}"' in texts.get(WORKER, "") for route in ("/api/geo", "/api/chat", "/api/youtube-live", "/api/suggest-doc")):
         errors.append("src/worker.js: missing required API routes")
+
+    shared = texts.get(SITE / "js/shared.js", "")
+    if not all(marker in shared for marker in ('function ensureChartJs()', 'rootMargin: "350px"', 'chart.js@4.4.7/dist/chart.umd.min.js')):
+        errors.append("site/js/shared.js: missing lazy Chart.js loader")
 
     for path, parsed in markup.items():
         page = path.relative_to(SITE).as_posix()
         if page in (*MAIN_PAGES, "404.html"):
+            for line, message in parsed.i18n_issues:
+                errors.append(f"{page}:{line}: {message}")
             checks = (
                 ("link", {"rel": "icon", "href": "/assets/favicon.svg"}),
                 ("link", {"rel": "icon", "href": "/assets/favicon-32.png", "sizes": "32x32"}),
                 ("link", {"rel": "apple-touch-icon", "href": "/assets/apple-touch-icon.png", "sizes": "180x180"}),
-                ("meta", {"property": "og:image", "content": "https://dogukanhakan.com/assets/og-card.png"}),
+                ("meta", {"property": "og:image", "content": "https://dogukanhakan.com/assets/" + OG_IMAGES.get(page, "og-card.png")}),
                 ("meta", {"name": "twitter:card", "content": "summary_large_image"}),
             )
             for tag, expected in checks:
                 if not any(kind == tag and expected.items() <= attrs.items() for kind, attrs in parsed.tags):
                     errors.append(f"{page}: missing metadata {expected}")
+            about_links = [attrs for kind, attrs in parsed.tags if kind == "a" and attrs.get("href") == "/about"]
+            if len(about_links) < 2:
+                errors.append(f"{page}: missing About navigation links")
             pills = [attrs for kind, attrs in parsed.tags if kind == "a" and attrs.get("href") == "/project-x"]
             if not all(any(variant in pill.get("class", "").split() for pill in pills)
                        for variant in ("project-desktop", "project-mobile")):
                 errors.append(f"{page}: missing desktop or mobile Project X link")
+        if page == "about/index.html" and not any(
+            tag == "link" and attrs.get("rel") == "canonical" and attrs.get("href") == "https://dogukanhakan.com/about"
+            for tag, attrs in parsed.tags
+        ):
+            errors.append(f"{page}: missing About canonical URL")
         if page in MAIN_PAGES and not any(tag == "body" and attrs.get("data-page") for tag, attrs in parsed.tags):
             errors.append(f"{page}: missing concierge page marker")
         if page == "project-x/index.html" and any(tag == "body" and attrs.get("data-page") for tag, attrs in parsed.tags):
             errors.append(f"{page}: unexpected concierge page marker")
         for line, reference in parsed.paths:
             check_path(reference, f"{path.relative_to(ROOT)}:{line}", path)
-        charts = [script for script in parsed.scripts if "chart" in script.casefold()]
-        expected = path.parent.name in {"media-kit", "curious-earth"}
-        if len(charts) != int(expected):
-            errors.append(f"{path.relative_to(ROOT)}: unexpected Chart.js loading")
+        if any("chart.js" in script.casefold() or "chart.umd" in script.casefold() for script in parsed.scripts):
+            errors.append(f"{page}: load Chart.js through shared.js")
 
     known_keys = set().union(*(page.keys for page in markup.values()))
     for path, source in texts.items():
@@ -206,9 +237,9 @@ def verify():
             modules = re.findall(r'''\b(?:from\s+|import\s*(?:\(\s*)?)["']([^"']+)''', source)
             literals = re.findall(r'''["'](/[a-zA-Z0-9_./-]+\.(?:js|json|png|webp|jpg|css))["']''', source)
             for reference in set(modules + literals):
-                if path == WORKER and reference.startswith("."):
+                if reference.startswith("."):
                     if not (path.parent / reference).is_file():
-                        errors.append(f"src/worker.js: unresolved import {reference}")
+                        errors.append(f"{path.relative_to(ROOT)}: unresolved import {reference}")
                 else:
                     check_path(reference, path.relative_to(ROOT))
             known_keys.update(re.findall(r'''\bt\(["']([a-zA-Z]+\.[a-zA-Z][\w.-]*)["']\s*[,)]''', source))
@@ -218,11 +249,25 @@ def verify():
 
     known_keys.update(
         f"assistant.{page}{kind}{index}"
-        for page in ("home", "media-kit", "curious-earth", "contact")
+        for page in ("home", "media-kit", "curious-earth", "about", "contact")
         for kind in ("Greeting", "Prompt") for index in range(1, 4)
     )
     known_keys.update(f"season.{season}" for season in ("halloween", "blackfriday", "newyear", "day", "days"))
     known_keys.update(f"assistant.{mode}Copy" for mode in ("direct", "limited", "rate", "offline"))
+
+    for case in ("wave", "yurt", "platform"):
+        known_keys.update(f"decision.{case}{ending}" for ending in
+                          ("Tab", "Title", "Question", "Option1", "Option2", "Option3", "Explain"))
+    for language in LANGUAGES:
+        known_keys.update((f"hook.line.{language}", f"hook.insight.{language}"))
+    for category in ("science", "engineering", "nature", "ancient", "climate"):
+        known_keys.add(f"suggest.hint.{category}")
+    for season in ("halloween", "blackfriday", "newyear"):
+        known_keys.add(f"kit.season.{season}")
+    known_keys.update(f"suggest.{state}" for state in ("received", "duplicate", "invalid", "limited", "offline"))
+    known_keys.update(("kit.scopeSingle", "kit.scopeTriple", "kit.scopeHybrid",
+                       "assistant.questionCopied", "assistant.questionCopyError", "suggest.send", "suggest.sending",
+                       "decision.right", "decision.wrong", "home.phaseStudio", "home.phaseToyota"))
 
     base = payloads.get(SITE / "i18n/en.json", {})
     base = base if isinstance(base, dict) else {}
@@ -236,7 +281,7 @@ def verify():
         blank = sorted(key for key, value in dictionary.items() if not isinstance(value, str) or not value.strip())
         wrong_tokens = sorted(
             key for key, value in dictionary.items() if key in base and isinstance(value, str)
-            and isinstance(base[key], str) and set(re.findall(r"\{\w+\}", value)) != set(re.findall(r"\{\w+\}", base[key]))
+            and isinstance(base[key], str) and sorted(re.findall(r"\{\w+\}", value)) != sorted(re.findall(r"\{\w+\}", base[key]))
         )
         if absent or extra or blank or wrong_tokens:
             errors.append(f"i18n/{language}.json: missing {sorted(absent)}, extra {sorted(extra)}, blank {blank}, placeholders {wrong_tokens}")
@@ -268,14 +313,27 @@ def verify():
             if not re.fullmatch(r"[\w-]{11}", item.get("id") or "") or thumbnail.scheme != "https" or thumbnail.hostname not in {"i.ytimg.com", "img.youtube.com"}:
                 errors.append(f"{name}: invalid YouTube video/poster pair {item.get('id')!r}")
         if name == "public_metrics.json":
+            films = data.get("youtube", {}).get("curious_earth1", {}).get("top_documentaries", {}).get("items", [])
+            if len({item.get("id") for item in films if item.get("format") == "longform" and item.get("id")}) < 9:
+                errors.append(f"{name}: expected at least 9 unique Curious Earth documentaries")
             poster_count = len(items)
             video_count = len(youtube)
+    feed = payloads.get(SITE / "tweets_feed.json")
+    if not isinstance(feed, dict) or not isinstance(feed.get("items"), list):
+        errors.append("tweets_feed.json: expected a feed with an items list")
+    else:
+        for item in feed["items"]:
+            path = item.get("image", "") if isinstance(item, dict) else ""
+            if re.fullmatch(r"/assets/tweets/tweet-[1-3]\.webp", path):
+                check_path(path, "tweets_feed.json")
+            else:
+                errors.append("tweets_feed.json: invalid tweet image path")
     if errors:
         print(f"FAIL | {len(errors)} issue(s)")
         for error in errors:
             print(f"  - {error}")
         return 1
-    print(f"PASS | {len(markup)} pages, {len(LANGUAGES)} locales, {len(LOGOS)} logos, {len(ICONS)} favicon/OG assets, Worker config, {poster_count} local Reel covers, {video_count} YouTube poster URLs")
+    print(f"PASS | 0 issues | {len(markup)} pages, {len(LANGUAGES)} locales, {len(LOGOS)} logos, {len(ICONS)} favicon/OG assets, Worker config, {poster_count} local Reel covers, {video_count} YouTube poster URLs")
     return 0
 
 

@@ -1,4 +1,5 @@
-import { $, $$, ready, metrics, t, localized, element, count, number, timestamp, motion, logo, platformName, externalLink, chart, colors, growthChart } from "/js/shared.js";
+import { $, $$, ready, metrics, t, localized, element, count, number, timestamp, motion, logo, platformName, externalLink, chart, colors, growthChart, liveYoutube, lang, copyText } from "/js/shared.js";
+import { getPricing } from "/js/pricing.js";
 
 const markets = [
   { code: "de", handle: "weltgeistdogukan", peak: "de_monthly_peak" },
@@ -8,6 +9,7 @@ const markets = [
 ];
 const activeMarkets = markets.slice(0, 3);
 let snapshot;
+let youtube;
 let market = "de";
 
 function summaryLine(value, label) {
@@ -26,7 +28,7 @@ function marketCard(entry, data) {
   const channels = element("div", "market-channels");
   const registered = data?.social?.channels || [];
   const ig = data?.instagram?.[entry.handle];
-  const en = data?.youtube?.iamdogukanhakan;
+  const en = youtube?.channels.iamdogukanhakan || data?.youtube?.iamdogukanhakan;
   const es = data?.tiktok?.destellodogukan;
   for (const [platform, total] of [["instagram", ig?.takipci], [entry.extra, entry.extra === "youtube" ? en?.subscribers : es?.takipci]]) {
     if (!platform) continue;
@@ -65,7 +67,7 @@ function decorateReference(item) {
   const fmt = item.format?.startsWith("Instagram") ? logo("instagram") : null;
   if (fmt) {
     const platform = element("span", "reference-platform");
-    platform.append(fmt, element("span", "", "Instagram ? " + t(item.format.includes("Carousel") ? "ui.carousel" : "ui.reel")));
+    platform.append(fmt, element("span", "", "Instagram · " + t(item.format.includes("Carousel") ? "ui.carousel" : "ui.reel")));
     link.append(platform);
   }
   if (post) {
@@ -156,16 +158,26 @@ function renderCharts() {
 function render() {
   if (!snapshot) return;
   const { data, cached } = snapshot;
-  count("#network", data?.summary?.combined_followers);
+  const baseEn = data?.youtube?.iamdogukanhakan;
+  const liveEn = youtube?.channels.iamdogukanhakan;
+  const baseline = data?.summary?.youtube_en_followers ?? baseEn?.subscribers;
+  const audience = data?.summary?.combined_followers;
+  const delta = liveEn && Number.isFinite(baseline) ? liveEn.subscribers - baseline : 0;
+  count("#network", Number.isFinite(audience) ? audience + delta : undefined, false, Boolean(liveEn));
   count("#network-peak", data?.peak_benchmarks?.network_monthly_peak, true);
-  count("#footprint", data?.summary?.multi_platform_footprint, true);
+  const footprint = data?.summary?.multi_platform_footprint;
+  const viewDelta = Object.entries(youtube?.channels || {}).reduce((sum, [handle, fresh]) => {
+    const previous = data?.youtube?.[handle]?.total_views;
+    return Number.isFinite(previous) ? sum + fresh.total_views - previous : sum;
+  }, 0);
+  count("#footprint", Number.isFinite(footprint) ? footprint + viewDelta : undefined, true, Boolean(youtube));
   timestamp("#data-stamp", data?.generated_at, cached);
   const grid = $("#markets");
   grid?.replaceChildren(...markets.map((entry) => marketCard(entry, data)));
   if (grid) motion(grid);
   renderReferences();
-  const yt = data?.youtube?.iamdogukanhakan;
-  timestamp("#yt-stamp", yt?.fetched_at, cached);
+  const yt = liveEn ? { ...baseEn, ...liveEn, fetched_at: youtube.fetched_at } : baseEn;
+  timestamp("#yt-stamp", yt?.fetched_at, cached, Boolean(liveEn));
   const line = [[yt?.subscribers, "ui.subscribers"], [yt?.total_views, "home.yt"], [yt?.views_30d, "kit.current"]]
     .filter(([value]) => Number.isFinite(value)).map(([value, label]) => number(value) + " " + t(label));
   const node = $("#yt-summary");
@@ -183,6 +195,36 @@ $("#demo-filters")?.addEventListener("click", (event) => {
 
 const scope = $("#pilot-scope");
 const midroll = $("#pilot-midroll");
+const query = new URLSearchParams(location.search);
+const scopes = { single: "kit.scopeSingle", triple: "kit.scopeTriple", hybrid: "kit.scopeHybrid" };
+const requested = query.get("scope");
+scope.value = Object.hasOwn(scopes, requested) ? requested : query.get("markets") === "3" ? "triple" : "single";
+midroll.checked = query.get("midroll") === "1";
+
+const euros = (value) => "€" + number(value);
+function renderPricing() {
+  const pricing = getPricing(new Date(), query.get("season"));
+  for (const card of $$("[data-package]")) {
+    const price = pricing[card.dataset.package];
+    const label = $(".price-season", card);
+    const old = $(".price-old", card);
+    const discount = $(".price-discount", card);
+    old.textContent = euros(price.regular);
+    old.hidden = false;
+    $(".price-number", card).textContent = euros(price.current);
+    discount.textContent = "-" + price.discountPct + "%";
+    label.textContent = pricing.season
+      ? t("kit.season." + pricing.season.id) + (pricing.season.preview ? " · " + t("season.preview") : "") : "";
+    label.hidden = !pricing.season;
+    $(".price-offer", card).hidden = false;
+  }
+  $("#hybrid-commission").textContent = t("kit.commission", { suffix: pricing.hybrid.suffix.trim() });
+  for (const option of scope.options) {
+    const price = pricing[option.value];
+    option.textContent = t(scopes[option.value], { price: euros(price.current) + price.suffix });
+  }
+  renderEstimator();
+}
 
 function pilotBrief() {
   const parts = [scope.selectedOptions[0].textContent, t("kit.adIncluded")];
@@ -191,6 +233,9 @@ function pilotBrief() {
 }
 
 function renderEstimator() {
+  const share = $("#pilot-share-url");
+  share.hidden = true;
+  $("#pilot-copy-status").textContent = "";
   const brief = pilotBrief();
   $("#pilot-summary").textContent = brief;
   $("#pilot-email").href = "mailto:collabs@dogukanhakan.com?subject=" + encodeURIComponent(t("kit.pilotSubject"))
@@ -199,13 +244,34 @@ function renderEstimator() {
 scope.addEventListener("change", renderEstimator);
 midroll.addEventListener("change", renderEstimator);
 $("#pilot-chat").addEventListener("click", () => window.openConcierge(t("kit.pilotPrompt", { brief: pilotBrief() })));
-document.addEventListener("dh:language", renderEstimator);
-ready.then(renderEstimator);
+$("#pilot-copy-link").addEventListener("click", async () => {
+  const quote = new URL("/media-kit", location.origin);
+  quote.searchParams.set("scope", scope.value);
+  if (midroll.checked) quote.searchParams.set("midroll", "1");
+  if (["halloween", "blackfriday", "newyear"].includes(query.get("season"))) quote.searchParams.set("season", query.get("season"));
+  quote.searchParams.set("lang", lang());
+  quote.hash = "packages";
+  const share = $("#pilot-share-url");
+  const copied = await copyText(quote.href);
+  $("#pilot-copy-status").textContent = t(copied ? "kit.quoteCopied" : "kit.quoteManual");
+  share.hidden = copied;
+  if (!copied) {
+    share.value = quote.href;
+    share.focus({ preventScroll: true });
+    share.select();
+  }
+});
+document.addEventListener("dh:language", renderPricing);
+ready.then(renderPricing);
 
 document.addEventListener("dh:language", render);
 document.addEventListener("dh:theme", renderCharts);
-window.addEventListener("load", renderCharts, { once: true });
+document.addEventListener("dh:charts", renderCharts);
 Promise.all([ready, metrics()]).then(([, result]) => {
   snapshot = result;
   render();
+});
+Promise.all([ready, liveYoutube()]).then(([, result]) => {
+  youtube = result;
+  if (youtube && snapshot) render();
 });
