@@ -1,5 +1,3 @@
-import { t } from "/js/shared.js";
-
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function themeColors() {
@@ -16,87 +14,6 @@ function themeColors() {
 
 function lerp(a, b, t) {
   return a + (b - a) * t;
-}
-
-function setupToyotaMorph(track) {
-  const stage = track.closest(".toyota-stage");
-  const phase = stage.querySelector("#toyota-phase");
-  const replay = stage.querySelector(".toyota-replay");
-  const duration = 9600;
-  const smooth = (from, to, progress) => {
-    const value = Math.max(0, Math.min(1, (progress - from) / (to - from)));
-    return value * value * (3 - 2 * value);
-  };
-  let elapsed = 0;
-  let previous = null;
-  let visible = false;
-  let frame = 0;
-  let replayTimer;
-
-  function paint(progress) {
-    const studio = progress >= .48;
-    const state = studio ? "studio" : "assembly";
-    if (stage.dataset.phase !== state) stage.dataset.phase = state;
-    const text = reducedMotion.matches ? t("home.phaseStatic") : t(studio ? "home.phaseStudio" : "home.phaseToyota");
-    if (text && phase.textContent !== text) phase.textContent = text;
-    const props = {
-      "car-x": lerp(4, 54, smooth(0, .56, progress)),
-      "car-alpha": smooth(0, .13, progress) * (1 - smooth(.39, .58, progress)),
-      "camera-x": lerp(41, 68, smooth(.40, .88, progress)),
-      "camera-alpha": smooth(.38, .59, progress) * (1 - smooth(.86, 1, progress)),
-      "beam-alpha": .18 + .82 * smooth(.30, .47, progress) * (1 - smooth(.51, .66, progress)),
-      "laser-progress": progress,
-      "tick-offset": -progress * 72 + "px"
-    };
-    for (const [key, value] of Object.entries(props)) track.style.setProperty("--" + key, value);
-  }
-
-  function tick(now) {
-    if (previous !== null) elapsed = (elapsed + Math.min(50, now - previous)) % duration;
-    previous = now;
-    paint(elapsed / duration);
-    frame = requestAnimationFrame(tick);
-  }
-
-  function sync() {
-    const running = visible && !reducedMotion.matches && !document.hidden;
-    stage.classList.toggle("stage-running", running);
-    if (running && !frame) frame = requestAnimationFrame(tick);
-    if (!running && frame) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      previous = null;
-    }
-    replay.hidden = reducedMotion.matches;
-    paint(elapsed / duration);
-  }
-
-  function restart() {
-    if (reducedMotion.matches || replayTimer) return;
-    stage.classList.add("stage-replaying");
-    replayTimer = setTimeout(() => {
-      replayTimer = undefined;
-      elapsed = 0;
-      previous = null;
-      paint(0);
-      stage.classList.remove("stage-replaying");
-    }, 180);
-  }
-
-  replay.addEventListener("click", restart);
-  stage.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse" && elapsed > duration * .64) restart();
-  });
-  document.addEventListener("dh:language", () => paint(elapsed / duration));
-  document.addEventListener("visibilitychange", sync);
-  reducedMotion.addEventListener("change", sync);
-  if (typeof IntersectionObserver === "function") {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    }, { threshold: .12 }).observe(track);
-  } else visible = true;
-  sync();
 }
 
 function setupKaizenCard(card, kind) {
@@ -326,9 +243,6 @@ function setupKaizenCard(card, kind) {
 }
 
 export function initKaizenMotion() {
-  const morphEl = document.querySelector("[data-toyota-morph]");
-  if (morphEl) setupToyotaMorph(morphEl);
-
   const pillars = document.querySelectorAll("[data-kaizen-kind]");
   pillars.forEach((card) => setupKaizenCard(card, card.dataset.kaizenKind));
 }

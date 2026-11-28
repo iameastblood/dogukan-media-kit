@@ -1,4 +1,4 @@
-"""Validate the V5 public routes, assets, translations and Worker contract."""
+"""Validate public routes, previews, assets, translations and the Worker contract."""
 import json
 import re
 import sys
@@ -18,6 +18,15 @@ OG_IMAGES = {
     "curious-earth/index.html": "og-curious.png",
     "about/index.html": "og-about.png",
 }
+PREVIEW_TEXT = ("og:title", "og:description", "og:image:alt", "twitter:title", "twitter:description")
+STUDIO_COUNTS = (
+    "short_form_videos", "instagram_posts", "curious_earth_documentaries", "curious_earth_dubbing_languages",
+    "automation_scripts_min", "active_ai_workflows",
+)
+METRIC_FORMATTERS = (
+    "flagship.subscribers", "flagship.views", "ecosystem.shorts", "ecosystem.posts",
+    "ecosystem.documentaries", "ecosystem.dubbing", "ecosystem.scripts", "ecosystem.workflows",
+)
 WORKER = ROOT / "src/worker.js"
 LOGOS = {
     "instagram", "youtube", "facebook", "tiktok", "tiktok-white",
@@ -114,7 +123,7 @@ def verify():
         *(SITE / "i18n" / f"{language}.json" for language in LANGUAGES),
         *(SITE / "assets/logos" / f"{logo}.png" for logo in LOGOS),
         *(SITE / "assets" / name for name in ("dogukan-hero.jpg", "dogukan-portrait.jpg", "curious-earth-logo.png",
-                                                   "ai-mascot.png", "toyota-car.png", "cinema-studio.png")),
+                                                   "ai-mascot.png")),
         *(SITE / "assets" / name for name in ICONS), SITE / "css/kaizen-motion.css",
         SITE / "public_metrics.json", SITE / "media_kit_fallback.json", SITE / "assistant_ideas.json", SITE / "tweets_feed.json",
         ROOT / "wrangler.jsonc", WORKER,
@@ -204,12 +213,27 @@ def verify():
                 ("link", {"rel": "icon", "href": "/assets/favicon.svg"}),
                 ("link", {"rel": "icon", "href": "/assets/favicon-32.png", "sizes": "32x32"}),
                 ("link", {"rel": "apple-touch-icon", "href": "/assets/apple-touch-icon.png", "sizes": "180x180"}),
-                ("meta", {"property": "og:image", "content": "https://dogukanhakan.com/assets/" + OG_IMAGES.get(page, "og-card.png")}),
-                ("meta", {"name": "twitter:card", "content": "summary_large_image"}),
             )
             for tag, expected in checks:
                 if not any(kind == tag and expected.items() <= attrs.items() for kind, attrs in parsed.tags):
                     errors.append(f"{page}: missing metadata {expected}")
+
+            origin = "https://dogukanhakan.com"
+            route = "/404" if page == "404.html" else "/" + page.removesuffix("index.html").rstrip("/")
+            image = origin + "/assets/" + OG_IMAGES.get(page, "og-card.png")
+            preview = {
+                "og:url": origin + route, "og:type": "website", "og:site_name": "Doğukan Hakan",
+                "og:image": image, "og:image:width": "1200", "og:image:height": "630",
+                "twitter:card": "summary_large_image", "twitter:image": image,
+            }
+            for key in (*preview, *PREVIEW_TEXT):
+                attribute = "property" if key.startswith("og:") else "name"
+                values = [attrs.get("content", "") for tag, attrs in parsed.tags
+                          if tag == "meta" and attrs.get(attribute) == key]
+                if len(values) != 1 or not values[0].strip():
+                    errors.append(f"{page}: expected one non-empty {key}")
+                elif key in preview and values[0] != preview[key]:
+                    errors.append(f"{page}: expected {key}={preview[key]}")
             about_links = [attrs for kind, attrs in parsed.tags if kind == "a" and attrs.get("href") == "/about"]
             if len(about_links) < 2:
                 errors.append(f"{page}: missing About navigation links")
@@ -258,8 +282,7 @@ def verify():
     for case in ("wave", "yurt", "platform"):
         known_keys.update(f"decision.{case}{ending}" for ending in
                           ("Tab", "Title", "Question", "Option1", "Option2", "Option3", "Explain"))
-    for language in LANGUAGES:
-        known_keys.update((f"hook.line.{language}", f"hook.insight.{language}"))
+    known_keys.update(METRIC_FORMATTERS)
     for category in ("science", "engineering", "nature", "ancient", "climate"):
         known_keys.add(f"suggest.hint.{category}")
     for season in ("halloween", "blackfriday", "newyear"):
@@ -267,7 +290,7 @@ def verify():
     known_keys.update(f"suggest.{state}" for state in ("received", "duplicate", "invalid", "limited", "offline"))
     known_keys.update(("kit.scopeSingle", "kit.scopeTriple", "kit.scopeHybrid",
                        "assistant.questionCopied", "assistant.questionCopyError", "suggest.send", "suggest.sending",
-                       "decision.right", "decision.wrong", "home.phaseStudio", "home.phaseToyota"))
+                       "decision.right", "decision.wrong"))
 
     base = payloads.get(SITE / "i18n/en.json", {})
     base = base if isinstance(base, dict) else {}
@@ -283,6 +306,13 @@ def verify():
             key for key, value in dictionary.items() if key in base and isinstance(value, str)
             and isinstance(base[key], str) and sorted(re.findall(r"\{\w+\}", value)) != sorted(re.findall(r"\{\w+\}", base[key]))
         )
+        obsolete = sorted(key for key in dictionary if key.startswith(("hook.", "home.phase")) or key == "home.replay")
+        for key in METRIC_FORMATTERS:
+            value = dictionary.get(key)
+            if not isinstance(value, str) or re.findall(r"\{\w+\}", value) != ["{count}"]:
+                errors.append(f"i18n/{language}.json: expected one {{count}} in {key}")
+        if obsolete:
+            errors.append(f"i18n/{language}.json: obsolete keys {obsolete}")
         if absent or extra or blank or wrong_tokens:
             errors.append(f"i18n/{language}.json: missing {sorted(absent)}, extra {sorted(extra)}, blank {blank}, placeholders {wrong_tokens}")
 
@@ -313,6 +343,14 @@ def verify():
             if not re.fullmatch(r"[\w-]{11}", item.get("id") or "") or thumbnail.scheme != "https" or thumbnail.hostname not in {"i.ytimg.com", "img.youtube.com"}:
                 errors.append(f"{name}: invalid YouTube video/poster pair {item.get('id')!r}")
         if name == "public_metrics.json":
+            studio = data.get("studio_ecosystem")
+            if not isinstance(studio, dict):
+                errors.append(f"{name}: expected a studio_ecosystem object")
+            else:
+                for key in STUDIO_COUNTS:
+                    value = studio.get(key)
+                    if type(value) is not int or value < 0:
+                        errors.append(f"{name}: expected a non-negative integer for studio_ecosystem.{key}")
             films = data.get("youtube", {}).get("curious_earth1", {}).get("top_documentaries", {}).get("items", [])
             if len({item.get("id") for item in films if item.get("format") == "longform" and item.get("id")}) < 9:
                 errors.append(f"{name}: expected at least 9 unique Curious Earth documentaries")

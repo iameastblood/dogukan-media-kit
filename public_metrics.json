@@ -11,14 +11,23 @@
     "tarih": "2026-11-28",
     "active_ig_followers": 90683,
     "tiktok_es_followers": 9500,
-    "youtube_en_followers": 4910,
-    "combined_followers": 107243,
+    "youtube_en_followers": 4920,
+    "combined_followers": 107263,
     "views_30d": 2642245,
     "interactions_30d": 188183,
     "youtube_en_total_views": 2490583,
     "network_monthly_peak": 30000000,
     "de_monthly_peak": 13000000,
     "multi_platform_footprint": 14647963
+  },
+  "studio_ecosystem": {
+    "curious_earth_documentaries": 44,
+    "curious_earth_dubbing_languages": 10,
+    "short_form_videos": 281,
+    "instagram_posts": 182,
+    "active_ai_systems": 6,
+    "active_ai_workflows": 20,
+    "automation_scripts_min": 1000
   },
   "instagram": {
     "weltgeistdogukan": {
@@ -97,7 +106,7 @@
       "channel_id": "UCk453WQ6X9OrVs5p4e_IEGQ",
       "handle": "@iamdogukanhakan",
       "url": "https://www.youtube.com/@iamdogukanhakan",
-      "subscribers": 4910,
+      "subscribers": 4920,
       "total_views": 2490583,
       "videos": 342,
       "views_30d": 39685,
@@ -166,7 +175,7 @@
         {
           "date": "2026-11-28",
           "views": 2490583,
-          "subscribers": 4910,
+          "subscribers": 4920,
           "subscribers_estimated": false
         }
       ],
@@ -234,16 +243,16 @@
         {
           "date": "2026-11-28",
           "views": 2490583,
-          "subscribers": 4910,
+          "subscribers": 4920,
           "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-11-28T05:44:35Z",
+      "fetched_at": "2026-11-28T08:02:27Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-11-28T05:44:35Z",
+        "fetched_at": "2026-11-28T08:02:27Z",
         "items": [
           {
             "id": "YdaxLSqvDjg",
@@ -253,7 +262,7 @@
             "published_at": "2026-05-02T11:58:40Z",
             "duration_sec": 86,
             "format": "shorts",
-            "view_count": 1808824,
+            "view_count": 1808825,
             "like_count": 23885
           },
           {
@@ -338,7 +347,7 @@
       "top_documentaries": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_longform_public",
-        "fetched_at": "2026-11-28T01:13:58Z",
+        "fetched_at": "2026-11-28T05:44:35Z",
         "items": []
       }
     },
@@ -346,7 +355,7 @@
       "channel_id": "UC6oC2g8vQV_uzZFxqHzwrdA",
       "handle": "@curious_earth1",
       "url": "https://www.youtube.com/@curious_earth1",
-      "subscribers": 2150,
+      "subscribers": 2160,
       "total_views": 2115135,
       "videos": 145,
       "views_30d": 1995427,
@@ -415,7 +424,7 @@
         {
           "date": "2026-11-28",
           "views": 2115135,
-          "subscribers": 2150,
+          "subscribers": 2160,
           "subscribers_estimated": false
         }
       ],
@@ -483,16 +492,16 @@
         {
           "date": "2026-11-28",
           "views": 2115135,
-          "subscribers": 2150,
+          "subscribers": 2160,
           "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-11-28T05:44:44Z",
+      "fetched_at": "2026-11-28T08:02:36Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-11-28T05:44:44Z",
+        "fetched_at": "2026-11-28T08:02:36Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -502,8 +511,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1432047,
-            "like_count": 3620
+            "view_count": 1435045,
+            "like_count": 3624
           },
           {
             "id": "HKKlXUHMMWc",
@@ -513,7 +522,7 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 508094,
+            "view_count": 508526,
             "like_count": 2876
           },
           {
@@ -524,7 +533,7 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 35073,
+            "view_count": 35108,
             "like_count": 109
           },
           {
@@ -546,7 +555,7 @@
             "published_at": "2026-11-22T16:20:04Z",
             "duration_sec": 95,
             "format": "shorts",
-            "view_count": 6615,
+            "view_count": 6617,
             "like_count": 366
           },
           {
@@ -612,7 +621,7 @@
             "published_at": "2026-11-18T17:00:04Z",
             "duration_sec": 855,
             "format": "longform",
-            "view_count": 3407,
+            "view_count": 3408,
             "like_count": 47
           },
           {
@@ -631,7 +640,7 @@
       "top_documentaries": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_longform_public",
-        "fetched_at": "2026-11-28T05:44:44Z",
+        "fetched_at": "2026-11-28T08:02:36Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -641,8 +650,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1432047,
-            "like_count": 3620
+            "view_count": 1435045,
+            "like_count": 3624
           },
           {
             "id": "HKKlXUHMMWc",
@@ -652,7 +661,7 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 508094,
+            "view_count": 508526,
             "like_count": 2876
           },
           {
@@ -663,7 +672,7 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 35073,
+            "view_count": 35108,
             "like_count": 109
           },
           {
@@ -718,7 +727,7 @@
             "published_at": "2026-11-18T17:00:04Z",
             "duration_sec": 855,
             "format": "longform",
-            "view_count": 3407,
+            "view_count": 3408,
             "like_count": 47
           },
           {
@@ -732,13 +741,14 @@
             "view_count": 2607,
             "like_count": 9
           }
-        ]
+        ],
+        "total_count": 44
       }
     }
   },
   "instagram_top_posts": {
     "source": "icerik_top_posts",
-    "fetched_at": "2026-11-28T05:44:48Z",
+    "fetched_at": "2026-11-28T08:02:41Z",
     "ranking": "curated_plus_live_metrics",
     "items": [
       {
@@ -1196,10 +1206,10 @@
           "tr": "Kizilgerdan: Gozdeki Kuantum Pusula"
         },
         "view_count": 60900,
-        "like_count": 8290,
-        "comment_count": 128,
+        "like_count": 8322,
+        "comment_count": 129,
         "metric_badge": "60.9K+ Views",
-        "secondary_metric": "8,290 Likes | 128 Comments",
+        "secondary_metric": "8,322 Likes | 129 Comments",
         "published_at": "2026-11-08",
         "poster": "/assets/covers/DffMC1hD1NR.webp"
       },
@@ -1218,7 +1228,7 @@
           "tr": "Portia Orumcegi: 8 mm Taktik Dehasi"
         },
         "view_count": null,
-        "like_count": 6036,
+        "like_count": 6041,
         "comment_count": 52,
         "metric_badge": "6.0K Likes",
         "secondary_metric": "52 Comments | DE Feed",
@@ -1240,7 +1250,7 @@
           "tr": "Kakapo: Ucamayan 4 Kiloluk Papagan"
         },
         "view_count": null,
-        "like_count": 5159,
+        "like_count": 5165,
         "comment_count": 72,
         "metric_badge": "5.2K Likes",
         "secondary_metric": "72 Comments | EN Feed",
@@ -1363,7 +1373,7 @@
     "handle": "@eastblood_tr",
     "profile_url": "https://x.com/eastblood_tr",
     "source": "manual_feed_pending",
-    "fetched_at": "2026-11-28T05:46:49Z",
+    "fetched_at": "2026-11-28T08:04:39Z",
     "schema_hint": {
       "file": "tweets.json",
       "item_fields": [

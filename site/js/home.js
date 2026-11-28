@@ -1,4 +1,4 @@
-import { $, $$, ready, metrics, t, localized, element, number, lang, count, timestamp, motion, logo, platformName, externalLink, clip, youtubeId, youtubePoster, videoStats, videoButton, playIcon, status, liveYoutube, openVideo, paintFlag } from "/js/shared.js";
+import { $, $$, ready, metrics, t, localized, element, number, lang, count, timestamp, motion, logo, platformName, externalLink, clip, youtubeId, youtubePoster, videoStats, videoButton, playIcon, status, liveYoutube, openVideo } from "/js/shared.js";
 
 let snapshot;
 let youtube;
@@ -100,6 +100,8 @@ function renderTweets() {
     image.decoding = "async";
     image.width = 1200;
     image.height = 1078;
+    const media = element("span", "tweet-media");
+    media.append(image);
     const meta = element("span", "tweet-meta mono");
     const published = item.date || item.created_at;
     if (Number.isFinite(Date.parse(published))) {
@@ -108,10 +110,9 @@ function renderTweets() {
       meta.append(time);
     }
     meta.append(element("span", "tweet-open", "X ↗"));
-    card.append(image, meta);
+    card.append(media, meta);
     image.addEventListener("error", () => {
-      image.hidden = true;
-      card.prepend(element("span", "", t("home.tweetOpen")));
+      media.replaceChildren(element("span", "tweet-fallback", t("home.tweetOpen")));
     }, { once: true });
     return card;
   });
@@ -138,6 +139,65 @@ function renderTotals() {
   count("#lifetime", totals.length ? totals.reduce((sum, value) => sum + value, 0) : undefined, false, Boolean(youtube));
   timestamp("#data-stamp", data?.generated_at, snapshot?.cached);
 }
+
+function metric(value, key, compact = false) {
+  return Number.isSafeInteger(value) && value >= 0 ? t(key, { count: number(value, compact) }) : "";
+}
+
+function renderMetricList(list, values) {
+  const labels = values.filter(Boolean);
+  list.replaceChildren(...labels.map((label) => element("li", "", label)));
+  return labels.length > 0;
+}
+
+function renderStudio() {
+  const data = snapshot?.data;
+  const studio = data?.studio_ecosystem;
+  const channel = data?.youtube?.curious_earth1;
+  const live = youtube?.channels.curious_earth1;
+  const documentaries = metric(studio?.curious_earth_documentaries, "ecosystem.documentaries");
+  const dubbing = metric(studio?.curious_earth_dubbing_languages, "ecosystem.dubbing");
+  const stats = $("#flagship-stats");
+  stats.parentElement.hidden = !renderMetricList(stats, [
+    metric(live?.subscribers ?? channel?.subscribers, "flagship.subscribers", true),
+    metric(live?.total_views ?? channel?.total_views, "flagship.views", true),
+    documentaries,
+    dubbing
+  ]);
+  $("#flagship-live").hidden = !live;
+
+  for (const [selector, values] of [
+    ["#ecosystem-network", [
+      metric(studio?.short_form_videos, "ecosystem.shorts"),
+      metric(studio?.instagram_posts, "ecosystem.posts")
+    ]],
+    ["#ecosystem-dubbing", [documentaries, dubbing]]
+  ]) {
+    const node = $(selector);
+    const copy = values.filter(Boolean).join(" · ");
+    node.textContent = copy || (snapshot ? t("ui.unavailable") : "");
+    node.hidden = !node.textContent;
+  }
+
+  const telemetry = $("#studio-telemetry");
+  telemetry.hidden = !renderMetricList(telemetry, [
+    dubbing,
+    metric(studio?.automation_scripts_min, "ecosystem.scripts"),
+    metric(studio?.active_ai_workflows, "ecosystem.workflows")
+  ]);
+}
+
+const flagshipButton = $("#home-watch-flagship");
+flagshipButton.addEventListener("click", () => {
+  const top = snapshot?.data?.youtube?.curious_earth1?.top_documentaries?.items?.[0];
+  const item = youtubeId(top?.id) ? top : {
+    id: "tM1FleAUMm8",
+    url: "https://www.youtube.com/watch?v=tM1FleAUMm8"
+  };
+  openVideo(item, "youtube", localized(item.title_i18n) || item.title || "Curious Earth", flagshipButton);
+});
+
+$("#home-closing-chat").addEventListener("click", () => window.openConcierge());
 
 const decisions = [
   { key: "wave", id: "tM1FleAUMm8", correct: 1 },
@@ -224,32 +284,6 @@ function renderDecision() {
   decisionPanel.append(result);
 }
 
-const handles = { tr: "bendogukanhakan", en: "iamdogukanhakan", de: "weltgeistdogukan", es: "destellodogukan" };
-const hookControls = $("#hook-controls");
-let activeHook;
-for (const code of Object.keys(handles)) {
-  const button = element("button");
-  button.type = "button";
-  button.dataset.hook = code;
-  const flag = element("span", "lang-flag");
-  flag.setAttribute("aria-hidden", "true");
-  paintFlag(flag, code);
-  button.append(flag, code.toUpperCase());
-  button.addEventListener("click", () => {
-    activeHook = code;
-    renderHook();
-  });
-  hookControls.append(button);
-}
-function renderHook() {
-  const code = activeHook || lang();
-  for (const button of hookControls.children) button.setAttribute("aria-pressed", String(button.dataset.hook === code));
-  $("#hook-handle").textContent = "@" + handles[code];
-  $("#hook-line").lang = code;
-  $("#hook-line").textContent = t("hook.line." + code);
-  $("#hook-insight").textContent = t("hook.insight." + code);
-}
-
 const systemsToggle = $("#systems-toggle");
 const systemsDrawer = $("#systems-drawer");
 systemsToggle.addEventListener("click", () => {
@@ -304,17 +338,21 @@ $("#more-videos")?.addEventListener("click", () => {
 
 document.addEventListener("dh:language", () => {
   render();
+  renderStudio();
   renderDecision();
-  renderHook();
   renderTweets();
 });
 Promise.all([ready, metrics()]).then(([, result]) => {
   snapshot = result;
   render();
+  renderStudio();
 });
 Promise.all([ready, liveYoutube()]).then(([, result]) => {
   youtube = result;
-  if (youtube) renderTotals();
+  if (youtube) {
+    renderTotals();
+    renderStudio();
+  }
 });
 const tweets = fetch("/tweets_feed.json", { cache: "no-cache" })
   .then((response) => response.ok ? response.json() : null).catch(() => null);

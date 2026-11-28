@@ -16,8 +16,19 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Doğukan Hakan">
+  <meta property="og:url" content="https://dogukanhakan.com/">
+  <meta property="og:title" content="Doğukan Hakan · Science Media &amp; AI Systems">
+  <meta property="og:description" content="Multilingual science media, Curious Earth documentaries and the production systems behind them.">
   <meta property="og:image" content="https://dogukanhakan.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Doğukan Hakan science media and AI systems cover">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Doğukan Hakan · Science Media &amp; AI Systems">
+  <meta name="twitter:description" content="Multilingual science media, Curious Earth documentaries and the production systems behind them.">
+  <meta name="twitter:image" content="https://dogukanhakan.com/assets/og-card.png">
 </head>
 <body data-page="home">
   <a class="skip" href="/#main"><span data-i18n="nav.skip">Skip to content</span></a>
@@ -87,15 +98,50 @@
       <button class="button more-videos" type="button" id="more-videos" hidden><span data-i18n="home.more">Show more videos</span></button>
       <p id="reel-status" class="muted" role="status" hidden></p>
     </section>
+    <section class="wrap section" aria-labelledby="studio-showcase-heading">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span data-i18n="ecosystem.over">02 / Flagship Studio &amp; Ecosystem</span></p>
+        <h2 id="studio-showcase-heading"><span data-i18n="ecosystem.heading">Inside the studio</span></h2>
+      </div>
+      <div class="studio-showcase">
+        <article class="panel flagship-ce" data-reveal>
+          <div class="flagship-heading">
+            <img src="/assets/curious-earth-logo.png" alt="" width="84" height="84" loading="lazy" decoding="async">
+            <div>
+              <p class="eyebrow"><span data-i18n="flagship.over">Flagship documentary studio</span></p>
+              <h3>Curious Earth.</h3>
+            </div>
+          </div>
+          <p class="flagship-copy"><span data-i18n="flagship.copy">Science, nature and engineering documentaries that reveal how the world works, dubbed for a global audience.</span></p>
+          <div class="flagship-telemetry" hidden>
+            <span class="flagship-live mono" id="flagship-live" hidden><span class="live-dot" aria-hidden="true"></span><span data-i18n="flagship.live">Live</span></span>
+            <ul class="flagship-stats mono" id="flagship-stats"></ul>
+          </div>
+          <div class="actions flagship-actions">
+            <a class="button primary" href="/curious-earth"><span data-i18n="flagship.explore">Explore Curious Earth</span><span aria-hidden="true">→</span></a>
+            <button type="button" class="button" id="home-watch-flagship"><span data-i18n="flagship.watch">Watch Top Film</span><span aria-hidden="true">▶</span></button>
+          </div>
+        </article>
+        <div class="studio-ecosystem" data-reveal>
+          <div class="ecosystem-grid">
+            <article class="panel"><h3><span data-i18n="ecosystem.network">4-Language Science Network</span></h3><p id="ecosystem-network" hidden></p></article>
+            <a class="panel" href="/curious-earth"><h3><span data-i18n="ecosystem.dubHeading">Documentary Dubbing</span></h3><p id="ecosystem-dubbing" hidden></p></a>
+            <article class="panel"><h3><span data-i18n="ecosystem.vertical">Specialty Channels</span></h3><p>Ascent &amp; Ash · MilitHeon</p></article>
+            <a class="panel" href="https://x.com/eastblood_tr" target="_blank" rel="noopener noreferrer"><h3><span data-i18n="ecosystem.journal">AI Systems Journal</span></h3><p class="mono">@eastblood_tr <span aria-hidden="true">↗</span></p></a>
+          </div>
+          <ul class="studio-telemetry mono" id="studio-telemetry" hidden></ul>
+        </div>
+      </div>
+    </section>
     <section class="wrap section" id="engineering-decisions" aria-labelledby="decision-heading">
-      <div class="section-head"><p class="eyebrow"><span data-i18n="decision.over">02 / Interactive curiosity</span></p><h2 id="decision-heading"><span data-i18n="decision.heading">What would you do?</span></h2></div>
+      <div class="section-head"><p class="eyebrow"><span data-i18n="decision.over">03 / Interactive curiosity</span></p><h2 id="decision-heading"><span data-i18n="decision.heading">What would you do?</span></h2></div>
       <div class="panel decision-widget">
         <div class="filters" id="decision-tabs" role="tablist" aria-labelledby="decision-heading"></div>
         <div id="decision-content" role="tabpanel"></div>
       </div>
     </section>
     <section class="wrap section">
-      <div class="section-head" data-reveal><p class="eyebrow"><span data-i18n="home.labOver">Production engineering</span></p><h2><span data-i18n="home.lab">AI Systems Lab</span></h2></div>
+      <div class="section-head" data-reveal><p class="eyebrow"><span data-i18n="home.labOver">04 / Production engineering</span></p><h2><span data-i18n="home.lab">AI Systems Lab</span></h2></div>
       <article class="panel spotlight" data-tilt data-reveal>
         <span class="logo" aria-hidden="true"><img src="/assets/logos/x.png" alt="" width="24" height="24" class="logo-light"><img src="/assets/logos/x-white.png" alt="" width="24" height="24" class="logo-dark"></span>
         <div><h3><span data-i18n="home.journal">AI Journal</span> <span class="mono muted">@eastblood_tr</span></h3><p><span data-i18n="home.journalCopy">Field notes on AI agents, coding workflows, benchmarks and documentary production.</span></p></div>
@@ -108,38 +154,25 @@
       <div id="systems-drawer" inert><div class="systems-inner"><div class="bento" id="projects"></div></div></div>
     </section>
     <section class="wrap section">
-      <div class="toyota-stage" data-reveal>
-        <div class="toyota-heading">
-          <div><p class="eyebrow"><span data-i18n="home.kaizenOver">03 / Engineering principles</span></p><h2><span data-i18n="home.kaizen">From Toyota to the studio</span></h2></div>
-          <div class="toyota-controls"><span class="toyota-phase mono" id="toyota-phase">Toyota assembly line</span>
-          <button type="button" class="toyota-replay icon-button" data-i18n-label="home.replay" aria-label="Replay animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button></div>
-        </div>
-        <div class="toyota-track" data-toyota-morph aria-hidden="true">
-          <span class="track-rail"></span><span class="track-laser"></span><span class="scan-beam"></span>
-          <img class="stage-car" src="/assets/toyota-car.png" alt="" loading="lazy" decoding="async">
-          <img class="stage-camera" src="/assets/cinema-studio.png" alt="" loading="lazy" decoding="async">
-          <span class="studio-signal"><span class="studio-rec">REC</span><span class="studio-wave"><i style="--beat:0"></i><i style="--beat:1"></i><i style="--beat:2"></i><i style="--beat:3"></i><i style="--beat:4"></i><i style="--beat:5"></i><i style="--beat:6"></i></span></span>
-        </div>
-      </div>
+      <div class="section-head" data-reveal><p class="eyebrow"><span data-i18n="home.kaizenOver">05 / Engineering principles</span></p><h2><span data-i18n="home.kaizen">From Toyota to the studio</span></h2></div>
       <div class="pillars"><article data-reveal data-kaizen-kind="jidoka"><h3>Jidoka</h3><p><span data-i18n="home.jidoka">Stop the process when a defect appears. Fix the cause before it moves downstream.</span></p></article><article data-reveal data-kaizen-kind="poka-yoke"><h3>Poka-Yoke</h3><p><span data-i18n="home.poka">Build checks into the workflow so mistakes are caught before delivery.</span></p></article><article data-reveal data-kaizen-kind="mieruka"><h3>Mieruka</h3><p><span data-i18n="home.mieruka">Make status, bottlenecks and exceptions visible at a glance.</span></p></article><article data-reveal data-kaizen-kind="yokoten"><h3>Yokoten</h3><p><span data-i18n="home.yokoten">Carry a fix that works into the other production lines.</span></p></article></div>
     </section>
-    <section class="wrap section showcase-pair">
-      <article class="panel hook-panel" aria-labelledby="hooks-heading">
-        <p class="eyebrow"><span data-i18n="hook.over">Localization studio</span></p><h2 id="hooks-heading"><span data-i18n="hook.heading">Same story, 4 cultural hooks</span></h2>
-        <p class="muted"><span data-i18n="hook.topic">Why doesn’t rain hit you at 700 km/h?</span></p>
-        <div id="hook-controls" class="filters" role="group" aria-labelledby="hooks-heading"></div>
-        <figure class="hook-sample"><figcaption id="hook-handle" class="mono"></figcaption><blockquote id="hook-line"></blockquote></figure>
-        <p id="hook-insight" class="muted"></p>
-      </article>
-      <div class="ecosystem"><h2><span data-i18n="ecosystem.heading">Inside the studio</span></h2><div class="ecosystem-grid"><a class="panel" href="/curious-earth"><h3><span data-i18n="ecosystem.ce">Curious Earth</span></h3><p><span data-i18n="ecosystem.ceCopy">44 documentaries · 10 dubbing languages</span></p></a><a class="panel" href="#engineering-decisions"><h3><span data-i18n="ecosystem.network">4-Language Science Network</span></h3><p><span data-i18n="ecosystem.networkCopy">281+ shorts · 182+ posts</span></p></a><article class="panel"><h3><span data-i18n="ecosystem.vertical">Specialty Channels</span></h3><p><span data-i18n="ecosystem.verticalCopy">Ascent &amp; Ash · MilitHeon</span></p></article><a class="panel" href="https://x.com/eastblood_tr" target="_blank" rel="noopener noreferrer"><h3><span data-i18n="ecosystem.journal">AI Systems Journal</span></h3><p class="mono">@eastblood_tr</p></a></div></div>
-      <div class="studio-telemetry mono"><span data-i18n="ecosystem.dubbing">10 Dubbing Languages</span><span data-i18n="ecosystem.scripts">1,000+ Automation Scripts</span><span data-i18n="ecosystem.workflows">20 Active AI Workflows</span></div>
-    </section>
-    <section class="wrap section">
-      <article class="panel about-preview">
-        <img src="/assets/dogukan-portrait.jpg" alt="" width="112" height="112" loading="lazy" decoding="async">
-        <div><h2><span data-i18n="home.aboutHeading">About me</span></h2><p><span data-i18n="home.aboutCopy">I spent five years on the production line. Now I make science films and build the systems behind them.</span></p></div>
-        <a class="button" href="/about"><span data-i18n="home.aboutLink">Read the full story</span> <span aria-hidden="true">↗</span></a>
-      </article>
+    <section class="wrap section" aria-labelledby="home-closing-heading">
+      <div class="panel home-closing" data-reveal>
+        <img src="/assets/dogukan-portrait.jpg" alt="Doğukan Hakan" width="112" height="112" loading="lazy" decoding="async">
+        <div class="closing-copy">
+          <p class="eyebrow"><span data-i18n="home.closingOver">Start a conversation</span></p>
+          <h2 id="home-closing-heading"><span data-i18n="home.closingHeading">Let's build a science story or brand campaign together.</span></h2>
+          <p class="closing-bridge"><span data-i18n="home.closingCopy">I spent five years on the production line, and today I bring that discipline to science filmmaking.</span></p>
+          <a class="inline-about-link" href="/about"><span data-i18n="home.closingAbout">Read my full story</span> <span aria-hidden="true">↗</span></a>
+          <div class="actions closing-actions">
+            <a class="button primary" href="/media-kit"><span data-i18n="home.kit">Brand Media Kit</span></a>
+            <button class="button" type="button" id="home-closing-chat"><span data-i18n="home.closingChat">Ask AI Concierge</span></button>
+            <a class="button" href="/curious-earth"><span data-i18n="nav.studio">Curious Earth</span></a>
+          </div>
+          <a class="mono closing-email" href="mailto:collabs@dogukanhakan.com">collabs@dogukanhakan.com</a>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
