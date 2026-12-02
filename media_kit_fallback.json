@@ -1,29 +1,29 @@
 {
   "schema_version": "3.0",
   "pipeline_version": "3.1",
-  "generated_at": "2026-12-01",
+  "generated_at": "2026-12-02",
   "channels_active": [
     "weltgeistdogukan",
     "destellodogukan",
     "iamdogukanhakan"
   ],
   "summary": {
-    "tarih": "2026-12-01",
-    "active_ig_followers": 90873,
+    "tarih": "2026-12-02",
+    "active_ig_followers": 90971,
     "tiktok_es_followers": 9500,
     "youtube_en_followers": 4920,
-    "combined_followers": 107603,
-    "views_30d": 2488095,
-    "interactions_30d": 176020,
-    "youtube_en_total_views": 2493860,
+    "combined_followers": 107731,
+    "views_30d": 2396726,
+    "interactions_30d": 171448,
+    "youtube_en_total_views": 2494833,
     "network_monthly_peak": 30000000,
     "de_monthly_peak": 13000000,
-    "multi_platform_footprint": 14656493
+    "multi_platform_footprint": 14488709
   },
   "studio_ecosystem": {
     "curious_earth_documentaries": 24,
     "curious_earth_dubbing_languages": 10,
-    "short_form_videos": 283,
+    "short_form_videos": 284,
     "instagram_posts": 182,
     "active_ai_systems": 6,
     "active_ai_workflows": 20,
@@ -31,58 +31,58 @@
   },
   "instagram": {
     "weltgeistdogukan": {
-      "takipci": 41071,
+      "takipci": 41140,
       "erisim_30g": null,
-      "icerik_goruntulenme_30g": 1565551,
-      "begeni_30g": 43720,
-      "yorum_30g": 656,
-      "paylasim_30g": 36637,
-      "kaydetme_30g": 10861,
-      "profil_ziyaret_30g": 6218,
-      "etkilesimli_hesap_30g": 64549
+      "icerik_goruntulenme_30g": 1496188,
+      "begeni_30g": 42465,
+      "yorum_30g": 639,
+      "paylasim_30g": 35470,
+      "kaydetme_30g": 10551,
+      "profil_ziyaret_30g": 6093,
+      "etkilesimli_hesap_30g": 63308
     },
     "destellodogukan": {
-      "takipci": 28254,
+      "takipci": 28288,
       "erisim_30g": null,
-      "icerik_goruntulenme_30g": 122768,
-      "begeni_30g": 5718,
-      "yorum_30g": 75,
-      "paylasim_30g": 910,
-      "kaydetme_30g": 289,
-      "profil_ziyaret_30g": 268,
-      "etkilesimli_hesap_30g": 6223
+      "icerik_goruntulenme_30g": 119396,
+      "begeni_30g": 5321,
+      "yorum_30g": 73,
+      "paylasim_30g": 753,
+      "kaydetme_30g": 282,
+      "profil_ziyaret_30g": 253,
+      "etkilesimli_hesap_30g": 5769
     },
     "iamdogukanhakan": {
-      "takipci": 21548,
+      "takipci": 21543,
       "erisim_30g": null,
-      "icerik_goruntulenme_30g": 799776,
-      "begeni_30g": 45534,
-      "yorum_30g": 408,
-      "paylasim_30g": 21384,
-      "kaydetme_30g": 9828,
-      "profil_ziyaret_30g": 1577,
-      "etkilesimli_hesap_30g": 62641
+      "icerik_goruntulenme_30g": 781142,
+      "begeni_30g": 44802,
+      "yorum_30g": 398,
+      "paylasim_30g": 21156,
+      "kaydetme_30g": 9538,
+      "profil_ziyaret_30g": 1514,
+      "etkilesimli_hesap_30g": 61664
     }
   },
   "threads": {
     "weltgeistdogukan": {
-      "takipci": 225,
-      "goruntulenme_7g": 180,
-      "begeni_7g": 16,
-      "yanit_7g": 2,
-      "repost_7g": 1
+      "takipci": 226,
+      "goruntulenme_7g": 155,
+      "begeni_7g": 11,
+      "yanit_7g": 1,
+      "repost_7g": 0
     },
     "destellodogukan": {
       "takipci": 459,
-      "goruntulenme_7g": 308,
-      "begeni_7g": 16,
+      "goruntulenme_7g": 250,
+      "begeni_7g": 12,
       "yanit_7g": 0,
-      "repost_7g": 2
+      "repost_7g": 1
     },
     "iamdogukanhakan": {
       "takipci": 175,
-      "goruntulenme_7g": 461,
-      "begeni_7g": 9,
+      "goruntulenme_7g": 440,
+      "begeni_7g": 7,
       "yanit_7g": 0,
       "repost_7g": 0
     }
@@ -107,17 +107,11 @@
       "handle": "@iamdogukanhakan",
       "url": "https://www.youtube.com/@iamdogukanhakan",
       "subscribers": 4920,
-      "total_views": 2493860,
-      "videos": 343,
+      "total_views": 2494833,
+      "videos": 344,
       "views_30d": 39685,
       "subs_gained_30d": 80,
       "daily_30d": [
-        {
-          "date": "2026-10-31",
-          "views": 2451348,
-          "subscribers": 4832,
-          "subscribers_estimated": true
-        },
         {
           "date": "2026-11-04",
           "views": 2452125,
@@ -187,6 +181,12 @@
         {
           "date": "2026-12-01",
           "views": 2493860,
+          "subscribers": 4920,
+          "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-02",
+          "views": 2494833,
           "subscribers": 4920,
           "subscribers_estimated": false
         }
@@ -275,14 +275,20 @@
           "views": 2493860,
           "subscribers": 4920,
           "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-02",
+          "views": 2494833,
+          "subscribers": 4920,
+          "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-12-01T07:00:41Z",
+      "fetched_at": "2026-12-02T07:00:35Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-12-01T07:00:41Z",
+        "fetched_at": "2026-12-02T07:00:35Z",
         "items": [
           {
             "id": "YdaxLSqvDjg",
@@ -292,8 +298,8 @@
             "published_at": "2026-05-02T11:58:40Z",
             "duration_sec": 86,
             "format": "shorts",
-            "view_count": 1808855,
-            "like_count": 23882
+            "view_count": 1808857,
+            "like_count": 23881
           },
           {
             "id": "xK49-ve5KjM",
@@ -303,7 +309,7 @@
             "published_at": "2026-08-28T10:18:31Z",
             "duration_sec": 64,
             "format": "shorts",
-            "view_count": 193922,
+            "view_count": 193926,
             "like_count": 2765
           },
           {
@@ -347,7 +353,7 @@
             "published_at": "2026-04-20T07:03:51Z",
             "duration_sec": 50,
             "format": "shorts",
-            "view_count": 12697,
+            "view_count": 12698,
             "like_count": 324
           },
           {
@@ -377,7 +383,7 @@
       "top_documentaries": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_longform_public",
-        "fetched_at": "2026-11-30T07:43:54Z",
+        "fetched_at": "2026-12-01T07:00:41Z",
         "items": []
       }
     },
@@ -385,8 +391,8 @@
       "channel_id": "UC6oC2g8vQV_uzZFxqHzwrdA",
       "handle": "@curious_earth1",
       "url": "https://www.youtube.com/@curious_earth1",
-      "subscribers": 2310,
-      "total_views": 2274538,
+      "subscribers": 2340,
+      "total_views": 2197150,
       "videos": 24,
       "views_30d": 1995427,
       "subs_gained_30d": 1971,
@@ -467,6 +473,12 @@
           "date": "2026-12-01",
           "views": 2274538,
           "subscribers": 2310,
+          "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-02",
+          "views": 2197150,
+          "subscribers": 2340,
           "subscribers_estimated": false
         }
       ],
@@ -554,14 +566,20 @@
           "views": 2274538,
           "subscribers": 2310,
           "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-02",
+          "views": 2197150,
+          "subscribers": 2340,
+          "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-12-01T07:00:49Z",
+      "fetched_at": "2026-12-02T07:00:44Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-12-01T07:00:49Z",
+        "fetched_at": "2026-12-02T07:00:44Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -571,8 +589,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1502804,
-            "like_count": 3773
+            "view_count": 1516093,
+            "like_count": 3803
           },
           {
             "id": "HKKlXUHMMWc",
@@ -582,8 +600,8 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 589595,
-            "like_count": 3280
+            "view_count": 611259,
+            "like_count": 3368
           },
           {
             "id": "_DS1kw3ZvB4",
@@ -593,7 +611,7 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 35573,
+            "view_count": 35644,
             "like_count": 112
           },
           {
@@ -604,18 +622,18 @@
             "published_at": "2026-09-24T15:59:12Z",
             "duration_sec": 906,
             "format": "longform",
-            "view_count": 7945,
+            "view_count": 7956,
             "like_count": 27
           },
           {
             "id": "sqf4iB5gvNw",
-            "title": "Why Removing a Skyscraper Crane Is Harder Than Building It?",
+            "title": "You Can't Just Build It: The Brutal Reality of Removing Tower Cranes",
             "url": "https://www.youtube.com/watch?v=sqf4iB5gvNw",
             "thumbnail_url": "https://i.ytimg.com/vi/sqf4iB5gvNw/maxresdefault.jpg",
             "published_at": "2026-11-15T05:17:51Z",
             "duration_sec": 820,
             "format": "longform",
-            "view_count": 5994,
+            "view_count": 6033,
             "like_count": 27
           },
           {
@@ -626,19 +644,8 @@
             "published_at": "2026-10-01T08:34:04Z",
             "duration_sec": 824,
             "format": "longform",
-            "view_count": 3702,
+            "view_count": 3708,
             "like_count": 33
-          },
-          {
-            "id": "mcBQcsEpJY8",
-            "title": "The World's Deepest Hole: What We Found at the Kola Superdeep Borehole",
-            "url": "https://www.youtube.com/watch?v=mcBQcsEpJY8",
-            "thumbnail_url": "https://i.ytimg.com/vi/mcBQcsEpJY8/maxresdefault.jpg",
-            "published_at": "2026-10-19T01:08:51Z",
-            "duration_sec": 696,
-            "format": "longform",
-            "view_count": 3479,
-            "like_count": 6
           },
           {
             "id": "TaGdZGmUwWs",
@@ -648,8 +655,19 @@
             "published_at": "2026-11-18T17:00:04Z",
             "duration_sec": 855,
             "format": "longform",
-            "view_count": 3445,
+            "view_count": 3503,
             "like_count": 47
+          },
+          {
+            "id": "mcBQcsEpJY8",
+            "title": "The World's Deepest Hole: What We Found at the Kola Superdeep Borehole",
+            "url": "https://www.youtube.com/watch?v=mcBQcsEpJY8",
+            "thumbnail_url": "https://i.ytimg.com/vi/mcBQcsEpJY8/maxresdefault.jpg",
+            "published_at": "2026-10-19T01:08:51Z",
+            "duration_sec": 696,
+            "format": "longform",
+            "view_count": 3485,
+            "like_count": 6
           },
           {
             "id": "KrBP_JBZK4g",
@@ -659,7 +677,7 @@
             "published_at": "2026-10-04T19:30:27Z",
             "duration_sec": 921,
             "format": "longform",
-            "view_count": 1748,
+            "view_count": 1754,
             "like_count": 8
           }
         ]
@@ -667,7 +685,7 @@
       "top_documentaries": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_longform_public",
-        "fetched_at": "2026-12-01T07:00:49Z",
+        "fetched_at": "2026-12-02T07:00:44Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -677,8 +695,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1502804,
-            "like_count": 3773
+            "view_count": 1516093,
+            "like_count": 3803
           },
           {
             "id": "HKKlXUHMMWc",
@@ -688,8 +706,8 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 589595,
-            "like_count": 3280
+            "view_count": 611259,
+            "like_count": 3368
           },
           {
             "id": "_DS1kw3ZvB4",
@@ -699,7 +717,7 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 35573,
+            "view_count": 35644,
             "like_count": 112
           },
           {
@@ -710,18 +728,18 @@
             "published_at": "2026-09-24T15:59:12Z",
             "duration_sec": 906,
             "format": "longform",
-            "view_count": 7945,
+            "view_count": 7956,
             "like_count": 27
           },
           {
             "id": "sqf4iB5gvNw",
-            "title": "Why Removing a Skyscraper Crane Is Harder Than Building It?",
+            "title": "You Can't Just Build It: The Brutal Reality of Removing Tower Cranes",
             "url": "https://www.youtube.com/watch?v=sqf4iB5gvNw",
             "thumbnail_url": "https://i.ytimg.com/vi/sqf4iB5gvNw/maxresdefault.jpg",
             "published_at": "2026-11-15T05:17:51Z",
             "duration_sec": 820,
             "format": "longform",
-            "view_count": 5994,
+            "view_count": 6033,
             "like_count": 27
           },
           {
@@ -732,19 +750,8 @@
             "published_at": "2026-10-01T08:34:04Z",
             "duration_sec": 824,
             "format": "longform",
-            "view_count": 3702,
+            "view_count": 3708,
             "like_count": 33
-          },
-          {
-            "id": "mcBQcsEpJY8",
-            "title": "The World's Deepest Hole: What We Found at the Kola Superdeep Borehole",
-            "url": "https://www.youtube.com/watch?v=mcBQcsEpJY8",
-            "thumbnail_url": "https://i.ytimg.com/vi/mcBQcsEpJY8/maxresdefault.jpg",
-            "published_at": "2026-10-19T01:08:51Z",
-            "duration_sec": 696,
-            "format": "longform",
-            "view_count": 3479,
-            "like_count": 6
           },
           {
             "id": "TaGdZGmUwWs",
@@ -754,8 +761,19 @@
             "published_at": "2026-11-18T17:00:04Z",
             "duration_sec": 855,
             "format": "longform",
-            "view_count": 3445,
+            "view_count": 3503,
             "like_count": 47
+          },
+          {
+            "id": "mcBQcsEpJY8",
+            "title": "The World's Deepest Hole: What We Found at the Kola Superdeep Borehole",
+            "url": "https://www.youtube.com/watch?v=mcBQcsEpJY8",
+            "thumbnail_url": "https://i.ytimg.com/vi/mcBQcsEpJY8/maxresdefault.jpg",
+            "published_at": "2026-10-19T01:08:51Z",
+            "duration_sec": 696,
+            "format": "longform",
+            "view_count": 3485,
+            "like_count": 6
           },
           {
             "id": "KrBP_JBZK4g",
@@ -765,7 +783,7 @@
             "published_at": "2026-10-04T19:30:27Z",
             "duration_sec": 921,
             "format": "longform",
-            "view_count": 1748,
+            "view_count": 1754,
             "like_count": 8
           }
         ],
@@ -775,7 +793,7 @@
   },
   "instagram_top_posts": {
     "source": "icerik_top_posts",
-    "fetched_at": "2026-12-01T07:00:51Z",
+    "fetched_at": "2026-12-02T07:00:46Z",
     "ranking": "curated_plus_live_metrics",
     "items": [
       {
@@ -1079,10 +1097,10 @@
           "tr": "He saved 20 wild elephants from being shot."
         },
         "view_count": 204121,
-        "like_count": 32161,
+        "like_count": 32163,
         "comment_count": 1706,
         "metric_badge": "204.1K+ Views",
-        "secondary_metric": "32,161 Likes | 1,706 Comments",
+        "secondary_metric": "32,163 Likes | 1,706 Comments",
         "published_at": "2026-05-14",
         "poster": "/assets/covers/DYUMt0AQLU-.webp"
       },
@@ -1233,10 +1251,10 @@
           "tr": "Kizilgerdan: Gozdeki Kuantum Pusula"
         },
         "view_count": 60900,
-        "like_count": 8894,
-        "comment_count": 138,
+        "like_count": 9025,
+        "comment_count": 140,
         "metric_badge": "60.9K+ Views",
-        "secondary_metric": "8,894 Likes | 138 Comments",
+        "secondary_metric": "9,025 Likes | 140 Comments",
         "published_at": "2026-11-08",
         "poster": "/assets/covers/DffMC1hD1NR.webp"
       },
@@ -1255,7 +1273,7 @@
           "tr": "Portia Orumcegi: 8 mm Taktik Dehasi"
         },
         "view_count": null,
-        "like_count": 6081,
+        "like_count": 6089,
         "comment_count": 52,
         "metric_badge": "6.1K Likes",
         "secondary_metric": "52 Comments | DE Feed",
@@ -1277,10 +1295,10 @@
           "tr": "Kakapo: Ucamayan 4 Kiloluk Papagan"
         },
         "view_count": null,
-        "like_count": 5228,
-        "comment_count": 73,
+        "like_count": 5250,
+        "comment_count": 74,
         "metric_badge": "5.2K Likes",
-        "secondary_metric": "73 Comments | EN Feed",
+        "secondary_metric": "74 Comments | EN Feed",
         "published_at": "2026-10-26",
         "poster": "/assets/covers/De8p0L4E0F7.webp"
       },
@@ -1299,7 +1317,7 @@
           "tr": "Ucan Arac Teknolojisi: CGI Degil Gercek"
         },
         "view_count": null,
-        "like_count": 4352,
+        "like_count": 4351,
         "comment_count": 108,
         "metric_badge": "4.4K Likes",
         "secondary_metric": "108 Comments | ES Feed",
@@ -1321,10 +1339,10 @@
           "tr": "Kaplan Bocegi: Insan Olceginde 770 km/sa"
         },
         "view_count": 7177,
-        "like_count": 582,
+        "like_count": 588,
         "comment_count": 3,
         "metric_badge": "7.2K+ Views",
-        "secondary_metric": "582 Likes | 3 Comments",
+        "secondary_metric": "588 Likes | 3 Comments",
         "published_at": "2026-11-12",
         "poster": "/assets/covers/Dfogh2uj-Kh.webp"
       },
@@ -1400,7 +1418,7 @@
     "handle": "@eastblood_tr",
     "profile_url": "https://x.com/eastblood_tr",
     "source": "manual_feed_pending",
-    "fetched_at": "2026-12-01T07:03:48Z",
+    "fetched_at": "2026-12-02T07:02:47Z",
     "schema_hint": {
       "file": "tweets.json",
       "item_fields": [
