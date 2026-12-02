@@ -14,6 +14,8 @@ const turnLimit = 6;
 const dailyLimit = 12;
 const bodyLimit = 24_576;
 const dayMs = 86_400_000;
+const freeModelCatalog = "https://openrouter.ai/api/v1/models?sort=top-weekly&input_modalities=text&output_modalities=text";
+const freeModelCacheSeconds = 600;
 const pending = new Map();
 const isolateDailyCounts = new Map();
 const restrictedReply = new RegExp("\\b(?:KPS" + "S|EXI" + "T|veri" + "fied|mavi\\s+t[ıi]k)\\b|dogukanhakann" + "@gmail\\.com", "i");
@@ -154,6 +156,32 @@ async function context(env, url) {
   });
 }
 
+function isZeroPrice(value) {
+  return value === 0 || (typeof value === "string" && /^0+(?:\.0+)?$/.test(value));
+}
+
+async function getFreeModels() {
+  const response = await fetch(freeModelCatalog, {
+    redirect: "manual",
+    signal: AbortSignal.timeout(3_000),
+    cf: { cacheEverything: true, cacheTtlByStatus: { "200": freeModelCacheSeconds, "201-599": -1 } }
+  });
+  if (!response.ok) throw new Error("model_catalog_unavailable");
+  const { data } = await response.json();
+  if (!Array.isArray(data)) throw new Error("invalid_model_catalog");
+  const candidates = data.filter(({ id, pricing, supported_parameters: parameters }) =>
+    typeof id === "string" && id.endsWith(":free") &&
+    pricing && isZeroPrice(pricing.prompt) && isZeroPrice(pricing.completion) &&
+    Object.values(pricing).every(isZeroPrice) &&
+    Array.isArray(parameters) && parameters.includes("max_tokens"));
+  return [...new Set(candidates.map(({ id }) => id))].slice(0, 3);
+}
+
+function chatUnavailable(reason) {
+  console.warn("Concierge unavailable", reason);
+  return fail("assistant_offline", 503);
+}
+
 async function chat(request, env, url) {
   if (request.method !== "POST") return fail("method_not_allowed", 405, {}, { Allow: "POST" });
   const origin = request.headers.get("Origin");
@@ -162,7 +190,7 @@ async function chat(request, env, url) {
     return fail("unsupported_content_type", 415);
   }
   const apiKey = env.OPENROUTER_API_KEY?.trim();
-  if (!apiKey) return fail("assistant_offline", 503, { stage: "missing_key" });
+  if (!apiKey) return chatUnavailable("missing_key");
 
   let input;
   try {
@@ -198,7 +226,12 @@ async function chat(request, env, url) {
   if (!allowedToday) return fail("rate_limited", 429, { limitReached: true });
 
   try {
-    const grounded = await context(env, url);
+    const [grounded, models] = await Promise.all([
+      context(env, url),
+      getFreeModels().catch(() => null)
+    ]);
+    if (!models) return chatUnavailable("catalog_unavailable");
+    if (!models.length) return chatUnavailable("no_free_models");
     const prompt = [
       "You are Doğukan Hakan's studio concierge. Reply only in " + languages[lang][0] + ". Visitor page: " + page + ".",
       "Curious Earth is a human-directed, research-first science documentary studio led by Doğukan Hakan, combining primary source research, original scripting, visual storytelling, multi-layer editing and multilingual dubbing. Emphasize editorial craft, storytelling and brand partnerships rather than internal automation tooling.",
@@ -212,7 +245,8 @@ async function chat(request, env, url) {
     ].join("\n");
     const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
-      signal: AbortSignal.timeout(18_000),
+      signal: AbortSignal.timeout(15_000),
+      redirect: "manual",
       headers: {
         "Content-Type": "application/json",
         Authorization: "Bearer " + apiKey,
@@ -220,17 +254,23 @@ async function chat(request, env, url) {
         "X-Title": "Dogukan Hakan Concierge"
       },
       body: JSON.stringify({
-        model: "deepseek/deepseek-chat",
+        models,
+        provider: { max_price: { prompt: 0, completion: 0, request: 0 } },
         max_tokens: 340,
         temperature: 0.6,
+        reasoning: { enabled: false },
         messages: [{ role: "system", content: prompt }, ...messages]
       })
     });
-    if (!response.ok) return fail("assistant_offline", 503, { stage: "upstream_" + response.status });
-    const answer = (await response.json())?.choices?.[0]?.message?.content;
+    if (!response.ok) return chatUnavailable("upstream_" + response.status);
+    const result = await response.json();
+    if (!models.includes(result?.model) || !isZeroPrice(result.usage?.cost)) {
+      return chatUnavailable("unexpected_model_or_cost");
+    }
+    const answer = result.choices?.[0]?.message?.content;
     const reply = typeof answer === "string" ? answer.replace(/\s*\u2014\s*/g, " - ").trim() : "";
-    if (restrictedReply.test(reply)) return fail("assistant_offline", 503, { stage: "restricted_reply" });
-    if (!reply) return fail("assistant_offline", 503, { stage: "empty_reply" });
+    if (!reply || restrictedReply.test(reply)) return chatUnavailable("unusable_reply");
+    console.info("Concierge reply", { model: result.model, cost: 0 });
     const turnCookie = await makeTurnCookie(apiKey, date, userCount, url.protocol === "https:");
     return json(
       { ok: true, reply, remaining: Math.max(0, turnLimit - userCount), limitReached: userCount >= turnLimit, handoffEmail: email },
@@ -238,7 +278,7 @@ async function chat(request, env, url) {
       { "Set-Cookie": turnCookie }
     );
   } catch {
-    return fail("assistant_offline", 503, { stage: "runtime_err" });
+    return chatUnavailable("runtime_error");
   }
 }
 

@@ -374,7 +374,7 @@ summary { cursor: pointer; font-weight: 600; }
 .concierge-head h2 { font-size: 1.32rem; }
 .concierge-head .icon-button { flex: none; }
 .concierge-log { min-height: 64px; overflow: auto; overscroll-behavior: contain; padding: .2rem; }
-.chat-message { width: fit-content; max-width: 94%; padding: .45rem .65rem; border-radius: 7px; background: var(--surface-2); font-size: .86rem; white-space: pre-wrap; }
+.chat-message { width: fit-content; max-width: 94%; padding: .45rem .65rem; border-radius: 7px; background: var(--surface-2); font-size: .86rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .chat-user { margin-inline-start: auto; background: var(--ember-soft); }
 .concierge-prompts { margin: 0; }
 .concierge-status { margin: 0; }

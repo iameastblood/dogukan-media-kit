@@ -236,6 +236,7 @@ direct.addEventListener("click", () => {
 
 async function sendIntent(intent) {
   if (!intent || busy || form.hidden) return;
+  const source = document.activeElement;
   if (handoff === "offline" && lastIntent && lastIntent !== intent && !unsentDrafts.includes(lastIntent)) {
     unsentDrafts = [...unsentDrafts.slice(-4), lastIntent];
   }
@@ -269,7 +270,10 @@ async function sendIntent(intent) {
     busy = false;
     save();
     render();
-    if (!panel.hidden && handoff) (handoff === "offline" ? retry : mailto).focus({ preventScroll: true });
+    if (!panel.hidden && (document.activeElement === source || document.activeElement === document.body)) {
+      const target = handoff === "offline" ? retry : handoff ? mailto : input;
+      target.focus({ preventScroll: true });
+    }
   }
 }
 
