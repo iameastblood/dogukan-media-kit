@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-11-30T07:18:04Z",
+  "updated_at": "2026-12-03T07:10:24Z",
   "handle": "@eastblood_tr",
   "profile_url": "https://x.com/eastblood_tr",
   "items": [
     {
-      "id": "2127282695793238174",
-      "date": "2026-11-30",
-      "text": "Gemini 4 Carbon ya da Argon'u API'den kullanıyorsan bu gece son gün.\n\nYarından itibaren 1M token girdi 2 yerine 4, çıktı 10 yerine 20 dolar. Düşünme token'ları da çıktıya yazılıyor.\n\nDolarla ödeyen bizim için zam iki kat acıtır. Ağır işi Carbon'a, rutini ucuz modele verme vakti.",
-      "url": "https://x.com/eastblood_tr/status/2127282695793238174",
+      "id": "2128382751556481079",
+      "date": "2026-12-03",
+      "text": "Eski kod yükü mühendisten ajana kayıyor. Devin AWS Transform içinde çalışıyor; onay mühendiste, üretim yolu ajanda. Bence kırılma burada. https://press.aboutamazon.com/aws/2026/12/cognition-launches-devin-in-aws-transform-to-help-enterprises-modernize-more-software-at-scale",
+      "url": "https://x.com/eastblood_tr/status/2128382751556481079",
       "image": "/assets/tweets/tweet-1.webp"
     },
     {
-      "id": "2127135545293717775",
-      "date": "2026-11-29",
-      "text": "Mamografi beş yıllık riski de söyleyebilir. TRI5 ek çekim istemiyor. İngiltere verisinde en riskli grup, kanserlerin çoğunu önceden işaretledi. https://www.prnewswire.com/news-releases/screenpoint-expands-breast-ai-ecosystem-with-tri5-risk-assessment-and-mammocloud-302952114.html",
-      "url": "https://x.com/eastblood_tr/status/2127135545293717775",
+      "id": "2128369844852523017",
+      "date": "2026-12-03",
+      "text": "Amazon, Apple, Google, Microsoft, OpenAI dahil 8 dev tek metne imza attı: şifrelemeyi hemen kuantuma dayanıklı standarda taşıyın. Sebep, AI laboratuvarlarının ABD'ye bildirdiği keşifler. Bankacılık, e-Devlet, kripto cüzdanı hepsi bu şifrelere yaslanıyor. 2030'u beklemek lüks.",
+      "url": "https://x.com/eastblood_tr/status/2128369844852523017",
       "image": "/assets/tweets/tweet-2.webp"
     },
     {
-      "id": "2127070916328701974",
-      "date": "2026-11-29",
-      "text": "Anthropic yine sessiz sessiz bir şey pişiriyor 👀\n\nAdı bile konmamış \"Opus Next\", 3B sahne kurma testinde OpenAI'ın en iyi modellerini açık ara geçmiş. Ekran görüntüsü doğrulanmadı ama fark hata payıyla açıklanacak gibi değil.\n\nBence Opus 5.6 kapıda.",
-      "url": "https://x.com/eastblood_tr/status/2127070916328701974",
+      "id": "2128212343733604538",
+      "date": "2026-12-02",
+      "text": "Yalnızca daha iyi prompt, ajanı güvenli kılmaya yetmez. AWS'nin önizlemeye açtığı Greenlight, onaylı kuralları ajanın dışında eylemden önce denetleyip ihlali engellemeyi hedefliyor. Benim için kritik soru: istisna ve bağlam değişimini nasıl ele alıyor?",
+      "url": "https://x.com/eastblood_tr/status/2128212343733604538",
       "image": "/assets/tweets/tweet-3.webp"
     }
   ]
