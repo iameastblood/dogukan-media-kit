@@ -721,3 +721,59 @@ export function growthChart(selector, points) {
     spanGaps: false
   }], { column: t("ui.date") });
 }
+
+// Secret 3-tap DH brand logo shortcut -> DogukanOS Beyin (hidden from public navigation)
+(() => {
+  const brand = document.querySelector(".brand");
+  if (brand) {
+    let taps = 0;
+    let timer = null;
+    brand.addEventListener("click", (e) => {
+      e.preventDefault();
+      taps += 1;
+      clearTimeout(timer);
+      if (taps >= 3) {
+        taps = 0;
+        window.location.href = "https://beyin.dogukanhakan.com";
+        return;
+      }
+      timer = setTimeout(() => {
+        taps = 0;
+        if (location.pathname !== "/") window.location.href = brand.getAttribute("href") || "/";
+      }, 420);
+    });
+  }
+
+  // Cookie-free, adblocker-proof first-party site analytics beacon
+  const PING_URL = "https://beyin.dogukanhakan.com/public/site-ping";
+  const sendPing = (payload) => {
+    try {
+      if (localStorage.getItem("dh_no_track") === "1") return;
+      const body = JSON.stringify({
+        page: location.pathname || "/",
+        lang: root.lang || "en",
+        ref: document.referrer || "",
+        ...payload,
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(PING_URL, new Blob([body], { type: "text/plain" }));
+      } else {
+        fetch(PING_URL, { method: "POST", body, keepalive: true, mode: "no-cors" }).catch(() => {});
+      }
+    } catch {}
+  };
+
+  sendPing({ event: "pageview" });
+
+  document.addEventListener("click", (e) => {
+    const a = e.target?.closest?.("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    if (!href || href.startsWith("#") || href.includes("beyin.dogukanhakan.com")) return;
+    const label = (a.textContent || "").trim().slice(0, 40);
+    const target = href.startsWith("http")
+      ? href.replace(/^https?:\/\/(www\.)?/, "").slice(0, 90)
+      : `${href}${label ? " (" + label + ")" : ""}`;
+    sendPing({ event: "click", target });
+  }, { passive: true });
+})();
