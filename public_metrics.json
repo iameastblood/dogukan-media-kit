@@ -1,24 +1,24 @@
 {
   "schema_version": "3.0",
   "pipeline_version": "3.1",
-  "generated_at": "2026-12-04",
+  "generated_at": "2026-12-05",
   "channels_active": [
     "weltgeistdogukan",
     "destellodogukan",
     "iamdogukanhakan"
   ],
   "summary": {
-    "tarih": "2026-12-04",
-    "active_ig_followers": 91172,
+    "tarih": "2026-12-05",
+    "active_ig_followers": 91230,
     "tiktok_es_followers": 9500,
     "youtube_en_followers": 4930,
-    "combined_followers": 108022,
-    "views_30d": 2194063,
-    "interactions_30d": 160140,
-    "youtube_en_total_views": 2498359,
+    "combined_followers": 108100,
+    "views_30d": 2154772,
+    "interactions_30d": 157780,
+    "youtube_en_total_views": 2501422,
     "network_monthly_peak": 30000000,
     "de_monthly_peak": 13000000,
-    "multi_platform_footprint": 14361149
+    "multi_platform_footprint": 14361041
   },
   "studio_ecosystem": {
     "curious_earth_documentaries": 24,
@@ -31,57 +31,57 @@
   },
   "instagram": {
     "weltgeistdogukan": {
-      "takipci": 41303,
+      "takipci": 41343,
       "erisim_30g": null,
-      "icerik_goruntulenme_30g": 1303207,
-      "begeni_30g": 36620,
-      "yorum_30g": 576,
-      "paylasim_30g": 31692,
-      "kaydetme_30g": 9231,
-      "profil_ziyaret_30g": 5554,
-      "etkilesimli_hesap_30g": 54983
+      "icerik_goruntulenme_30g": 1270969,
+      "begeni_30g": 35836,
+      "yorum_30g": 585,
+      "paylasim_30g": 30602,
+      "kaydetme_30g": 9050,
+      "profil_ziyaret_30g": 5469,
+      "etkilesimli_hesap_30g": 54037
     },
     "destellodogukan": {
-      "takipci": 28305,
+      "takipci": 28312,
       "erisim_30g": null,
-      "icerik_goruntulenme_30g": 124920,
-      "begeni_30g": 5787,
-      "yorum_30g": 76,
-      "paylasim_30g": 729,
-      "kaydetme_30g": 327,
-      "profil_ziyaret_30g": 260,
-      "etkilesimli_hesap_30g": 6177
+      "icerik_goruntulenme_30g": 122985,
+      "begeni_30g": 5776,
+      "yorum_30g": 78,
+      "paylasim_30g": 715,
+      "kaydetme_30g": 324,
+      "profil_ziyaret_30g": 257,
+      "etkilesimli_hesap_30g": 6144
     },
     "iamdogukanhakan": {
-      "takipci": 21564,
+      "takipci": 21575,
       "erisim_30g": null,
-      "icerik_goruntulenme_30g": 765936,
-      "begeni_30g": 44149,
+      "icerik_goruntulenme_30g": 760818,
+      "begeni_30g": 44014,
       "yorum_30g": 384,
-      "paylasim_30g": 21308,
-      "kaydetme_30g": 9261,
-      "profil_ziyaret_30g": 1432,
-      "etkilesimli_hesap_30g": 60346
+      "paylasim_30g": 21239,
+      "kaydetme_30g": 9177,
+      "profil_ziyaret_30g": 1414,
+      "etkilesimli_hesap_30g": 59827
     }
   },
   "threads": {
     "weltgeistdogukan": {
       "takipci": 227,
-      "goruntulenme_7g": 111,
-      "begeni_7g": 10,
+      "goruntulenme_7g": 120,
+      "begeni_7g": 13,
       "yanit_7g": 3,
       "repost_7g": 0
     },
     "destellodogukan": {
-      "takipci": 461,
-      "goruntulenme_7g": 147,
+      "takipci": 460,
+      "goruntulenme_7g": 157,
       "begeni_7g": 12,
       "yanit_7g": 0,
       "repost_7g": 1
     },
     "iamdogukanhakan": {
       "takipci": 180,
-      "goruntulenme_7g": 180,
+      "goruntulenme_7g": 183,
       "begeni_7g": 6,
       "yanit_7g": 0,
       "repost_7g": 0
@@ -107,7 +107,7 @@
       "handle": "@iamdogukanhakan",
       "url": "https://www.youtube.com/@iamdogukanhakan",
       "subscribers": 4930,
-      "total_views": 2498359,
+      "total_views": 2501422,
       "videos": 347,
       "views_30d": 39685,
       "subs_gained_30d": 80,
@@ -199,6 +199,12 @@
         {
           "date": "2026-12-04",
           "views": 2498359,
+          "subscribers": 4930,
+          "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-05",
+          "views": 2501422,
           "subscribers": 4930,
           "subscribers_estimated": false
         }
@@ -305,14 +311,20 @@
           "views": 2498359,
           "subscribers": 4930,
           "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-05",
+          "views": 2501422,
+          "subscribers": 4930,
+          "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-12-04T07:00:18Z",
+      "fetched_at": "2026-12-05T07:00:16Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-12-04T07:00:18Z",
+        "fetched_at": "2026-12-05T07:00:16Z",
         "items": [
           {
             "id": "YdaxLSqvDjg",
@@ -322,8 +334,8 @@
             "published_at": "2026-05-02T11:58:40Z",
             "duration_sec": 86,
             "format": "shorts",
-            "view_count": 1808863,
-            "like_count": 23868
+            "view_count": 1808872,
+            "like_count": 23863
           },
           {
             "id": "xK49-ve5KjM",
@@ -333,8 +345,8 @@
             "published_at": "2026-08-28T10:18:31Z",
             "duration_sec": 64,
             "format": "shorts",
-            "view_count": 193928,
-            "like_count": 2765
+            "view_count": 193932,
+            "like_count": 2764
           },
           {
             "id": "gEMjC0GF8Yg",
@@ -407,7 +419,7 @@
       "top_documentaries": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_longform_public",
-        "fetched_at": "2026-12-03T07:00:24Z",
+        "fetched_at": "2026-12-04T07:00:18Z",
         "items": []
       }
     },
@@ -415,8 +427,8 @@
       "channel_id": "UC6oC2g8vQV_uzZFxqHzwrdA",
       "handle": "@curious_earth1",
       "url": "https://www.youtube.com/@curious_earth1",
-      "subscribers": 2420,
-      "total_views": 2268727,
+      "subscribers": 2440,
+      "total_views": 2304847,
       "videos": 24,
       "views_30d": 1995427,
       "subs_gained_30d": 1971,
@@ -509,6 +521,12 @@
           "date": "2026-12-04",
           "views": 2268727,
           "subscribers": 2420,
+          "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-05",
+          "views": 2304847,
+          "subscribers": 2440,
           "subscribers_estimated": false
         }
       ],
@@ -614,14 +632,20 @@
           "views": 2268727,
           "subscribers": 2420,
           "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-05",
+          "views": 2304847,
+          "subscribers": 2440,
+          "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-12-04T07:00:29Z",
+      "fetched_at": "2026-12-05T07:00:25Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-12-04T07:00:29Z",
+        "fetched_at": "2026-12-05T07:00:25Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -631,8 +655,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1536516,
-            "like_count": 3867
+            "view_count": 1545230,
+            "like_count": 3883
           },
           {
             "id": "HKKlXUHMMWc",
@@ -642,8 +666,8 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 662646,
-            "like_count": 3569
+            "view_count": 686691,
+            "like_count": 3647
           },
           {
             "id": "_DS1kw3ZvB4",
@@ -653,7 +677,7 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 35693,
+            "view_count": 35703,
             "like_count": 112
           },
           {
@@ -686,7 +710,7 @@
             "published_at": "2026-10-01T08:34:04Z",
             "duration_sec": 824,
             "format": "longform",
-            "view_count": 3714,
+            "view_count": 3716,
             "like_count": 33
           },
           {
@@ -697,7 +721,7 @@
             "published_at": "2026-11-18T17:00:04Z",
             "duration_sec": 855,
             "format": "longform",
-            "view_count": 3528,
+            "view_count": 3529,
             "like_count": 47
           },
           {
@@ -727,7 +751,7 @@
       "top_documentaries": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_longform_public",
-        "fetched_at": "2026-12-04T07:00:29Z",
+        "fetched_at": "2026-12-05T07:00:25Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -737,8 +761,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1536516,
-            "like_count": 3867
+            "view_count": 1545230,
+            "like_count": 3883
           },
           {
             "id": "HKKlXUHMMWc",
@@ -748,8 +772,8 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 662646,
-            "like_count": 3569
+            "view_count": 686691,
+            "like_count": 3647
           },
           {
             "id": "_DS1kw3ZvB4",
@@ -759,7 +783,7 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 35693,
+            "view_count": 35703,
             "like_count": 112
           },
           {
@@ -792,7 +816,7 @@
             "published_at": "2026-10-01T08:34:04Z",
             "duration_sec": 824,
             "format": "longform",
-            "view_count": 3714,
+            "view_count": 3716,
             "like_count": 33
           },
           {
@@ -803,7 +827,7 @@
             "published_at": "2026-11-18T17:00:04Z",
             "duration_sec": 855,
             "format": "longform",
-            "view_count": 3528,
+            "view_count": 3529,
             "like_count": 47
           },
           {
@@ -835,7 +859,7 @@
   },
   "instagram_top_posts": {
     "source": "icerik_top_posts",
-    "fetched_at": "2026-12-04T07:00:32Z",
+    "fetched_at": "2026-12-05T07:00:27Z",
     "ranking": "curated_plus_live_metrics",
     "items": [
       {
@@ -876,9 +900,9 @@
         },
         "view_count": 2256769,
         "like_count": 8605,
-        "comment_count": 232,
+        "comment_count": 231,
         "metric_badge": "2.26M+ Views",
-        "secondary_metric": "8,605 Likes | 232 Comments",
+        "secondary_metric": "8,605 Likes | 231 Comments",
         "published_at": "2026-05-12",
         "poster": "/assets/covers/DYPXyWhoDPM.webp"
       },
@@ -1007,10 +1031,10 @@
           "tr": "Er stirbt nicht. Er löst sich in ihrem Körper auf und wird für immer ein Teil von ihr. 🌊"
         },
         "view_count": 702110,
-        "like_count": 12553,
+        "like_count": 12552,
         "comment_count": 287,
         "metric_badge": "702.1K+ Views",
-        "secondary_metric": "12,553 Likes | 287 Comments",
+        "secondary_metric": "12,552 Likes | 287 Comments",
         "published_at": "2026-05-25",
         "poster": "/assets/covers/DYwj_bqoPV8.webp"
       },
@@ -1073,10 +1097,10 @@
           "tr": "She didn't learn to struggle. She learned to perform it. 🐼"
         },
         "view_count": 465014,
-        "like_count": 33405,
+        "like_count": 33406,
         "comment_count": 445,
         "metric_badge": "465.0K+ Views",
-        "secondary_metric": "33,405 Likes | 445 Comments",
+        "secondary_metric": "33,406 Likes | 445 Comments",
         "published_at": "2026-04-24",
         "poster": "/assets/covers/DXgB3U3DyG7.webp"
       },
@@ -1293,10 +1317,10 @@
           "tr": "Kizilgerdan: Gozdeki Kuantum Pusula"
         },
         "view_count": 60900,
-        "like_count": 9455,
+        "like_count": 9627,
         "comment_count": 148,
         "metric_badge": "60.9K+ Views",
-        "secondary_metric": "9,455 Likes | 148 Comments",
+        "secondary_metric": "9,627 Likes | 148 Comments",
         "published_at": "2026-11-08",
         "poster": "/assets/covers/DffMC1hD1NR.webp"
       },
@@ -1315,7 +1339,7 @@
           "tr": "Portia Orumcegi: 8 mm Taktik Dehasi"
         },
         "view_count": null,
-        "like_count": 6113,
+        "like_count": 6115,
         "comment_count": 52,
         "metric_badge": "6.1K Likes",
         "secondary_metric": "52 Comments | DE Feed",
@@ -1337,11 +1361,11 @@
           "tr": "Kakapo: Ucamayan 4 Kiloluk Papagan"
         },
         "view_count": null,
-        "like_count": 1130,
-        "comment_count": 17,
-        "metric_badge": "1.1K Likes",
-        "secondary_metric": "17 Comments | EN Feed",
-        "published_at": null,
+        "like_count": 5355,
+        "comment_count": 75,
+        "metric_badge": "5.4K Likes",
+        "secondary_metric": "75 Comments | EN Feed",
+        "published_at": "2026-10-26",
         "poster": "/assets/covers/De8p0L4E0F7.webp"
       },
       {
@@ -1381,10 +1405,10 @@
           "tr": "Kaplan Bocegi: Insan Olceginde 770 km/sa"
         },
         "view_count": 7177,
-        "like_count": 603,
+        "like_count": 612,
         "comment_count": 3,
         "metric_badge": "7.2K+ Views",
-        "secondary_metric": "603 Likes | 3 Comments",
+        "secondary_metric": "612 Likes | 3 Comments",
         "published_at": "2026-11-12",
         "poster": "/assets/covers/Dfogh2uj-Kh.webp"
       },
@@ -1407,7 +1431,7 @@
         "comment_count": 3,
         "metric_badge": "8.2K+ Views",
         "secondary_metric": "190 Likes | 3 Comments",
-        "published_at": null,
+        "published_at": "2026-11-12",
         "poster": "/assets/covers/Dfof-MMD5PX.webp"
       },
       {
@@ -1426,10 +1450,10 @@
         },
         "view_count": 4160,
         "like_count": 213,
-        "comment_count": 2,
+        "comment_count": 3,
         "metric_badge": "4.2K+ Views",
-        "secondary_metric": "213 Likes | 2 Comments",
-        "published_at": null,
+        "secondary_metric": "213 Likes | 3 Comments",
+        "published_at": "2026-11-19",
         "poster": "/assets/covers/Df6mtU4k1V2.webp"
       },
       {
@@ -1460,7 +1484,7 @@
     "handle": "@eastblood_tr",
     "profile_url": "https://x.com/eastblood_tr",
     "source": "manual_feed_pending",
-    "fetched_at": "2026-12-04T07:02:36Z",
+    "fetched_at": "2026-12-05T07:02:47Z",
     "schema_hint": {
       "file": "tweets.json",
       "item_fields": [
