@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-12-03T07:10:24Z",
+  "updated_at": "2026-12-07T07:19:46Z",
   "handle": "@eastblood_tr",
   "profile_url": "https://x.com/eastblood_tr",
   "items": [
     {
-      "id": "2128382751556481079",
-      "date": "2026-12-03",
-      "text": "Eski kod yükü mühendisten ajana kayıyor. Devin AWS Transform içinde çalışıyor; onay mühendiste, üretim yolu ajanda. Bence kırılma burada. https://press.aboutamazon.com/aws/2026/12/cognition-launches-devin-in-aws-transform-to-help-enterprises-modernize-more-software-at-scale",
-      "url": "https://x.com/eastblood_tr/status/2128382751556481079",
+      "id": "2129826015287410741",
+      "date": "2026-12-07",
+      "text": "LG Energy Solution siber saldırı sonrası dünyadaki tüm fabrikalarında üretimi durdurdu.\n\nPazar sabahı fark edilen saldırının ardından şirket ağını kendisi kapattı, açılış tarihi belli değil.\n\nSaldırı artık veri çalmıyor, üretimi durduruyor.",
+      "url": "https://x.com/eastblood_tr/status/2129826015287410741",
       "image": "/assets/tweets/tweet-1.webp"
     },
     {
-      "id": "2128369844852523017",
-      "date": "2026-12-03",
-      "text": "Amazon, Apple, Google, Microsoft, OpenAI dahil 8 dev tek metne imza attı: şifrelemeyi hemen kuantuma dayanıklı standarda taşıyın. Sebep, AI laboratuvarlarının ABD'ye bildirdiği keşifler. Bankacılık, e-Devlet, kripto cüzdanı hepsi bu şifrelere yaslanıyor. 2030'u beklemek lüks.",
-      "url": "https://x.com/eastblood_tr/status/2128369844852523017",
+      "id": "2129819740902244640",
+      "date": "2026-12-07",
+      "text": "Yapay zekâ internet şifrelemesinde zayıflık buldu. İlk kimin öğreneceğine NSA karar vermek istiyor.\n\nGoogle, OpenAI ve Anthropic kriptografi araştırmasını dondurdu. Taslakta güvenlik izni ve bulguları önce NSA'ya gösterme şartı var.\n\nTürk bankaları da aynı şifrelemeyi kullanıyor. https://twitter.com/1538525334781370368/status/2129694722918900210",
+      "url": "https://x.com/eastblood_tr/status/2129819740902244640",
       "image": "/assets/tweets/tweet-2.webp"
     },
     {
-      "id": "2128212343733604538",
-      "date": "2026-12-02",
-      "text": "Yalnızca daha iyi prompt, ajanı güvenli kılmaya yetmez. AWS'nin önizlemeye açtığı Greenlight, onaylı kuralları ajanın dışında eylemden önce denetleyip ihlali engellemeyi hedefliyor. Benim için kritik soru: istisna ve bağlam değişimini nasıl ele alıyor?",
-      "url": "https://x.com/eastblood_tr/status/2128212343733604538",
+      "id": "2129671744977797473",
+      "date": "2026-12-06",
+      "text": "DeepMind matematiği sessizce GitHub'a taşıdı. Formal Papers'ta 27.939 makale Lean 4 ile makinece denetlenebilir halde. İspatlar çekirdekten geçiyor ama DeepMind hata beklediğini söylüyor: tanım yanlışsa ispat doğru kalır, makaleyi anlatmayabilir.",
+      "url": "https://x.com/eastblood_tr/status/2129671744977797473",
       "image": "/assets/tweets/tweet-3.webp"
     }
   ]
