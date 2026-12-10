@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-12-07T07:19:46Z",
+  "updated_at": "2026-12-10T07:10:18Z",
   "handle": "@eastblood_tr",
   "profile_url": "https://x.com/eastblood_tr",
   "items": [
     {
-      "id": "2129826015287410741",
-      "date": "2026-12-07",
-      "text": "LG Energy Solution siber saldırı sonrası dünyadaki tüm fabrikalarında üretimi durdurdu.\n\nPazar sabahı fark edilen saldırının ardından şirket ağını kendisi kapattı, açılış tarihi belli değil.\n\nSaldırı artık veri çalmıyor, üretimi durduruyor.",
-      "url": "https://x.com/eastblood_tr/status/2129826015287410741",
+      "id": "2130914055330148832",
+      "date": "2026-12-10",
+      "text": "OpenAI ilk kez ölçtü: tipik bir ChatGPT sorusu 0,33 Wh elektrik ve susam tanesi kadar su harcıyor. Ama ortalama sorgu 2,9 Wh. Elektriği üreten santrallerin suyu eklenince medyan 0,91 mL oluyor. Asıl fatura tek soruda değil, ağır işlerde ve şebekede.",
+      "url": "https://x.com/eastblood_tr/status/2130914055330148832",
       "image": "/assets/tweets/tweet-1.webp"
     },
     {
-      "id": "2129819740902244640",
-      "date": "2026-12-07",
-      "text": "Yapay zekâ internet şifrelemesinde zayıflık buldu. İlk kimin öğreneceğine NSA karar vermek istiyor.\n\nGoogle, OpenAI ve Anthropic kriptografi araştırmasını dondurdu. Taslakta güvenlik izni ve bulguları önce NSA'ya gösterme şartı var.\n\nTürk bankaları da aynı şifrelemeyi kullanıyor. https://twitter.com/1538525334781370368/status/2129694722918900210",
-      "url": "https://x.com/eastblood_tr/status/2129819740902244640",
+      "id": "2130812396612501924",
+      "date": "2026-12-10",
+      "text": "Google, Ultra aboneliğini yedi dış kodlama ajanına açtı.\n\nOpenCode, Hermes Agent gibi araçlarda Gemini 4 modelleri. Ayrı bonus kota, mevcut limitler etkilenmiyor. Pilot 9 Ocak'a kadar.\n\nAbonelik artık uygulamanın değil, kullanıcının peşinden gidiyor.\n\nhttps://t.co/ntiI6e9MaP",
+      "url": "https://x.com/eastblood_tr/status/2130812396612501924",
       "image": "/assets/tweets/tweet-2.webp"
     },
     {
-      "id": "2129671744977797473",
-      "date": "2026-12-06",
-      "text": "DeepMind matematiği sessizce GitHub'a taşıdı. Formal Papers'ta 27.939 makale Lean 4 ile makinece denetlenebilir halde. İspatlar çekirdekten geçiyor ama DeepMind hata beklediğini söylüyor: tanım yanlışsa ispat doğru kalır, makaleyi anlatmayabilir.",
-      "url": "https://x.com/eastblood_tr/status/2129671744977797473",
+      "id": "2130758177675186510",
+      "date": "2026-12-09",
+      "text": "Google, Gemini agent for business'ı küresele açtı ve içine rakiplerini aldı: Claude Opus 5.5 bugünden, OpenAI modelleri gelecek hafta önizlemede. Bir de minis var, kendi e-posta hesabı olan ekip ajanları. Model yarışı cephe değiştiriyor, kazanan platformu kuran olacak.",
+      "url": "https://x.com/eastblood_tr/status/2130758177675186510",
       "image": "/assets/tweets/tweet-3.webp"
     }
   ]
