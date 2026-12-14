@@ -46,9 +46,6 @@ PAYMENT_ADDRESSES = (
     "7jFuoa8e8C6bwNnN8LEdeLp3KmveL3iXxcdfAhjqEWjv",
     "0x74ea16e9bfea6c5bde01a66ffe5cff476fd335680cbd12da45e73f43fc52b5f5",
     "0x16c8a9925c2e8ac47e447189a9941a5e5e65e1a83474c7816b32cecdcceb163a",
-    "TR68 0006 4000 0021 1320 7021 83",
-    "TR51 0006 4000 0021 1320 7021 98",
-    "TR62 0006 4000 0012 0003 8725 39",
 )
 FORBIDDEN = {
     "automation wording": re.compile(
@@ -299,7 +296,9 @@ def verify():
     contact = texts.get(SITE / "contact/index.html", "")
     addresses = re.findall(r'<code class="pay-addr-full" dir="ltr">([^<]+)</code>', contact)
     if tuple(addresses) != PAYMENT_ADDRESSES:
-        errors.append("contact/index.html: payment addresses or IBANs differ from the V6 contract")
+        errors.append("contact/index.html: crypto payment addresses differ from the V6 contract")
+    if re.search(r"payment-bank-(?:header|grid)|\bTR\d{2}\s?\d{4}\b", contact):
+        errors.append("contact/index.html: bank/IBAN markup or account number must stay hidden")
 
     known_keys = set().union(*(page.keys for page in markup.values()))
     for path, source in texts.items():
@@ -332,6 +331,7 @@ def verify():
                           ("Tab", "Title", "Question", "Option1", "Option2", "Option3", "Explain"))
     known_keys.update(METRIC_FORMATTERS)
     known_keys.update(f"contact.{kind}" for kind in ("sponsor", "studio", "ai"))
+    known_keys.update(f"contact.{kind}" for kind in ("bankHeading", "bankRecipient", "bankUsd", "bankEur", "bankTry"))
     for category in ("science", "engineering", "nature", "ancient", "climate"):
         known_keys.add(f"suggest.hint.{category}")
     for season in ("halloween", "blackfriday", "newyear"):
