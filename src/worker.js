@@ -7,7 +7,7 @@ const languages = {
   es: ["Spanish", "Puedes continuar la conversación con Doğukan en " + email + "."],
   tr: ["Turkish", "Sohbete " + email + " adresinden Doğukan ile devam edebilirsin."]
 };
-const pages = new Set(["home", "media-kit", "curious-earth", "about", "contact"]);
+const pages = new Set(["home", "media-kit", "curious-earth", "about", "contact", "community"]);
 const german = new Set(["DE", "AT", "CH", "LI"]);
 const spanish = new Set("ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR".split(" "));
 const turnLimit = 6;
@@ -409,8 +409,311 @@ async function suggestDoc(request, env, url) {
   });
 }
 
+async function getVoterHash(request, env) {
+  const ip = request.headers.get("CF-Connecting-IP") || "local";
+  const ua = (request.headers.get("User-Agent") || "").slice(0, 120);
+  const salt = env.OPENROUTER_API_KEY?.trim() || "dh-local-dev-salt";
+  return sha256("dh-community-v1:" + salt + ":" + ip + ":" + ua);
+}
+
+const blockedUrlPattern = /https?:\/\/|www\.|<script|<\/?[a-z][\s\S]*?>|\b[a-z0-9-]{2,}\.(?:com|net|org|ru|xyz|io|gg|me|tk|top|info|biz)\b/i;
+const repeatSpamPattern = /(.)\1{9,}/;
+
+function isCleanCommunityText(value) {
+  if (!value) return true;
+  if (blockedUrlPattern.test(value)) return false;
+  if (repeatSpamPattern.test(value)) return false;
+  return true;
+}
+
+function checkSameOriginJson(request, url) {
+  const origin = request.headers.get("Origin");
+  if (origin !== url.origin || request.headers.get("Sec-Fetch-Site") === "cross-site") {
+    return fail("invalid_origin", 403);
+  }
+  if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
+    return fail("unsupported_content_type", 415);
+  }
+  return null;
+}
+
+async function buildPollPayload(db, voterHash, langFilter = "all") {
+  const filter = langFilter === "all" || Object.hasOwn(languages, langFilter) ? langFilter : "all";
+  const optRes = await db.prepare("SELECT id, pillar, emoji, sort_order, base_votes FROM poll_options ORDER BY sort_order ASC").all();
+  const optionsRows = optRes?.results || [];
+
+  const countsQuery = filter === "all"
+    ? db.prepare("SELECT option_id, COUNT(*) AS cnt FROM poll_votes GROUP BY option_id")
+    : db.prepare("SELECT option_id, COUNT(*) AS cnt FROM poll_votes WHERE lang = ? GROUP BY option_id").bind(filter);
+  const countsRes = await countsQuery.all();
+  const voteMap = new Map((countsRes?.results || []).map((r) => [r.option_id, Number(r.cnt) || 0]));
+
+  const voterQuery = filter === "all"
+    ? db.prepare("SELECT COUNT(DISTINCT voter_hash) AS voters FROM poll_votes")
+    : db.prepare("SELECT COUNT(DISTINCT voter_hash) AS voters FROM poll_votes WHERE lang = ?").bind(filter);
+  const voterRow = await voterQuery.first();
+  const dbVoters = Number(voterRow?.voters) || 0;
+
+  const myRes = await db.prepare("SELECT option_id FROM poll_votes WHERE voter_hash = ?").bind(voterHash).all();
+  const myVotes = (myRes?.results || []).map((r) => r.option_id);
+
+  const includeBase = filter === "all" || filter === "en";
+  const mapped = optionsRows.map((row) => {
+    const base = includeBase ? Number(row.base_votes) || 0 : 0;
+    const votes = base + (voteMap.get(row.id) || 0);
+    return {
+      id: row.id,
+      pillar: Number(row.pillar),
+      emoji: row.emoji,
+      sortOrder: Number(row.sort_order),
+      votes
+    };
+  });
+
+  const totalVotes = mapped.reduce((sum, item) => sum + item.votes, 0);
+  const totalVoters = dbVoters;
+  const options = mapped
+    .map((item) => ({
+      id: item.id,
+      pillar: item.pillar,
+      emoji: item.emoji,
+      sortOrder: item.sortOrder,
+      votes: item.votes,
+      percent: totalVotes > 0 ? Math.round((item.votes / totalVotes) * 100) : 0
+    }))
+    .sort((a, b) => b.votes - a.votes || a.sortOrder - b.sortOrder);
+
+  return { ok: true, langFilter: filter, totalVotes, totalVoters, options, myVotes };
+}
+
+async function communityPollGet(request, env, url) {
+  if (request.method !== "GET") return fail("method_not_allowed", 405, {}, { Allow: "GET" });
+  const db = env.COMMUNITY_DB;
+  if (!db) return fail("community_unavailable", 503);
+  try {
+    const voterHash = await getVoterHash(request, env);
+    const langFilter = (url.searchParams.get("lang") || "all").toLowerCase();
+    const payload = await buildPollPayload(db, voterHash, langFilter);
+    return json(payload);
+  } catch {
+    return fail("community_unavailable", 503);
+  }
+}
+
+async function communityVotePost(request, env, url) {
+  if (request.method !== "POST") return fail("method_not_allowed", 405, {}, { Allow: "POST" });
+  const originErr = checkSameOriginJson(request, url);
+  if (originErr) return originErr;
+  const db = env.COMMUNITY_DB;
+  if (!db) return fail("community_unavailable", 503);
+  if (!await useDailyRequest(request, url, new Date(), "community_vote", 20)) return fail("rate_limited", 429);
+
+  let input;
+  try {
+    input = await readBody(request, 4096);
+  } catch (error) {
+    return error instanceof RangeError ? fail("payload_too_large", 413) : fail("invalid_json", 400);
+  }
+  const rawIds = Array.isArray(input?.optionIds) ? input.optionIds : [];
+  const optionIds = [...new Set(rawIds.filter((v) => typeof v === "string").map((v) => v.trim()))];
+  if (optionIds.length < 1 || optionIds.length > 3) return fail("invalid_vote_count", 400);
+
+  const voteLang = Object.hasOwn(languages, input?.lang) ? input.lang : "en";
+  const filterLang = (input?.langFilter === "all" || Object.hasOwn(languages, input?.langFilter)) ? input.langFilter : "all";
+
+  try {
+    const validRes = await db.prepare("SELECT id FROM poll_options").all();
+    const validSet = new Set((validRes?.results || []).map((r) => r.id));
+    if (!optionIds.every((id) => validSet.has(id))) return fail("invalid_option", 400);
+
+    const voterHash = await getVoterHash(request, env);
+    const nowIso = new Date().toISOString();
+    const statements = [
+      db.prepare("DELETE FROM poll_votes WHERE voter_hash = ?").bind(voterHash),
+      ...optionIds.map((optId) =>
+        db.prepare("INSERT INTO poll_votes (option_id, voter_hash, lang, created_at) VALUES (?, ?, ?, ?)")
+          .bind(optId, voterHash, voteLang, nowIso)
+      )
+    ];
+    await db.batch(statements);
+    const payload = await buildPollPayload(db, voterHash, filterLang);
+    return json({ ...payload, voted: true });
+  } catch {
+    return fail("community_unavailable", 503);
+  }
+}
+
+async function notifyNewSuggestion(item, env) {
+  const token = env.TELEGRAM_CE_TOKEN?.trim();
+  const chatId = env.TELEGRAM_CE_CHAT_ID?.trim();
+  if (!token || !chatId) return;
+  const lines = [
+    "<b>dogukanhakan.com/community · Yeni Konu Istegi</b>",
+    "",
+    "<b>Baslik:</b> " + escapeHTML(item.title),
+    item.details ? "<b>Detay:</b> " + escapeHTML(item.details) : "",
+    "<b>Dil:</b> " + escapeHTML(item.lang.toUpperCase()) + (item.authorName ? " | <b>Isim:</b> " + escapeHTML(item.authorName) : "")
+  ].filter(Boolean).join("\n");
+  await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+    method: "POST",
+    signal: AbortSignal.timeout(8_000),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, parse_mode: "HTML", disable_web_page_preview: true, text: lines })
+  }).catch(() => {});
+}
+
+async function communitySuggestionsGet(request, env, url) {
+  const db = env.COMMUNITY_DB;
+  if (!db) return fail("community_unavailable", 503);
+  try {
+    const voterHash = await getVoterHash(request, env);
+    const rawLang = (url.searchParams.get("lang") || "all").toLowerCase();
+    const langFilter = rawLang === "all" || Object.hasOwn(languages, rawLang) ? rawLang : "all";
+    const sort = url.searchParams.get("sort") === "new" ? "new" : "top";
+    const orderSql = sort === "new" ? "s.id DESC" : "s.upvotes DESC, s.id DESC";
+    const sql = langFilter === "all"
+      ? `SELECT s.id, s.title, s.details, s.lang, s.author_name, s.status, s.upvotes, s.created_at,
+         CASE WHEN u.voter_hash IS NOT NULL THEN 1 ELSE 0 END AS upvoted_by_me
+         FROM topic_suggestions s
+         LEFT JOIN suggestion_upvotes u ON u.suggestion_id = s.id AND u.voter_hash = ?
+         WHERE s.status != 'rejected'
+         ORDER BY ${orderSql} LIMIT 50`
+      : `SELECT s.id, s.title, s.details, s.lang, s.author_name, s.status, s.upvotes, s.created_at,
+         CASE WHEN u.voter_hash IS NOT NULL THEN 1 ELSE 0 END AS upvoted_by_me
+         FROM topic_suggestions s
+         LEFT JOIN suggestion_upvotes u ON u.suggestion_id = s.id AND u.voter_hash = ?
+         WHERE s.status != 'rejected' AND s.lang = ?
+         ORDER BY ${orderSql} LIMIT 50`;
+    const stmt = langFilter === "all"
+      ? db.prepare(sql).bind(voterHash)
+      : db.prepare(sql).bind(voterHash, langFilter);
+    const res = await stmt.all();
+    const items = (res?.results || []).map((r) => ({
+      id: Number(r.id),
+      title: r.title,
+      details: r.details || "",
+      lang: r.lang,
+      authorName: r.author_name || "",
+      status: r.status || "open",
+      upvotes: r.upvotes == null ? 0 : Number(r.upvotes),
+      createdAt: r.created_at,
+      upvotedByMe: Boolean(r.upvoted_by_me)
+    }));
+    return json({ ok: true, langFilter, sort, items });
+  } catch {
+    return fail("community_unavailable", 503);
+  }
+}
+
+async function communitySuggestionsPost(request, env, url, ctx) {
+  const originErr = checkSameOriginJson(request, url);
+  if (originErr) return originErr;
+  const db = env.COMMUNITY_DB;
+  if (!db) return fail("community_unavailable", 503);
+
+  let input;
+  try {
+    input = await readBody(request, 4096);
+  } catch (error) {
+    return error instanceof RangeError ? fail("payload_too_large", 413) : fail("invalid_json", 400);
+  }
+  if (!input || typeof input !== "object" || Array.isArray(input)) return fail("invalid_suggestion", 400);
+  if (typeof input.website === "string" && input.website.length) return json({ ok: true, accepted: true });
+
+  const title = ideaField(input, "title", 4, 100);
+  const details = ideaField(input, "details", 0, 320);
+  const authorName = ideaField(input, "name", 0, 40);
+  const lang = Object.hasOwn(languages, input.lang) ? input.lang : "en";
+  if (!title || details === null || authorName === null) return fail("invalid_suggestion", 400);
+  if (!isCleanCommunityText(title) || !isCleanCommunityText(details) || !isCleanCommunityText(authorName)) {
+    return fail("spam_blocked", 400);
+  }
+  if (!await useDailyRequest(request, url, new Date(), "community_suggest", 5)) return fail("rate_limited", 429);
+
+  try {
+    const existing = await db.prepare("SELECT id FROM topic_suggestions WHERE lower(trim(title)) = lower(?) AND status != 'rejected' LIMIT 1")
+      .bind(title).first();
+    if (existing) return fail("duplicate_suggestion", 409, { existingId: Number(existing.id) });
+
+    const voterHash = await getVoterHash(request, env);
+    const nowIso = new Date().toISOString();
+    const insertRes = await db.prepare(
+      "INSERT INTO topic_suggestions (title, details, lang, author_name, status, upvotes, author_hash, created_at) VALUES (?, ?, ?, ?, 'open', 1, ?, ?)"
+    ).bind(title, details, lang, authorName, voterHash, nowIso).run();
+    const newId = Number(insertRes?.meta?.last_row_id);
+    if (!Number.isInteger(newId) || newId <= 0) return fail("community_unavailable", 503);
+
+    await db.prepare("INSERT OR IGNORE INTO suggestion_upvotes (suggestion_id, voter_hash, created_at) VALUES (?, ?, ?)")
+      .bind(newId, voterHash, nowIso).run();
+
+    const item = {
+      id: newId,
+      title,
+      details,
+      lang,
+      authorName,
+      status: "open",
+      upvotes: 1,
+      createdAt: nowIso,
+      upvotedByMe: true
+    };
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(notifyNewSuggestion(item, env));
+    }
+    return json({ ok: true, item }, 201);
+  } catch {
+    return fail("community_unavailable", 503);
+  }
+}
+
+async function communityUpvotePost(request, env, url) {
+  if (request.method !== "POST") return fail("method_not_allowed", 405, {}, { Allow: "POST" });
+  const originErr = checkSameOriginJson(request, url);
+  if (originErr) return originErr;
+  const db = env.COMMUNITY_DB;
+  if (!db) return fail("community_unavailable", 503);
+  if (!await useDailyRequest(request, url, new Date(), "community_upvote", 40)) return fail("rate_limited", 429);
+
+  let input;
+  try {
+    input = await readBody(request, 2048);
+  } catch (error) {
+    return error instanceof RangeError ? fail("payload_too_large", 413) : fail("invalid_json", 400);
+  }
+  const suggestionId = Number(input?.suggestionId);
+  if (!Number.isInteger(suggestionId) || suggestionId <= 0) return fail("invalid_suggestion", 400);
+
+  try {
+    const exists = await db.prepare("SELECT id FROM topic_suggestions WHERE id = ? AND status != 'rejected'")
+      .bind(suggestionId).first();
+    if (!exists) return fail("not_found", 404);
+
+    const voterHash = await getVoterHash(request, env);
+    const already = await db.prepare("SELECT 1 FROM suggestion_upvotes WHERE suggestion_id = ? AND voter_hash = ?")
+      .bind(suggestionId, voterHash).first();
+
+    let upvotedByMe;
+    if (already) {
+      await db.prepare("DELETE FROM suggestion_upvotes WHERE suggestion_id = ? AND voter_hash = ?")
+        .bind(suggestionId, voterHash).run();
+      upvotedByMe = false;
+    } else {
+      await db.prepare("INSERT OR IGNORE INTO suggestion_upvotes (suggestion_id, voter_hash, created_at) VALUES (?, ?, ?)")
+        .bind(suggestionId, voterHash, new Date().toISOString()).run();
+      upvotedByMe = true;
+    }
+    const cntRow = await db.prepare("SELECT COUNT(*) AS cnt FROM suggestion_upvotes WHERE suggestion_id = ?")
+      .bind(suggestionId).first();
+    const upvotes = Math.max(0, Number(cntRow?.cnt) || 0);
+    await db.prepare("UPDATE topic_suggestions SET upvotes = ? WHERE id = ?").bind(upvotes, suggestionId).run();
+    return json({ ok: true, suggestionId, upvotes, upvotedByMe });
+  } catch {
+    return fail("community_unavailable", 503);
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/geo") {
       if (request.method !== "GET") return fail("method_not_allowed", 405, {}, { Allow: "GET" });
@@ -421,6 +724,14 @@ export default {
     if (url.pathname === "/api/chat") return chat(request, env, url);
     if (url.pathname === "/api/youtube-live") return youtubeLive(request, env, url);
     if (url.pathname === "/api/suggest-doc") return suggestDoc(request, env, url);
+    if (url.pathname === "/api/community/poll") return communityPollGet(request, env, url);
+    if (url.pathname === "/api/community/vote") return communityVotePost(request, env, url);
+    if (url.pathname === "/api/community/suggestions") {
+      if (request.method === "GET") return communitySuggestionsGet(request, env, url);
+      if (request.method === "POST") return communitySuggestionsPost(request, env, url, ctx);
+      return fail("method_not_allowed", 405, {}, { Allow: "GET, POST" });
+    }
+    if (url.pathname === "/api/community/suggestions/upvote") return communityUpvotePost(request, env, url);
     return env.ASSETS.fetch(request);
   }
 };

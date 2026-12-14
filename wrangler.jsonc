@@ -10,5 +10,12 @@
     "run_worker_first": [
       "/api/*"
     ]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "COMMUNITY_DB",
+      "database_name": "dogukan-community",
+      "database_id": "364079f6-903a-4f28-bfda-f31b865a1c96"
+    }
+  ]
 }

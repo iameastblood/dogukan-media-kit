@@ -9,9 +9,9 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 LANGUAGES = ("en", "de", "es", "tr")
-MAIN_PAGES = ("index.html", "media-kit/index.html", "curious-earth/index.html", "about/index.html", "contact/index.html")
+MAIN_PAGES = ("index.html", "community/index.html", "media-kit/index.html", "curious-earth/index.html", "about/index.html", "contact/index.html")
 PAGES = (*MAIN_PAGES, "404.html", "project-x/index.html")
-MODULES = ("shared", "home", "media-kit", "curious-earth", "contact", "assistant", "seasonal", "pricing", "about", "kaizen-motion", "project-x")
+MODULES = ("shared", "home", "community", "media-kit", "curious-earth", "contact", "assistant", "seasonal", "pricing", "about", "kaizen-motion", "project-x")
 ICONS = ("favicon.svg", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "og-card.png", "og-mediakit.png", "og-curious.png", "og-about.png")
 OG_IMAGES = {
     "media-kit/index.html": "og-mediakit.png",
@@ -33,6 +33,12 @@ LOGOS = {
     "x", "x-white", "threads", "threads-white", "github", "github-white", "telegram",
 }
 CRYPTO_ICONS = ("btc", "eth", "bnb", "base", "arb", "pol", "avax", "op", "sol", "sui", "apt", "usd", "eur", "try")
+TOPIC_ICONS = (
+    "finance_money", "business_economy", "survival_stories", "natural_disasters",
+    "psychology", "human_body", "medicine_longevity", "micro_world",
+    "history_moments", "ancient_mysteries", "space", "animals_nature",
+    "ai_systems", "mega_engineering",
+)
 GARGANTUA_MODULES = ("kerr", "colour", "shader")
 PAYMENT_ADDRESSES = (
     "0x8E8BD970c518e283b59D8915a5Ce6dA7401D0a73",
@@ -67,6 +73,13 @@ EXPECTED_WRANGLER = {
         "html_handling": "drop-trailing-slash",
         "not_found_handling": "404-page",
     },
+    "d1_databases": [
+        {
+            "binding": "COMMUNITY_DB",
+            "database_name": "dogukan-community",
+            "database_id": "364079f6-903a-4f28-bfda-f31b865a1c96",
+        }
+    ],
 }
 
 
@@ -139,8 +152,9 @@ def verify():
         *(SITE / "assets/logos" / f"{logo}.png" for logo in LOGOS),
         *(SITE / "assets" / name for name in ("dogukan-hero.jpg", "dogukan-portrait.jpg", "curious-earth-logo.png",
                                                    "ai-mascot.png")),
-        *(SITE / "assets" / name for name in ICONS), SITE / "css/kaizen-motion.css", SITE / "css/contact.css",
+        *(SITE / "assets" / name for name in ICONS), SITE / "css/kaizen-motion.css", SITE / "css/contact.css", SITE / "css/community.css",
         *(SITE / "assets/crypto" / f"{name}.png" for name in CRYPTO_ICONS),
+        *(SITE / "assets/topics" / f"{name}.png" for name in TOPIC_ICONS),
         *(SITE / "js/gargantua" / f"{name}.js" for name in GARGANTUA_MODULES),
         SITE / "assets/project-x-sky.webp",
         SITE / "public_metrics.json", SITE / "media_kit_fallback.json", SITE / "assistant_ideas.json", SITE / "tweets_feed.json",
@@ -215,12 +229,12 @@ def verify():
         ) for key in ("aktif_kampanyalar", "yaklasan_belgesel_fikirleri")
     ):
         errors.append("assistant_ideas.json: expected campaign and documentary idea lists")
-    pngs = (*ICONS[1:], *(f"logos/{name}.png" for name in LOGOS), *(f"crypto/{name}.png" for name in CRYPTO_ICONS))
+    pngs = (*ICONS[1:], *(f"logos/{name}.png" for name in LOGOS), *(f"crypto/{name}.png" for name in CRYPTO_ICONS), *(f"topics/{name}.png" for name in TOPIC_ICONS))
     for name in pngs:
         icon = SITE / "assets" / name
         if icon.is_file() and icon.read_bytes()[:8] != bytes.fromhex("89504e470d0a1a0a"):
             errors.append(f"{name}: invalid PNG signature")
-    if not all(f'"{route}"' in texts.get(WORKER, "") for route in ("/api/geo", "/api/chat", "/api/youtube-live", "/api/suggest-doc")):
+    if not all(f'"{route}"' in texts.get(WORKER, "") for route in ("/api/geo", "/api/chat", "/api/youtube-live", "/api/suggest-doc", "/api/community/poll", "/api/community/vote", "/api/community/suggestions", "/api/community/suggestions/upvote")):
         errors.append("src/worker.js: missing required API routes")
 
     shared = texts.get(SITE / "js/shared.js", "")
@@ -307,7 +321,7 @@ def verify():
 
     known_keys.update(
         f"assistant.{page}{kind}{index}"
-        for page in ("home", "media-kit", "curious-earth", "about", "contact")
+        for page in ("home", "community", "media-kit", "curious-earth", "about", "contact")
         for kind in ("Greeting", "Prompt") for index in range(1, 4)
     )
     known_keys.update(f"season.{season}" for season in ("halloween", "blackfriday", "newyear", "day", "days"))
@@ -326,6 +340,19 @@ def verify():
     known_keys.update(("kit.scopeSingle", "kit.scopeTriple", "kit.scopeHybrid",
                        "assistant.questionCopied", "assistant.questionCopyError", "suggest.send", "suggest.sending",
                        "decision.right", "decision.wrong"))
+    known_keys.update(f"community.{k}" for k in (
+        "voteSaved", "voteError", "rateLimited", "reqSaved", "reqDuplicate", "spamBlocked",
+        "reqInvalid", "reqError", "updateVote", "voting", "maxThree", "selectedCount",
+        "noRequests", "statusOpen", "statusQueued", "statusPublished", "anon"
+    ))
+    for opt_id in (
+        "finance_money", "business_economy", "survival_stories", "natural_disasters",
+        "psychology", "human_body", "medicine_longevity", "micro_world",
+        "history_moments", "ancient_mysteries", "space", "animals_nature",
+        "ai_systems", "mega_engineering"
+    ):
+        known_keys.add(f"poll.opt.{opt_id}.label")
+        known_keys.add(f"poll.opt.{opt_id}.desc")
 
     base = payloads.get(SITE / "i18n/en.json", {})
     base = base if isinstance(base, dict) else {}
