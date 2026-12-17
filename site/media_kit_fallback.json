@@ -1,19 +1,19 @@
 {
   "schema_version": "3.0",
   "pipeline_version": "3.1",
-  "generated_at": "2026-12-10",
+  "generated_at": "2026-12-17",
   "channels_active": [
     "weltgeistdogukan",
     "destellodogukan",
     "iamdogukanhakan"
   ],
   "summary": {
-    "tarih": "2026-12-10",
-    "active_ig_followers": 91421,
+    "tarih": "2026-12-17",
+    "active_ig_followers": 91534,
     "tiktok_es_followers": 9500,
     "youtube_en_followers": 5030,
-    "combined_followers": 108601,
-    "views_30d": 1993178,
+    "combined_followers": 108714,
+    "views_30d": 1514791,
     "interactions_30d": 144789,
     "youtube_en_total_views": 2520208,
     "network_monthly_peak": 30000000,
@@ -31,9 +31,9 @@
   },
   "instagram": {
     "weltgeistdogukan": {
-      "takipci": 41511,
+      "takipci": 41621,
       "erisim_30g": null,
-      "icerik_goruntulenme_30g": 1093329,
+      "icerik_goruntulenme_30g": 855094,
       "begeni_30g": 30143,
       "yorum_30g": 510,
       "paylasim_30g": 23707,
@@ -42,9 +42,9 @@
       "etkilesimli_hesap_30g": 44921
     },
     "destellodogukan": {
-      "takipci": 28313,
+      "takipci": 28281,
       "erisim_30g": null,
-      "icerik_goruntulenme_30g": 126443,
+      "icerik_goruntulenme_30g": 106861,
       "begeni_30g": 5837,
       "yorum_30g": 90,
       "paylasim_30g": 751,
@@ -53,9 +53,9 @@
       "etkilesimli_hesap_30g": 6277
     },
     "iamdogukanhakan": {
-      "takipci": 21597,
+      "takipci": 21626,
       "erisim_30g": null,
-      "icerik_goruntulenme_30g": 773406,
+      "icerik_goruntulenme_30g": 552836,
       "begeni_30g": 44866,
       "yorum_30g": 396,
       "paylasim_30g": 21458,
@@ -1778,7 +1778,7 @@
       },
       {
         "id": "channel-factory",
-        "name": "Channel Factory",
+        "name": "Production Pipeline",
         "category": "Production Pipeline",
         "status": "active",
         "visibility": "internal",
@@ -1944,124 +1944,92 @@
   },
   "demographics": {
     "de": {
-      "label": "DACH Tier-1",
-      "dach_total": 95.7,
+      "label": "DACH",
+      "dach_total": 95.3,
       "countries": [
         {
           "code": "DE",
           "name": {
             "en": "Germany",
             "de": "Deutschland",
-            "es": "Alemania"
+            "es": "Alemania",
+            "tr": "Almanya"
           },
-          "pct": 82.3
-        },
-        {
-          "code": "AT",
-          "name": {
-            "en": "Austria",
-            "de": "Osterreich",
-            "es": "Austria"
-          },
-          "pct": 8.0
-        },
-        {
-          "code": "CH",
-          "name": {
-            "en": "Switzerland",
-            "de": "Schweiz",
-            "es": "Suiza"
-          },
-          "pct": 5.4
+          "pct": 80.7
         }
       ],
-      "age_25_plus": 97.0,
-      "age_25_54": 63.9,
-      "gender_female": 63.9,
-      "gender_male": 36.1
+      "core_age": "35-54",
+      "gender_female": 62.1,
+      "gender_male": 37.9
     },
     "en": {
-      "label": "US & Anglo Core",
-      "anglo_total": 65.1,
+      "label": "US & English-speaking",
       "countries": [
         {
           "code": "US",
           "name": {
             "en": "United States",
             "de": "USA",
-            "es": "Estados Unidos"
+            "es": "Estados Unidos",
+            "tr": "ABD"
           },
-          "pct": 51.4
-        },
-        {
-          "code": "GB",
-          "name": {
-            "en": "United Kingdom",
-            "de": "Grossbritannien",
-            "es": "Reino Unido"
-          },
-          "pct": 5.9
-        },
-        {
-          "code": "CA",
-          "name": {
-            "en": "Canada",
-            "de": "Kanada",
-            "es": "Canada"
-          },
-          "pct": 4.1
-        },
-        {
-          "code": "AU",
-          "name": {
-            "en": "Australia",
-            "de": "Australien",
-            "es": "Australia"
-          },
-          "pct": 3.7
+          "pct": 47.9
         }
       ],
-      "age_25_plus": 96.8,
-      "age_25_54": 64.0,
-      "gender_female": 60.7,
-      "gender_male": 39.3
+      "gender_female": 57.5,
+      "gender_male": 42.5
     },
     "es": {
-      "label": "Spain & LATAM Dual Engine",
-      "fyp_organic": 95.0,
-      "regions": [
+      "label": "LATAM & Spain",
+      "countries": [
         {
           "code": "MX",
           "name": {
             "en": "Mexico",
             "de": "Mexiko",
-            "es": "Mexico"
+            "es": "Mexico",
+            "tr": "Meksika"
           },
-          "pct": 16.9,
-          "note": "Primary LATAM hub"
+          "pct": 16.8
         },
         {
-          "code": "LATAM_ES",
+          "code": "VE",
           "name": {
-            "en": "Spain, Argentina, Colombia, Venezuela",
-            "de": "Spanien, Argentinien, Kolumbien, Venezuela",
-            "es": "Espana, Argentina, Colombia, Venezuela"
+            "en": "Venezuela",
+            "de": "Venezuela",
+            "es": "Venezuela",
+            "tr": "Venezuela"
           },
-          "pct": 83.1,
-          "note": "Multi-region Spanish core"
+          "pct": 13.6
+        },
+        {
+          "code": "AR",
+          "name": {
+            "en": "Argentina",
+            "de": "Argentinien",
+            "es": "Argentina",
+            "tr": "Arjantin"
+          },
+          "pct": 13.4
+        },
+        {
+          "code": "ES",
+          "name": {
+            "en": "Spain",
+            "de": "Spanien",
+            "es": "Espana",
+            "tr": "Ispanya"
+          },
+          "pct": 8.1
         }
       ],
-      "age_25_plus": 96.0,
-      "age_25_54": 65.1,
-      "gender_note": {
-        "en": "High-sharing adult curiosity & science audience",
-        "de": "Teilfreudiges erwachsenes Wissenspublikum",
-        "es": "Audiencia adulta curiosa con altisimo indice de compartidos"
-      }
+      "gender_male": 63.4,
+      "gender_female": 36.6
     },
     "network_summary": {
-      "age_25_plus_min": 96.0,
-      "peak_monthly_views": 30000000
+      "snapshot_date": "2026-12-17",
+      "total_followers": 91534,
+      "views_30d": 1514791
     }
   },
   "examples": {

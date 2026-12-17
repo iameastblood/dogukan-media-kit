@@ -300,6 +300,16 @@ def verify():
     if re.search(r"payment-bank-(?:header|grid)|\bTR\d{2}\s?\d{4}\b", contact):
         errors.append("contact/index.html: bank/IBAN markup or account number must stay hidden")
 
+    media_kit_html = texts.get(SITE / "media-kit/index.html", "")
+    for banned_kit in ("30M+", "1.42M", "First-3 Case-Study Pilot", "Peak Monthly Reach", "Top Documentary Views"):
+        if banned_kit in media_kit_html:
+            errors.append(f"media-kit/index.html: removed peak/pilot wording still present ({banned_kit})")
+    for required_static in ("91,534", "1.52M", "41,621", "855,094", "21,626", "552,836", "28,281", "106,861", "€150", "€95", "€250", "€75"):
+        if required_static not in media_kit_html:
+            errors.append(f"media-kit/index.html: missing static HTML figure ({required_static})")
+    if re.search(r">(?:\u22ef|\u2026)<", media_kit_html):
+        errors.append("media-kit/index.html: contains JS-only ellipsis placeholder instead of static text")
+
     known_keys = set().union(*(page.keys for page in markup.values()))
     for path, source in texts.items():
         if path in legacy_files:
@@ -337,7 +347,8 @@ def verify():
     for season in ("halloween", "blackfriday", "newyear"):
         known_keys.add(f"kit.season.{season}")
     known_keys.update(f"suggest.{state}" for state in ("received", "duplicate", "invalid", "limited", "offline"))
-    known_keys.update(("kit.scopeSingle", "kit.scopeTriple", "kit.scopeHybrid",
+    known_keys.update(("kit.scopeDe", "kit.scopeEn", "kit.scopeEs", "kit.scopeTr", "kit.scopeGlobal", "kit.scopeHybrid",
+                       "kit.pkg.de", "kit.pkg.en", "kit.pkg.es", "kit.pkg.tr", "kit.pkg.global", "kit.pkg.hybrid",
                        "assistant.questionCopied", "assistant.questionCopyError", "suggest.send", "suggest.sending",
                        "decision.right", "decision.wrong"))
     known_keys.update(f"community.{k}" for k in (

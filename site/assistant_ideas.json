@@ -1,67 +1,62 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T07:02:39Z",
+  "generated_at": "2026-12-17T20:15:00Z",
   "source": "obsidian_17_fikir_havuzu",
   "contact_email": "collabs@dogukanhakan.com",
   "aktif_kampanyalar": [
     {
-      "id": "pilot-single-channel",
-      "title": "First 3 Brand Pilot Package (Single-Channel)",
-      "price_eur": 120,
-      "anchor_price_eur": 250,
-      "narrow_test_eur": 95,
+      "id": "single-market-fixed",
+      "title": "Single-Market Fixed Rates (DE €150, EN €150, ES €95, TR €95)",
+      "price_eur": 150,
+      "rates_eur": {
+        "de": 150,
+        "en": 150,
+        "es": 95,
+        "tr": 95
+      },
       "currency": "EUR",
       "status": "active",
-      "summary": "1 custom editorial Reel integration in DE, EN, or ES (or EUR 95 for a narrow TikTok/15s creative test), positioned against the EUR 250 standard rate card for our first 3 case-study partners.",
+      "summary": "Flat single-market sponsorship pricing with no inflated anchors: DE (@weltgeistdogukan) €150, EN (@iamdogukanhakan) €150, ES (@destellodogukan) €95, TR (@bendogukanhakan) €95.",
       "deliverables": [
-        "1x dedicated editorial vertical integration (Instagram Reels or TikTok)",
-        "Story amplification with tracked link",
-        "Make-Good guarantee included"
+        "1 approved concept adapted for the selected market",
+        "2 hooks per language",
+        "30-day paid usage rights + Partnership Ads code",
+        "Story with tracked UTM link",
+        "7-day performance report + Make-Good guarantee"
       ],
-      "guarantee": "Make-Good Guarantee: if 30-day views fall below the account's trailing 10-Reel median, a free second integration within 60 days or +30 days Paid Ad Code extension is provided."
+      "guarantee": "Make-Good Guarantee: if 30-day views fall below the trailing 10-Reel median, a complimentary follow-up integration or +30-day paid ad code extension is provided."
     },
     {
-      "id": "pilot-tri-lingual-bundle",
-      "title": "3-Language Global Pilot Bundle + 30-Day Paid Ad Code",
-      "price_eur": 195,
-      "anchor_price_eur": 550,
+      "id": "global-3-language-package",
+      "title": "Global 3-Language Package (€250)",
+      "price_eur": 250,
       "currency": "EUR",
       "status": "active",
-      "summary": "Simultaneous launch across DE (@weltgeistdogukan), EN (@iamdogukanhakan), and ES (@destellodogukan) including 30-day Paid Ad Code (Meta Whitelisting / TikTok Spark Ads), discounted from the EUR 550 standard anchor.",
+      "summary": "1 concept localized across 3 active markets (DE, EN, ES) for a flat €250 fixed rate.",
       "deliverables": [
-        "3 localized vertical integrations (DE + EN + ES)",
-        "Cross-posting on Instagram Reels and TikTok ES",
-        "30-day Paid Ad Code (Whitelisting / Spark Ads) for lower CAC testing"
+        "1 approved concept, 3 localized language versions (DE, EN, ES)",
+        "2 hooks per language (6 hook variations total)",
+        "30-day paid usage rights + Partnership Ads code",
+        "UTM story + 7-day performance report",
+        "Make-Good guarantee included"
       ],
       "guarantee": "Make-Good Guarantee included across all 3 markets."
     },
     {
-      "id": "hybrid-performance-pilot",
-      "title": "Hybrid Performance Integration (SaaS / VPN / eSIM / Apps)",
-      "price_eur": 120,
-      "commission_pct": "15-20%",
+      "id": "hybrid-performance-capped",
+      "title": "Hybrid Package (€75 Base + Bonus/Commission, Cap €250)",
+      "price_eur": 75,
+      "cap_eur": 250,
       "currency": "EUR",
       "status": "active",
-      "summary": "EUR 120 base production fee + 15-20% tracked affiliate code or referral commission. Built for digital products and subscription apps seeking measurable ROAS with capped upfront risk.",
+      "summary": "€75 fixed production base + performance bonus or tracked commission, capped at €250 total. No commission-only deals.",
       "deliverables": [
-        "1x high-retention science storytelling integration",
-        "Tracked promo code and UTM landing link",
-        "Optional 30-day Paid Ad Code add-on"
+        "4K editorial production covered by €75 base",
+        "2 hooks + 30-day usage rights + Partnership Ads code",
+        "Tracked UTM story + promo/referral tracking",
+        "7-day report + Make-Good guarantee"
       ],
-      "guarantee": "Make-Good Guarantee included; base production fee required (no commission-only deals)."
-    },
-    {
-      "id": "seasonal-q1-slot",
-      "title": "Q4 / Q1 Fast-Turnaround Pilot Windows",
-      "price_eur": null,
-      "currency": "EUR",
-      "status": "active",
-      "summary": "Priority 5-7 day turnaround for digital brands booking multi-market Q4/Q1 testing slots or Curious Earth mid-roll pilots before standard rate-card tiers lock in.",
-      "deliverables": [
-        "10-15s visual Spec-Ad hook concept delivered upfront",
-        "Native script adaptation across 3 core languages"
-      ],
-      "guarantee": "Zero cash refund risk via Make-Good performance protection."
+      "guarantee": "Make-Good Guarantee included; €75 production base required (total payout capped at €250)."
     }
   ],
   "yaklasan_belgesel_fikirleri": [

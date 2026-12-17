@@ -1,16 +1,91 @@
-import { $, $$, ready, metrics, t, localized, element, count, number, timestamp, motion, logo, platformName, externalLink, chart, colors, growthChart, liveYoutube, lang, copyText } from "/js/shared.js";
+import { $, $$, ready, metrics, t, localized, element, number, timestamp, motion, logo, platformName, externalLink, chart, colors, growthChart, liveYoutube, lang, copyText } from "/js/shared.js";
 import { getPricing } from "/js/pricing.js";
 
-const markets = [
-  { code: "de", handle: "weltgeistdogukan", peak: "de_monthly_peak" },
-  { code: "en", handle: "iamdogukanhakan", peak: "en_combined_peak", extra: "youtube" },
-  { code: "es", handle: "destellodogukan", peak: "es_combined_peak", extra: "tiktok" },
-  { code: "tr", handle: "bendogukanhakan" }
-];
-const activeMarkets = markets.slice(0, 3);
+const PROOF_SNAPSHOT = {
+  date: "2026-12-17",
+  totalFollowers: 91534,
+  totalViews30d: 1514791,
+  channels: {
+    de: {
+      code: "de",
+      handle: "weltgeistdogukan",
+      url: "https://www.instagram.com/weltgeistdogukan/",
+      followers: 41621,
+      views30d: 855094,
+      rate: 150,
+      demo: {
+        dach_total: 95.3,
+        countries: [{ code: "DE", pct: 80.7 }],
+        gender_female: 62.1,
+        gender_male: 37.9,
+        core_age: "35–54"
+      }
+    },
+    en: {
+      code: "en",
+      handle: "iamdogukanhakan",
+      url: "https://www.instagram.com/iamdogukanhakan/",
+      followers: 21626,
+      views30d: 552836,
+      rate: 150,
+      extra: "youtube",
+      demo: {
+        countries: [{ code: "US", pct: 47.9 }],
+        gender_female: 57.5,
+        gender_male: 42.5
+      }
+    },
+    es: {
+      code: "es",
+      handle: "destellodogukan",
+      url: "https://www.instagram.com/destellodogukan/",
+      followers: 28281,
+      views30d: 106861,
+      rate: 95,
+      extra: "tiktok",
+      demo: {
+        latam_led: true,
+        countries: [
+          { code: "MX", pct: 16.8 },
+          { code: "VE", pct: 13.6 },
+          { code: "AR", pct: 13.4 },
+          { code: "ES", pct: 8.1 }
+        ],
+        gender_male: 63.4,
+        gender_female: 36.6
+      }
+    },
+    tr: {
+      code: "tr",
+      handle: "bendogukanhakan",
+      url: "https://www.instagram.com/bendogukanhakan/",
+      followers: 6,
+      views30d: null,
+      rate: 95
+    }
+  }
+};
+
+const marketOrder = ["de", "en", "es", "tr"];
+const activeMarketOrder = ["de", "en", "es"];
+
 let snapshot;
 let youtube;
 let market = "de";
+
+const euros = (value) => "€" + number(value);
+const percentage = (value) => number(value) + "%";
+
+function proofChannel(code, data) {
+  const base = PROOF_SNAPSHOT.channels[code];
+  const isNewer = Boolean(data?.generated_at && data.generated_at > PROOF_SNAPSHOT.date);
+  const ig = isNewer ? data?.instagram?.[base.handle] : null;
+  return {
+    ...base,
+    followers: Number.isFinite(ig?.takipci) && ig.takipci > 0 ? ig.takipci : base.followers,
+    views30d: Number.isFinite(ig?.icerik_goruntulenme_30g) && ig.icerik_goruntulenme_30g > 0 ? ig.icerik_goruntulenme_30g : base.views30d
+  };
+}
 
 function summaryLine(value, label) {
   if (!Number.isFinite(value)) return null;
@@ -19,36 +94,52 @@ function summaryLine(value, label) {
   return row;
 }
 
-function marketCard(entry, data) {
-  const soon = entry.code === "tr";
-  const card = element("article", "panel market" + (soon ? " market-soon" : ""));
+function marketCard(code, data) {
+  const entry = proofChannel(code, data);
+  const isTr = code === "tr";
+  const card = element("article", "panel market");
   card.dataset.reveal = "";
-  if (!soon) card.dataset.tilt = "";
-  card.append(element("p", "market-code", entry.code.toUpperCase()), element("h3", "", t("market." + entry.code)));
+  card.dataset.tilt = "";
+
+  const head = element("div", "market-head");
+  head.append(element("p", "market-code", code.toUpperCase()), element("span", "market-rate-pill mono", euros(entry.rate)));
+  card.append(head, element("h3", "", t("market." + code)));
+
   const channels = element("div", "market-channels");
   const registered = data?.social?.channels || [];
-  const ig = data?.instagram?.[entry.handle];
   const en = youtube?.channels.iamdogukanhakan || data?.youtube?.iamdogukanhakan;
   const es = data?.tiktok?.destellodogukan;
-  for (const [platform, total] of [["instagram", ig?.takipci], [entry.extra, entry.extra === "youtube" ? en?.subscribers : es?.takipci]]) {
-    if (!platform) continue;
+
+  const platformPairs = [["instagram", entry.followers]];
+  if (entry.extra === "youtube") platformPairs.push(["youtube", en?.subscribers]);
+  if (entry.extra === "tiktok") platformPairs.push(["tiktok", es?.takipci]);
+
+  for (const [platform, total] of platformPairs) {
     const account = registered.find((channel) => channel.platform === platform && channel.handle === "@" + entry.handle);
-    const link = !soon && externalLink(account?.url, "market-channel");
+    const url = account?.url || (platform === "instagram" ? entry.url : null);
+    const link = externalLink(url, "market-channel");
     const row = link || element("div", "market-channel");
     const descriptor = element("span");
-    descriptor.append(element("small", "", platformName(platform) + (Number.isFinite(total) ? " · " + number(total) + " " + t(platform === "youtube" ? "ui.subscribers" : "ui.followers") : "")), element("span", "", "@" + entry.handle));
+    const metricText = Number.isFinite(total) && total > 0 && !(isTr && total < 100)
+      ? " · " + number(total) + " " + t(platform === "youtube" ? "ui.subscribers" : "ui.followers")
+      : "";
+    descriptor.append(
+      element("small", "", platformName(platform) + metricText),
+      element("span", "", "@" + entry.handle)
+    );
     row.append(logo(platform), descriptor);
     channels.append(row);
   }
   card.append(channels);
-  if (soon) {
-    channels.setAttribute("aria-hidden", "true");
-    card.append(element("span", "status", t("ui.soon")), element("p", "muted", t("kit.marketSoon")));
+
+  if (isTr) {
+    card.append(element("p", "muted market-note", t("kit.marketTr")));
   } else {
     const figures = element("div", "market-data");
-    const rows = [summaryLine(ig?.icerik_goruntulenme_30g, "kit.igViews")];
-    if (entry.extra === "tiktok") rows.push(summaryLine(es?.goruntulenme_dalga, "kit.campaign"));
-    if (entry.extra === "youtube") rows.push(summaryLine(en?.total_views, "home.yt"));
+    const rows = [summaryLine(entry.views30d, "kit.igViews")];
+    if (entry.extra === "youtube" && Number.isFinite(en?.total_views)) {
+      rows.push(summaryLine(en.total_views, "home.yt"));
+    }
     figures.append(...rows.filter(Boolean));
     if (figures.childElementCount) card.append(figures);
   }
@@ -58,7 +149,7 @@ function marketCard(entry, data) {
 function decorateReference(item) {
   const link = externalLink(item.url, "panel");
   if (!link) return null;
-  const post = (snapshot.data.instagram_top_posts?.items || []).find((candidate) => candidate.url === item.url);
+  const post = (snapshot?.data?.instagram_top_posts?.items || []).find((candidate) => candidate.url === item.url);
   const fallback = t("post." + post?.shortcode, {}, localized(item.title));
   const title = t("example." + item.id, {}, fallback);
   const copy = t("example.copy." + item.id, {}, localized(item.summary));
@@ -83,40 +174,57 @@ function decorateReference(item) {
 
 function renderReferences() {
   const details = $("#references");
-  if (!details) return;
-  const items = Object.values(snapshot.data?.examples || {}).flat().map(decorateReference).filter(Boolean);
+  if (!details || !snapshot?.data) return;
+  const items = Object.values(snapshot.data.examples || {}).flat().map(decorateReference).filter(Boolean);
   details.hidden = !items.length;
   $(".reference-grid", details)?.replaceChildren(...items);
 }
 
+function renderProofNumbers() {
+  const data = snapshot?.data;
+  const de = proofChannel("de", data);
+  const en = proofChannel("en", data);
+  const es = proofChannel("es", data);
+
+  const setNum = (selector, text) => {
+    const node = $(selector);
+    if (node) node.textContent = text;
+  };
+  const isEn = lang() === "en";
+  setNum("#proof-total-followers", number(PROOF_SNAPSHOT.totalFollowers));
+  setNum("#proof-total-views", isEn ? "1.52M" : "1,52M");
+  setNum("#proof-de-followers", number(de.followers));
+  setNum("#proof-de-views", number(de.views30d));
+  setNum("#proof-en-followers", number(en.followers));
+  setNum("#proof-en-views", number(en.views30d));
+  setNum("#proof-es-followers", number(es.followers));
+  setNum("#proof-es-views", number(es.views30d));
+}
+
 function series(label, data, backgroundColor) {
-  return { label: t(label), data, backgroundColor, borderRadius: 3, maxBarThickness: 40 };
+  return { label: t(label), data, backgroundColor, borderRadius: 3, maxBarThickness: 48 };
 }
 
 function renderReach(data) {
-  const dates = data?.peak_benchmarks;
-  const live = activeMarkets.map((entry) => {
-    const ig = data?.instagram?.[entry.handle]?.icerik_goruntulenme_30g;
-    if (!Number.isFinite(ig)) return null;
-    const yt = entry.extra === "youtube" ? data?.youtube?.iamdogukanhakan?.views_30d : null;
-    return ig + (Number.isFinite(yt) ? yt : 0);
-  });
+  const views = activeMarketOrder.map((code) => proofChannel(code, data).views30d);
   const palette = colors();
-  chart("#reach-chart", "bar", activeMarkets.map(({ code }) => code.toUpperCase()), [
-    series("kit.peak", activeMarkets.map((entry) => dates?.[entry.peak] ?? null), palette.ember),
-    series("kit.current", live, palette.ice)
-  ], { column: t("kit.markets") });
+  chart(
+    "#reach-chart",
+    "bar",
+    activeMarketOrder.map((code) => code.toUpperCase()),
+    [series("kit.current", views, palette.ember)],
+    { column: t("kit.markets") }
+  );
 }
 
-function percentage(value) {
-  return number(value) + "%";
-}
-
-function geographyRows(demo) {
-  const metrics = [["dach_total", "kit.dach"], ["anglo_total", "kit.anglo"], ["fyp_organic", "kit.fyp"]]
-    .flatMap(([field, key]) => Number.isFinite(demo[field]) ? [[t(key), demo[field]]] : []);
-  const places = (demo.countries || demo.regions || []).map((place) => [t("country." + place.code, {}, localized(place.name)), place.pct]);
-  return [...metrics, ...places].flatMap(([label, value]) => {
+function geographyRows(code) {
+  const demo = PROOF_SNAPSHOT.channels[code]?.demo || {};
+  const rows = [];
+  if (Number.isFinite(demo.dach_total)) rows.push([t("kit.dach"), demo.dach_total]);
+  for (const place of demo.countries || []) {
+    rows.push([t("country." + place.code, {}, place.code), place.pct]);
+  }
+  const nodes = rows.flatMap(([label, value]) => {
     if (!Number.isFinite(value)) return [];
     const row = element("div", "metric-row");
     row.append(element("span", "", label), element("strong", "", percentage(value)));
@@ -127,146 +235,177 @@ function geographyRows(demo) {
     track.append(bar);
     return [row, track];
   });
+  if (demo.core_age) {
+    const ageNote = element("p", "caption mono", t("kit.ageCoreLabel") + ": " + demo.core_age);
+    nodes.push(ageNote);
+  }
+  if (demo.latam_led) {
+    nodes.push(element("p", "caption", t("kit.latamNote")));
+  }
+  return nodes;
 }
 
-function renderDemo(data) {
-  const demo = data?.demographics?.[market] || {};
-  const minimum = data?.demographics?.network_summary?.age_25_plus_min;
-  const badge = $("#adult-share");
-  if (badge) {
-    badge.textContent = Number.isFinite(minimum) ? percentage(minimum) + "+" : "";
-    badge.parentElement.hidden = !Number.isFinite(minimum);
+function renderDemo() {
+  const demo = PROOF_SNAPSHOT.channels[market]?.demo || {};
+  $("#geography")?.replaceChildren(...geographyRows(market));
+
+  const fields = [];
+  if (Number.isFinite(demo.gender_female)) fields.push([t("kit.women"), demo.gender_female, "ember"]);
+  if (Number.isFinite(demo.gender_male)) fields.push([t("kit.men"), demo.gender_male, "ice"]);
+  if (Number.isFinite(demo.dach_total)) fields.push([t("kit.dachShort"), demo.dach_total, "mint"]);
+  for (const place of (demo.countries || []).slice(0, 2)) {
+    fields.push([t("country." + place.code, {}, place.code), place.pct, "amber"]);
   }
-  $("#geography")?.replaceChildren(...geographyRows(demo));
-  const fields = [["age_25_plus", "kit.age25"], ["age_25_54", "kit.ageCore"], ["gender_female", "kit.women"], ["gender_male", "kit.men"]]
-    .filter(([field]) => Number.isFinite(demo[field]));
+
   const palette = colors();
-  chart("#demo-chart", "bar", fields.map(([, label]) => t(label)), [{
-    ...series("kit.demographics", fields.map(([field]) => demo[field]), [palette.ember, palette.ember, palette.ice, palette.ice]),
-    maxBarThickness: 44
-  }], { percent: true, column: t("kit.demographics") });
+  chart(
+    "#demo-chart",
+    "bar",
+    fields.map(([label]) => label),
+    [{
+      ...series("kit.demographics", fields.map(([, value]) => value), fields.map(([, , colorKey]) => palette[colorKey] || palette.ember)),
+      maxBarThickness: 44
+    }],
+    { percent: true, column: t("kit.demographics") }
+  );
 }
 
 function renderCharts() {
-  if (!snapshot) return;
-  const { data } = snapshot;
+  const data = snapshot?.data || null;
   renderReach(data);
-  renderDemo(data);
-  growthChart("#yt-chart", data?.youtube?.iamdogukanhakan?.daily_30d);
+  renderDemo();
+  if (data?.youtube?.iamdogukanhakan?.daily_30d) {
+    growthChart("#yt-chart", data.youtube.iamdogukanhakan.daily_30d);
+  }
 }
 
 function render() {
-  if (!snapshot) return;
-  const { data, cached } = snapshot;
-  const baseEn = data?.youtube?.iamdogukanhakan;
-  const liveEn = youtube?.channels.iamdogukanhakan;
-  const baseline = data?.summary?.youtube_en_followers ?? baseEn?.subscribers;
-  const audience = data?.summary?.combined_followers;
-  const delta = liveEn && Number.isFinite(baseline) ? liveEn.subscribers - baseline : 0;
-  count("#network", Number.isFinite(audience) ? audience + delta : undefined, false, Boolean(liveEn));
-  count("#network-peak", data?.peak_benchmarks?.network_monthly_peak, true);
-  const footprint = data?.summary?.multi_platform_footprint;
-  const viewDelta = Object.entries(youtube?.channels || {}).reduce((sum, [handle, fresh]) => {
-    const previous = data?.youtube?.[handle]?.total_views;
-    return Number.isFinite(previous) ? sum + fresh.total_views - previous : sum;
-  }, 0);
-  count("#footprint", Number.isFinite(footprint) ? footprint + viewDelta : undefined, true, Boolean(youtube));
-  timestamp("#data-stamp", data?.generated_at, cached);
+  renderProofNumbers();
+  const data = snapshot?.data || null;
+  const cached = Boolean(snapshot?.cached);
+
   const grid = $("#markets");
-  grid?.replaceChildren(...markets.map((entry) => marketCard(entry, data)));
+  grid?.replaceChildren(...marketOrder.map((code) => marketCard(code, data)));
   if (grid) motion(grid);
-  renderReferences();
-  const yt = liveEn ? { ...baseEn, ...liveEn, fetched_at: youtube.fetched_at } : baseEn;
-  timestamp("#yt-stamp", yt?.fetched_at, cached, Boolean(liveEn));
-  const line = [[yt?.subscribers, "ui.subscribers"], [yt?.total_views, "home.yt"], [yt?.views_30d, "kit.current"]]
-    .filter(([value]) => Number.isFinite(value)).map(([value, label]) => number(value) + " " + t(label));
-  const node = $("#yt-summary");
-  if (node) node.textContent = line.join(" · ");
+
+  if (data) {
+    renderReferences();
+    const baseEn = data.youtube?.iamdogukanhakan;
+    const liveEn = youtube?.channels.iamdogukanhakan;
+    const yt = liveEn ? { ...baseEn, ...liveEn, fetched_at: youtube.fetched_at } : baseEn;
+    timestamp("#yt-stamp", yt?.fetched_at, cached, Boolean(liveEn));
+    const line = [[yt?.subscribers, "ui.subscribers"], [yt?.total_views, "home.yt"], [yt?.views_30d, "kit.current"]]
+      .filter(([value]) => Number.isFinite(value))
+      .map(([value, label]) => number(value) + " " + t(label));
+    const node = $("#yt-summary");
+    if (node && line.length) node.textContent = line.join(" · ");
+  }
   renderCharts();
 }
 
 $("#demo-filters")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-market]");
-  if (!button || !snapshot) return;
+  if (!button) return;
   market = button.dataset.market;
   $$("[data-market]").forEach((entry) => entry.setAttribute("aria-pressed", String(entry === button)));
-  renderDemo(snapshot.data);
+  renderDemo();
 });
 
 const scope = $("#pilot-scope");
 const midroll = $("#pilot-midroll");
 const query = new URLSearchParams(location.search);
-const scopes = { single: "kit.scopeSingle", triple: "kit.scopeTriple", hybrid: "kit.scopeHybrid" };
-const requested = query.get("scope");
-scope.value = Object.hasOwn(scopes, requested) ? requested : query.get("markets") === "3" ? "triple" : "single";
-midroll.checked = query.get("midroll") === "1";
+const scopeKeys = {
+  de: "kit.scopeDe",
+  en: "kit.scopeEn",
+  es: "kit.scopeEs",
+  tr: "kit.scopeTr",
+  global: "kit.scopeGlobal",
+  hybrid: "kit.scopeHybrid"
+};
+const legacyScopeMap = { single: "de", triple: "global" };
+const rawRequested = query.get("scope");
+const normalizedScope = legacyScopeMap[rawRequested] || rawRequested;
+if (scope) {
+  scope.value = Object.hasOwn(scopeKeys, normalizedScope) ? normalizedScope : "global";
+}
+if (midroll) midroll.checked = query.get("midroll") === "1";
 
-const euros = (value) => "€" + number(value);
 function renderPricing() {
-  const pricing = getPricing(new Date(), query.get("season"));
+  const pricing = getPricing();
   for (const card of $$("[data-package]")) {
-    const price = pricing[card.dataset.package];
-    const label = $(".price-season", card);
-    const old = $(".price-old", card);
-    const discount = $(".price-discount", card);
-    old.textContent = euros(price.regular);
-    old.hidden = false;
-    $(".price-number", card).textContent = euros(price.current);
-    discount.textContent = "-" + price.discountPct + "%";
-    label.textContent = pricing.season
-      ? t("kit.season." + pricing.season.id) + (pricing.season.preview ? " · " + t("season.preview") : "") : "";
-    label.hidden = !pricing.season;
-    $(".price-offer", card).hidden = false;
+    const pkg = pricing[card.dataset.package];
+    if (!pkg) continue;
+    const priceNode = $(".price-number, .rate-price", card);
+    if (priceNode) priceNode.textContent = euros(pkg.current);
   }
-  $("#hybrid-commission").textContent = t("kit.commission", { suffix: pricing.hybrid.suffix.trim() });
-  for (const option of scope.options) {
-    const price = pricing[option.value];
-    option.textContent = t(scopes[option.value], { price: euros(price.current) + price.suffix });
+  if (scope) {
+    for (const option of scope.options) {
+      const pkg = pricing[option.value];
+      if (!pkg || !scopeKeys[option.value]) continue;
+      option.textContent = t(scopeKeys[option.value], {
+        price: euros(pkg.current),
+        cap: pkg.cap ? euros(pkg.cap) : ""
+      });
+    }
   }
   renderEstimator();
 }
 
-function pilotBrief() {
-  const parts = [scope.selectedOptions[0].textContent, t("kit.adIncluded")];
-  if (midroll.checked) parts.push(t("kit.midroll"));
+function campaignBrief() {
+  const selectedText = scope?.selectedOptions?.[0]?.textContent || "Global · €250";
+  const parts = [selectedText, t("kit.adIncluded")];
+  if (midroll?.checked) parts.push(t("kit.midroll"));
   return parts.join(" · ");
 }
 
 function renderEstimator() {
   const share = $("#pilot-share-url");
-  share.hidden = true;
-  $("#pilot-copy-status").textContent = "";
-  const brief = pilotBrief();
-  $("#pilot-summary").textContent = brief;
-  $("#pilot-email").href = "mailto:collabs@dogukanhakan.com?subject=" + encodeURIComponent(t("kit.pilotSubject"))
-    + "&body=" + encodeURIComponent(t("kit.pilotPrompt", { brief }));
+  if (share) share.hidden = true;
+  const copyStatus = $("#pilot-copy-status");
+  if (copyStatus) copyStatus.textContent = "";
+  const brief = campaignBrief();
+  const summary = $("#pilot-summary");
+  if (summary) summary.textContent = brief;
+  const emailLink = $("#pilot-email");
+  if (emailLink) {
+    emailLink.href = "mailto:collabs@dogukanhakan.com?subject=" + encodeURIComponent(t("kit.pilotSubject"))
+      + "&body=" + encodeURIComponent(t("kit.pilotPrompt", { brief }));
+  }
 }
-scope.addEventListener("change", renderEstimator);
-midroll.addEventListener("change", renderEstimator);
-$("#pilot-chat").addEventListener("click", () => window.openConcierge(t("kit.pilotPrompt", { brief: pilotBrief() })));
-$("#pilot-copy-link").addEventListener("click", async () => {
+
+scope?.addEventListener("change", renderEstimator);
+midroll?.addEventListener("change", renderEstimator);
+$("#pilot-chat")?.addEventListener("click", () => window.openConcierge(t("kit.pilotPrompt", { brief: campaignBrief() })));
+$("#pilot-copy-link")?.addEventListener("click", async () => {
   const quote = new URL("/media-kit", location.origin);
-  quote.searchParams.set("scope", scope.value);
-  if (midroll.checked) quote.searchParams.set("midroll", "1");
-  if (["halloween", "blackfriday", "newyear"].includes(query.get("season"))) quote.searchParams.set("season", query.get("season"));
+  if (scope) quote.searchParams.set("scope", scope.value);
+  if (midroll?.checked) quote.searchParams.set("midroll", "1");
   quote.searchParams.set("lang", lang());
   quote.hash = "packages";
   const share = $("#pilot-share-url");
   const copied = await copyText(quote.href);
   $("#pilot-copy-status").textContent = t(copied ? "kit.quoteCopied" : "kit.quoteManual");
-  share.hidden = copied;
-  if (!copied) {
-    share.value = quote.href;
-    share.focus({ preventScroll: true });
-    share.select();
+  if (share) {
+    share.hidden = copied;
+    if (!copied) {
+      share.value = quote.href;
+      share.focus({ preventScroll: true });
+      share.select();
+    }
   }
 });
-document.addEventListener("dh:language", renderPricing);
-ready.then(renderPricing);
 
-document.addEventListener("dh:language", render);
+document.addEventListener("dh:language", () => {
+  renderPricing();
+  render();
+});
 document.addEventListener("dh:theme", renderCharts);
 document.addEventListener("dh:charts", renderCharts);
+
+ready.then(() => {
+  renderPricing();
+  render();
+});
 Promise.all([ready, metrics()]).then(([, result]) => {
   snapshot = result;
   render();

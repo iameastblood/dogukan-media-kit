@@ -3,7 +3,18 @@ import { $, ready, metrics, t, element, logo, platformName, externalLink, motion
 const address = "collabs@dogukanhakan.com";
 const form = $("#brief");
 const query = new URLSearchParams(location.search);
-const packageName = new Set(["single", "triple", "hybrid"]).has(query.get("package")) ? query.get("package") : null;
+const packageKeyMap = {
+  de: "kit.pkg.de",
+  en: "kit.pkg.en",
+  es: "kit.pkg.es",
+  tr: "kit.pkg.tr",
+  global: "kit.pkg.global",
+  hybrid: "kit.pkg.hybrid",
+  single: "kit.pkg.de",
+  triple: "kit.pkg.global"
+};
+const rawPackage = query.get("package");
+const packageName = Object.hasOwn(packageKeyMap, rawPackage) ? rawPackage : null;
 let snapshot;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const noHover = matchMedia("(any-hover: none)");
@@ -223,7 +234,7 @@ function compose(event) {
   }
   const type = t("contact." + fields.get("type"));
   const budget = fields.get("budget") || t("contact.discuss");
-  const packageLabel = packageName ? t("kit." + packageName) : "";
+  const packageLabel = packageName ? t(packageKeyMap[packageName]) : "";
   const subject = [type, brand, packageLabel].filter(Boolean).join(" · ").replace(/[\r\n]/g, " ");
   const body = [
     t("contact.brand") + " · " + brand,
@@ -239,7 +250,7 @@ function compose(event) {
 function render() {
   const notice = $("#brief-package");
   if (notice && packageName) {
-    notice.textContent = t("kit.package") + " · " + t("kit." + packageName);
+    notice.textContent = t("kit.package") + " · " + t(packageKeyMap[packageName]);
     notice.hidden = false;
   }
   const grid = $("#channels");
