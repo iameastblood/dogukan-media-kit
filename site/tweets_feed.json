@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-12-17T07:15:45Z",
+  "updated_at": "2026-12-24T07:18:44Z",
   "handle": "@eastblood_tr",
   "profile_url": "https://x.com/eastblood_tr",
   "items": [
     {
-      "id": "2133460948056760601",
-      "date": "2026-12-17",
-      "text": "Tencent Hy Image 3.5'te şeffaf PNG var, ama asıl mesele alfa. Seri üretimde karakter düzeni bozulmuyor çünkü arka plan ayrılabiliyor. Görsel başı $0.032, 10+ dilde deneme maliyeti düşüyor. https://t.co/lXYPSYGZ94",
-      "url": "https://x.com/eastblood_tr/status/2133460948056760601",
+      "id": "2135997722440204510",
+      "date": "2026-12-24",
+      "text": "Ses artık katmanlı. ChatGPT efekti ve müziği üst üste koyuyor, bence oyun hızlanır. https://t.co/anZv7isZZv",
+      "url": "https://x.com/eastblood_tr/status/2135997722440204510",
       "image": "/assets/tweets/tweet-1.webp"
     },
     {
-      "id": "2133449847030046995",
-      "date": "2026-12-17",
-      "text": "Herkes daha büyük bağlam penceresi istiyor ama sorun her zaman pencerenin boyu değil. Eski kararlar, yarım notlar ve güncel bilgi aynı yığına girince model hepsini görüyor, hangisinin hâlâ geçerli olduğunu ise ayıramıyor.",
-      "url": "https://x.com/eastblood_tr/status/2133449847030046995",
+      "id": "2135988364163608865",
+      "date": "2026-12-24",
+      "text": "Bir yıl önce işe yarayan Claude Code alışkanlığı bugün ayak bağı olabilir. Model ve özellikler hızla değişiyor. Asıl beceri eski iş akışını bırakıp yenisini kurabilmek. https://t.co/n2lHoBLXID",
+      "url": "https://x.com/eastblood_tr/status/2135988364163608865",
       "image": "/assets/tweets/tweet-2.webp"
     },
     {
-      "id": "2133443657915154608",
-      "date": "2026-12-17",
-      "text": "Dün Titanium çıktı, bugün Antigravity Insiders sürümünde \"Gemini Helium (Medium)\" görüldü 👀\n\nGoogle element isimlerini sırayla harcıyor. Sondaki \"Medium\" başka boyutların da yolda olduğunu düşündürüyor. Şimdilik sızıntı, ama Antigravity'de çıkması kod tarafını işaret ediyor. https://t.co/l7wPkHC2fZ",
-      "url": "https://x.com/eastblood_tr/status/2133443657915154608",
+      "id": "2135978922911187064",
+      "date": "2026-12-24",
+      "text": "Cloudflare'a aramalar patlamış. 1 Aralık'tan beri yüzde 3.000 artış. Saldırılar otonom AI araçlarıyla yapılıyor. Staging ve test ortamları ilk hedef. Prod kadar korunmayan yer, en zayıf halka.",
+      "url": "https://x.com/eastblood_tr/status/2135978922911187064",
       "image": "/assets/tweets/tweet-3.webp"
     }
   ]
