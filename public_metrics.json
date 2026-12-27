@@ -12,16 +12,16 @@
     "active_ig_followers": 91421,
     "tiktok_es_followers": 9500,
     "youtube_en_followers": 5040,
-    "combined_followers": 108651,
+    "combined_followers": 108661,
     "views_30d": 1993178,
     "interactions_30d": 144789,
-    "youtube_en_total_views": 2528120,
+    "youtube_en_total_views": 2528903,
     "network_monthly_peak": 30000000,
     "de_monthly_peak": 13000000,
-    "multi_platform_footprint": 14532312
+    "multi_platform_footprint": 14533816
   },
   "studio_ecosystem": {
-    "curious_earth_documentaries": 27,
+    "curious_earth_documentaries": 19,
     "curious_earth_dubbing_languages": 10,
     "short_form_videos": 300,
     "instagram_posts": 182,
@@ -107,8 +107,8 @@
       "handle": "@iamdogukanhakan",
       "url": "https://www.youtube.com/@iamdogukanhakan",
       "subscribers": 5040,
-      "total_views": 2528120,
-      "videos": 365,
+      "total_views": 2528903,
+      "videos": 367,
       "views_30d": 39685,
       "subs_gained_30d": 80,
       "daily_30d": [
@@ -271,6 +271,12 @@
         {
           "date": "2026-12-26",
           "views": 2528120,
+          "subscribers": 5040,
+          "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-27",
+          "views": 2528903,
           "subscribers": 5040,
           "subscribers_estimated": false
         }
@@ -491,14 +497,20 @@
           "views": 2528120,
           "subscribers": 5040,
           "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-27",
+          "views": 2528903,
+          "subscribers": 5040,
+          "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-12-26T07:00:11Z",
+      "fetched_at": "2026-12-27T07:00:14Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-12-26T07:00:11Z",
+        "fetched_at": "2026-12-27T07:00:14Z",
         "items": [
           {
             "id": "YdaxLSqvDjg",
@@ -508,8 +520,8 @@
             "published_at": "2026-05-02T11:58:40Z",
             "duration_sec": 86,
             "format": "shorts",
-            "view_count": 1808978,
-            "like_count": 23820
+            "view_count": 1808979,
+            "like_count": 23815
           },
           {
             "id": "xK49-ve5KjM",
@@ -519,7 +531,7 @@
             "published_at": "2026-08-28T10:18:31Z",
             "duration_sec": 64,
             "format": "shorts",
-            "view_count": 193990,
+            "view_count": 193991,
             "like_count": 2754
           },
           {
@@ -552,7 +564,7 @@
             "published_at": "2026-09-18T05:00:26Z",
             "duration_sec": 54,
             "format": "shorts",
-            "view_count": 12931,
+            "view_count": 12932,
             "like_count": 239
           },
           {
@@ -574,7 +586,7 @@
             "published_at": "2026-12-14T07:24:20Z",
             "duration_sec": 178,
             "format": "shorts",
-            "view_count": 11183,
+            "view_count": 11184,
             "like_count": 731
           },
           {
@@ -593,7 +605,7 @@
       "top_documentaries": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_longform_public",
-        "fetched_at": "2026-12-24T07:00:18Z",
+        "fetched_at": "2026-12-26T07:00:11Z",
         "items": []
       }
     },
@@ -601,9 +613,9 @@
       "channel_id": "UC6oC2g8vQV_uzZFxqHzwrdA",
       "handle": "@curious_earth1",
       "url": "https://www.youtube.com/@curious_earth1",
-      "subscribers": 2690,
-      "total_views": 2611014,
-      "videos": 27,
+      "subscribers": 2700,
+      "total_views": 2611735,
+      "videos": 20,
       "views_30d": 1995427,
       "subs_gained_30d": 1971,
       "daily_30d": [
@@ -767,6 +779,12 @@
           "date": "2026-12-26",
           "views": 2611014,
           "subscribers": 2690,
+          "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-27",
+          "views": 2611735,
+          "subscribers": 2700,
           "subscribers_estimated": false
         }
       ],
@@ -986,14 +1004,20 @@
           "views": 2611014,
           "subscribers": 2690,
           "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-27",
+          "views": 2611735,
+          "subscribers": 2700,
+          "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-12-26T07:00:19Z",
+      "fetched_at": "2026-12-27T07:00:22Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-12-26T07:00:19Z",
+        "fetched_at": "2026-12-27T07:00:22Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -1003,8 +1027,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1578509,
-            "like_count": 3972
+            "view_count": 1578881,
+            "like_count": 3974
           },
           {
             "id": "HKKlXUHMMWc",
@@ -1014,8 +1038,8 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 953143,
-            "like_count": 4753
+            "view_count": 956880,
+            "like_count": 4770
           },
           {
             "id": "_DS1kw3ZvB4",
@@ -1025,19 +1049,8 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 35822,
+            "view_count": 35824,
             "like_count": 113
-          },
-          {
-            "id": "VdiO3d3sdvU",
-            "title": "What Are They Hiding? The Truth About Ancient China's Bronze Giants",
-            "url": "https://www.youtube.com/watch?v=VdiO3d3sdvU",
-            "thumbnail_url": "https://i.ytimg.com/vi/VdiO3d3sdvU/maxresdefault.jpg",
-            "published_at": "2026-09-24T15:59:12Z",
-            "duration_sec": 906,
-            "format": "longform",
-            "view_count": 7974,
-            "like_count": 26
           },
           {
             "id": "sqf4iB5gvNw",
@@ -1062,17 +1075,6 @@
             "like_count": 33
           },
           {
-            "id": "TaGdZGmUwWs",
-            "title": "Could 20,000 People Actually Breathe 85 Meters Under Turkey?",
-            "url": "https://www.youtube.com/watch?v=TaGdZGmUwWs",
-            "thumbnail_url": "https://i.ytimg.com/vi/TaGdZGmUwWs/maxresdefault.jpg",
-            "published_at": "2026-11-18T17:00:04Z",
-            "duration_sec": 855,
-            "format": "longform",
-            "view_count": 3556,
-            "like_count": 50
-          },
-          {
             "id": "mcBQcsEpJY8",
             "title": "What Stopped the 15,000-Meter Soviet Borehole at 180°C?",
             "url": "https://www.youtube.com/watch?v=mcBQcsEpJY8",
@@ -1091,15 +1093,37 @@
             "published_at": "2026-12-11T15:00:23Z",
             "duration_sec": 967,
             "format": "longform",
-            "view_count": 1829,
+            "view_count": 1837,
+            "like_count": 11
+          },
+          {
+            "id": "7zl669CYRQY",
+            "title": "How Did Soft Copper Cut 70-Ton Granite Blocks in Egypt?",
+            "url": "https://www.youtube.com/watch?v=7zl669CYRQY",
+            "thumbnail_url": "https://i.ytimg.com/vi/7zl669CYRQY/maxresdefault.jpg",
+            "published_at": "2026-09-09T07:30:10Z",
+            "duration_sec": 706,
+            "format": "longform",
+            "view_count": 1669,
             "like_count": 10
+          },
+          {
+            "id": "zUsjkoUukoQ",
+            "title": "Why Do Lifeboat Crews Drop 30 Meters Facing Backwards?",
+            "url": "https://www.youtube.com/watch?v=zUsjkoUukoQ",
+            "thumbnail_url": "https://i.ytimg.com/vi/zUsjkoUukoQ/maxresdefault.jpg",
+            "published_at": "2026-11-23T05:00:03Z",
+            "duration_sec": 807,
+            "format": "longform",
+            "view_count": 1473,
+            "like_count": 12
           }
         ]
       },
       "top_documentaries": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_longform_public",
-        "fetched_at": "2026-12-26T07:00:19Z",
+        "fetched_at": "2026-12-27T07:00:22Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -1109,8 +1133,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1578509,
-            "like_count": 3972
+            "view_count": 1578881,
+            "like_count": 3974
           },
           {
             "id": "HKKlXUHMMWc",
@@ -1120,8 +1144,8 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 953143,
-            "like_count": 4753
+            "view_count": 956880,
+            "like_count": 4770
           },
           {
             "id": "_DS1kw3ZvB4",
@@ -1131,19 +1155,8 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 35822,
+            "view_count": 35824,
             "like_count": 113
-          },
-          {
-            "id": "VdiO3d3sdvU",
-            "title": "What Are They Hiding? The Truth About Ancient China's Bronze Giants",
-            "url": "https://www.youtube.com/watch?v=VdiO3d3sdvU",
-            "thumbnail_url": "https://i.ytimg.com/vi/VdiO3d3sdvU/maxresdefault.jpg",
-            "published_at": "2026-09-24T15:59:12Z",
-            "duration_sec": 906,
-            "format": "longform",
-            "view_count": 7974,
-            "like_count": 26
           },
           {
             "id": "sqf4iB5gvNw",
@@ -1168,17 +1181,6 @@
             "like_count": 33
           },
           {
-            "id": "TaGdZGmUwWs",
-            "title": "Could 20,000 People Actually Breathe 85 Meters Under Turkey?",
-            "url": "https://www.youtube.com/watch?v=TaGdZGmUwWs",
-            "thumbnail_url": "https://i.ytimg.com/vi/TaGdZGmUwWs/maxresdefault.jpg",
-            "published_at": "2026-11-18T17:00:04Z",
-            "duration_sec": 855,
-            "format": "longform",
-            "view_count": 3556,
-            "like_count": 50
-          },
-          {
             "id": "mcBQcsEpJY8",
             "title": "What Stopped the 15,000-Meter Soviet Borehole at 180°C?",
             "url": "https://www.youtube.com/watch?v=mcBQcsEpJY8",
@@ -1197,17 +1199,39 @@
             "published_at": "2026-12-11T15:00:23Z",
             "duration_sec": 967,
             "format": "longform",
-            "view_count": 1829,
+            "view_count": 1837,
+            "like_count": 11
+          },
+          {
+            "id": "7zl669CYRQY",
+            "title": "How Did Soft Copper Cut 70-Ton Granite Blocks in Egypt?",
+            "url": "https://www.youtube.com/watch?v=7zl669CYRQY",
+            "thumbnail_url": "https://i.ytimg.com/vi/7zl669CYRQY/maxresdefault.jpg",
+            "published_at": "2026-09-09T07:30:10Z",
+            "duration_sec": 706,
+            "format": "longform",
+            "view_count": 1669,
             "like_count": 10
+          },
+          {
+            "id": "zUsjkoUukoQ",
+            "title": "Why Do Lifeboat Crews Drop 30 Meters Facing Backwards?",
+            "url": "https://www.youtube.com/watch?v=zUsjkoUukoQ",
+            "thumbnail_url": "https://i.ytimg.com/vi/zUsjkoUukoQ/maxresdefault.jpg",
+            "published_at": "2026-11-23T05:00:03Z",
+            "duration_sec": 807,
+            "format": "longform",
+            "view_count": 1473,
+            "like_count": 12
           }
         ],
-        "total_count": 27
+        "total_count": 19
       }
     }
   },
   "instagram_top_posts": {
     "source": "icerik_top_posts",
-    "fetched_at": "2026-12-26T07:00:22Z",
+    "fetched_at": "2026-12-27T07:00:25Z",
     "ranking": "curated_plus_live_metrics",
     "items": [
       {
@@ -1225,10 +1249,10 @@
           "tr": "Dieser Tourist wusste nicht, dass er das tödlichste Tier des Ozeans in den Händen hielt. Der Blau..."
         },
         "view_count": 4114836,
-        "like_count": 72509,
-        "comment_count": 1090,
+        "like_count": 72565,
+        "comment_count": 1089,
         "metric_badge": "4.11M+ Views",
-        "secondary_metric": "72,509 Likes | 1,090 Comments",
+        "secondary_metric": "72,565 Likes | 1,089 Comments",
         "published_at": "2026-10-05",
         "poster": "/assets/covers/DeGfjoXPflG.webp"
       },
@@ -1269,10 +1293,10 @@
           "tr": "Ancient cave walls preserve animals we know from the fossil record: deer, woolly mammoths, and ca..."
         },
         "view_count": 2596008,
-        "like_count": 154746,
-        "comment_count": 1559,
+        "like_count": 154713,
+        "comment_count": 1560,
         "metric_badge": "2.60M+ Views",
-        "secondary_metric": "154,746 Likes | 1,559 Comments",
+        "secondary_metric": "154,713 Likes | 1,560 Comments",
         "published_at": "2026-09-19",
         "poster": "/assets/covers/DdeBeOUN-5l.webp"
       },
@@ -1357,10 +1381,10 @@
           "tr": "Fass diese Muschel am Strand niemals an ⚠️🐚"
         },
         "view_count": 1232395,
-        "like_count": 34275,
-        "comment_count": 756,
+        "like_count": 34315,
+        "comment_count": 757,
         "metric_badge": "1.23M+ Views",
-        "secondary_metric": "34,275 Likes | 756 Comments",
+        "secondary_metric": "34,315 Likes | 757 Comments",
         "published_at": "2026-10-05",
         "poster": "/assets/covers/DeIDwQkM8De.webp"
       },
@@ -1665,10 +1689,10 @@
           "tr": "Kizilgerdan: Gozdeki Kuantum Pusula"
         },
         "view_count": 60900,
-        "like_count": 10722,
+        "like_count": 10754,
         "comment_count": 159,
         "metric_badge": "60.9K+ Views",
-        "secondary_metric": "10,722 Likes | 159 Comments",
+        "secondary_metric": "10,754 Likes | 159 Comments",
         "published_at": "2026-11-08",
         "poster": "/assets/covers/DffMC1hD1NR.webp"
       },
@@ -1687,7 +1711,7 @@
           "tr": "Portia Orumcegi: 8 mm Taktik Dehasi"
         },
         "view_count": null,
-        "like_count": 6265,
+        "like_count": 6266,
         "comment_count": 52,
         "metric_badge": "6.3K Likes",
         "secondary_metric": "52 Comments | DE Feed",
@@ -1709,10 +1733,10 @@
           "tr": "Kakapo: Ucamayan 4 Kiloluk Papagan"
         },
         "view_count": null,
-        "like_count": 5917,
-        "comment_count": 89,
+        "like_count": 5923,
+        "comment_count": 90,
         "metric_badge": "5.9K Likes",
-        "secondary_metric": "89 Comments | EN Feed",
+        "secondary_metric": "90 Comments | EN Feed",
         "published_at": "2026-10-26",
         "poster": "/assets/covers/De8p0L4E0F7.webp"
       },
@@ -1731,7 +1755,7 @@
           "tr": "Ucan Arac Teknolojisi: CGI Degil Gercek"
         },
         "view_count": null,
-        "like_count": 4340,
+        "like_count": 4339,
         "comment_count": 108,
         "metric_badge": "4.3K Likes",
         "secondary_metric": "108 Comments | ES Feed",
@@ -1832,7 +1856,7 @@
     "handle": "@eastblood_tr",
     "profile_url": "https://x.com/eastblood_tr",
     "source": "manual_feed_pending",
-    "fetched_at": "2026-12-26T07:02:32Z",
+    "fetched_at": "2026-12-27T07:02:59Z",
     "schema_hint": {
       "file": "tweets.json",
       "item_fields": [
