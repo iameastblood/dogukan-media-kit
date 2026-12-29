@@ -11,14 +11,14 @@
     "tarih": "2026-12-10",
     "active_ig_followers": 91421,
     "tiktok_es_followers": 9500,
-    "youtube_en_followers": 5040,
-    "combined_followers": 108661,
+    "youtube_en_followers": 5060,
+    "combined_followers": 108691,
     "views_30d": 1993178,
     "interactions_30d": 144789,
-    "youtube_en_total_views": 2528903,
+    "youtube_en_total_views": 2531910,
     "network_monthly_peak": 30000000,
     "de_monthly_peak": 13000000,
-    "multi_platform_footprint": 14533816
+    "multi_platform_footprint": 14532021
   },
   "studio_ecosystem": {
     "curious_earth_documentaries": 19,
@@ -106,18 +106,12 @@
       "channel_id": "UCk453WQ6X9OrVs5p4e_IEGQ",
       "handle": "@iamdogukanhakan",
       "url": "https://www.youtube.com/@iamdogukanhakan",
-      "subscribers": 5040,
-      "total_views": 2528903,
-      "videos": 367,
+      "subscribers": 5060,
+      "total_views": 2531910,
+      "videos": 369,
       "views_30d": 39685,
       "subs_gained_30d": 80,
       "daily_30d": [
-        {
-          "date": "2026-11-27",
-          "views": 2489242,
-          "subscribers": 4909,
-          "subscribers_estimated": true
-        },
         {
           "date": "2026-11-28",
           "views": 2490583,
@@ -278,6 +272,12 @@
           "date": "2026-12-27",
           "views": 2528903,
           "subscribers": 5040,
+          "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-29",
+          "views": 2531910,
+          "subscribers": 5060,
           "subscribers_estimated": false
         }
       ],
@@ -503,14 +503,20 @@
           "views": 2528903,
           "subscribers": 5040,
           "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-29",
+          "views": 2531910,
+          "subscribers": 5060,
+          "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-12-27T07:00:14Z",
+      "fetched_at": "2026-12-29T07:00:13Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-12-27T07:00:14Z",
+        "fetched_at": "2026-12-29T07:00:13Z",
         "items": [
           {
             "id": "YdaxLSqvDjg",
@@ -520,8 +526,8 @@
             "published_at": "2026-05-02T11:58:40Z",
             "duration_sec": 86,
             "format": "shorts",
-            "view_count": 1808979,
-            "like_count": 23815
+            "view_count": 1808984,
+            "like_count": 23814
           },
           {
             "id": "xK49-ve5KjM",
@@ -531,8 +537,8 @@
             "published_at": "2026-08-28T10:18:31Z",
             "duration_sec": 64,
             "format": "shorts",
-            "view_count": 193991,
-            "like_count": 2754
+            "view_count": 193996,
+            "like_count": 2753
           },
           {
             "id": "gEMjC0GF8Yg",
@@ -575,7 +581,7 @@
             "published_at": "2026-04-20T07:03:51Z",
             "duration_sec": 50,
             "format": "shorts",
-            "view_count": 12700,
+            "view_count": 12701,
             "like_count": 324
           },
           {
@@ -586,8 +592,8 @@
             "published_at": "2026-12-14T07:24:20Z",
             "duration_sec": 178,
             "format": "shorts",
-            "view_count": 11184,
-            "like_count": 731
+            "view_count": 11190,
+            "like_count": 732
           },
           {
             "id": "isxIiN65tbg",
@@ -605,7 +611,7 @@
       "top_documentaries": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_longform_public",
-        "fetched_at": "2026-12-26T07:00:11Z",
+        "fetched_at": "2026-12-27T07:00:14Z",
         "items": []
       }
     },
@@ -613,18 +619,12 @@
       "channel_id": "UC6oC2g8vQV_uzZFxqHzwrdA",
       "handle": "@curious_earth1",
       "url": "https://www.youtube.com/@curious_earth1",
-      "subscribers": 2700,
-      "total_views": 2611735,
-      "videos": 20,
+      "subscribers": 2710,
+      "total_views": 2606933,
+      "videos": 19,
       "views_30d": 1995427,
       "subs_gained_30d": 1971,
       "daily_30d": [
-        {
-          "date": "2026-11-27",
-          "views": 2077254,
-          "subscribers": 2150,
-          "subscribers_estimated": true
-        },
         {
           "date": "2026-11-28",
           "views": 2115135,
@@ -785,6 +785,12 @@
           "date": "2026-12-27",
           "views": 2611735,
           "subscribers": 2700,
+          "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-29",
+          "views": 2606933,
+          "subscribers": 2710,
           "subscribers_estimated": false
         }
       ],
@@ -1010,14 +1016,20 @@
           "views": 2611735,
           "subscribers": 2700,
           "subscribers_estimated": false
+        },
+        {
+          "date": "2026-12-29",
+          "views": 2606933,
+          "subscribers": 2710,
+          "subscribers_estimated": false
         }
       ],
       "source": "youtube_data_api_v3",
-      "fetched_at": "2026-12-27T07:00:22Z",
+      "fetched_at": "2026-12-29T07:00:24Z",
       "top_videos": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_public",
-        "fetched_at": "2026-12-27T07:00:22Z",
+        "fetched_at": "2026-12-29T07:00:24Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -1027,8 +1039,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1578881,
-            "like_count": 3974
+            "view_count": 1579364,
+            "like_count": 3976
           },
           {
             "id": "HKKlXUHMMWc",
@@ -1038,8 +1050,8 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 956880,
-            "like_count": 4770
+            "view_count": 965870,
+            "like_count": 4806
           },
           {
             "id": "_DS1kw3ZvB4",
@@ -1049,7 +1061,7 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 35824,
+            "view_count": 35828,
             "like_count": 113
           },
           {
@@ -1071,7 +1083,7 @@
             "published_at": "2026-10-01T08:34:04Z",
             "duration_sec": 824,
             "format": "longform",
-            "view_count": 3734,
+            "view_count": 3738,
             "like_count": 33
           },
           {
@@ -1082,7 +1094,7 @@
             "published_at": "2026-10-19T01:08:51Z",
             "duration_sec": 696,
             "format": "longform",
-            "view_count": 3495,
+            "view_count": 3496,
             "like_count": 6
           },
           {
@@ -1093,7 +1105,7 @@
             "published_at": "2026-12-11T15:00:23Z",
             "duration_sec": 967,
             "format": "longform",
-            "view_count": 1837,
+            "view_count": 1844,
             "like_count": 11
           },
           {
@@ -1115,7 +1127,7 @@
             "published_at": "2026-11-23T05:00:03Z",
             "duration_sec": 807,
             "format": "longform",
-            "view_count": 1473,
+            "view_count": 1474,
             "like_count": 12
           }
         ]
@@ -1123,7 +1135,7 @@
       "top_documentaries": {
         "source": "youtube_data_api_v3",
         "ranking": "most_popular_longform_public",
-        "fetched_at": "2026-12-27T07:00:22Z",
+        "fetched_at": "2026-12-29T07:00:24Z",
         "items": [
           {
             "id": "tM1FleAUMm8",
@@ -1133,8 +1145,8 @@
             "published_at": "2026-10-21T04:02:32Z",
             "duration_sec": 777,
             "format": "longform",
-            "view_count": 1578881,
-            "like_count": 3974
+            "view_count": 1579364,
+            "like_count": 3976
           },
           {
             "id": "HKKlXUHMMWc",
@@ -1144,8 +1156,8 @@
             "published_at": "2026-11-07T05:00:10Z",
             "duration_sec": 766,
             "format": "longform",
-            "view_count": 956880,
-            "like_count": 4770
+            "view_count": 965870,
+            "like_count": 4806
           },
           {
             "id": "_DS1kw3ZvB4",
@@ -1155,7 +1167,7 @@
             "published_at": "2026-11-03T20:30:52Z",
             "duration_sec": 1037,
             "format": "longform",
-            "view_count": 35824,
+            "view_count": 35828,
             "like_count": 113
           },
           {
@@ -1177,7 +1189,7 @@
             "published_at": "2026-10-01T08:34:04Z",
             "duration_sec": 824,
             "format": "longform",
-            "view_count": 3734,
+            "view_count": 3738,
             "like_count": 33
           },
           {
@@ -1188,7 +1200,7 @@
             "published_at": "2026-10-19T01:08:51Z",
             "duration_sec": 696,
             "format": "longform",
-            "view_count": 3495,
+            "view_count": 3496,
             "like_count": 6
           },
           {
@@ -1199,7 +1211,7 @@
             "published_at": "2026-12-11T15:00:23Z",
             "duration_sec": 967,
             "format": "longform",
-            "view_count": 1837,
+            "view_count": 1844,
             "like_count": 11
           },
           {
@@ -1221,7 +1233,7 @@
             "published_at": "2026-11-23T05:00:03Z",
             "duration_sec": 807,
             "format": "longform",
-            "view_count": 1473,
+            "view_count": 1474,
             "like_count": 12
           }
         ],
@@ -1231,7 +1243,7 @@
   },
   "instagram_top_posts": {
     "source": "icerik_top_posts",
-    "fetched_at": "2026-12-27T07:00:25Z",
+    "fetched_at": "2026-12-29T07:00:26Z",
     "ranking": "curated_plus_live_metrics",
     "items": [
       {
@@ -1249,10 +1261,10 @@
           "tr": "Dieser Tourist wusste nicht, dass er das tödlichste Tier des Ozeans in den Händen hielt. Der Blau..."
         },
         "view_count": 4114836,
-        "like_count": 72565,
-        "comment_count": 1089,
+        "like_count": 72692,
+        "comment_count": 1091,
         "metric_badge": "4.11M+ Views",
-        "secondary_metric": "72,565 Likes | 1,089 Comments",
+        "secondary_metric": "72,692 Likes | 1,091 Comments",
         "published_at": "2026-10-05",
         "poster": "/assets/covers/DeGfjoXPflG.webp"
       },
@@ -1293,10 +1305,10 @@
           "tr": "Ancient cave walls preserve animals we know from the fossil record: deer, woolly mammoths, and ca..."
         },
         "view_count": 2596008,
-        "like_count": 154713,
+        "like_count": 154666,
         "comment_count": 1560,
         "metric_badge": "2.60M+ Views",
-        "secondary_metric": "154,713 Likes | 1,560 Comments",
+        "secondary_metric": "154,666 Likes | 1,560 Comments",
         "published_at": "2026-09-19",
         "poster": "/assets/covers/DdeBeOUN-5l.webp"
       },
@@ -1381,10 +1393,10 @@
           "tr": "Fass diese Muschel am Strand niemals an ⚠️🐚"
         },
         "view_count": 1232395,
-        "like_count": 34315,
-        "comment_count": 757,
+        "like_count": 34421,
+        "comment_count": 759,
         "metric_badge": "1.23M+ Views",
-        "secondary_metric": "34,315 Likes | 757 Comments",
+        "secondary_metric": "34,421 Likes | 759 Comments",
         "published_at": "2026-10-05",
         "poster": "/assets/covers/DeIDwQkM8De.webp"
       },
@@ -1689,10 +1701,10 @@
           "tr": "Kizilgerdan: Gozdeki Kuantum Pusula"
         },
         "view_count": 60900,
-        "like_count": 10754,
+        "like_count": 10817,
         "comment_count": 159,
         "metric_badge": "60.9K+ Views",
-        "secondary_metric": "10,754 Likes | 159 Comments",
+        "secondary_metric": "10,817 Likes | 159 Comments",
         "published_at": "2026-11-08",
         "poster": "/assets/covers/DffMC1hD1NR.webp"
       },
@@ -1711,7 +1723,7 @@
           "tr": "Portia Orumcegi: 8 mm Taktik Dehasi"
         },
         "view_count": null,
-        "like_count": 6266,
+        "like_count": 6275,
         "comment_count": 52,
         "metric_badge": "6.3K Likes",
         "secondary_metric": "52 Comments | DE Feed",
@@ -1755,7 +1767,7 @@
           "tr": "Ucan Arac Teknolojisi: CGI Degil Gercek"
         },
         "view_count": null,
-        "like_count": 4339,
+        "like_count": 4340,
         "comment_count": 108,
         "metric_badge": "4.3K Likes",
         "secondary_metric": "108 Comments | ES Feed",
@@ -1777,10 +1789,10 @@
           "tr": "Kaplan Bocegi: Insan Olceginde 770 km/sa"
         },
         "view_count": 7177,
-        "like_count": 638,
+        "like_count": 639,
         "comment_count": 2,
         "metric_badge": "7.2K+ Views",
-        "secondary_metric": "638 Likes | 2 Comments",
+        "secondary_metric": "639 Likes | 2 Comments",
         "published_at": "2026-11-12",
         "poster": "/assets/covers/Dfogh2uj-Kh.webp"
       },
@@ -1856,7 +1868,7 @@
     "handle": "@eastblood_tr",
     "profile_url": "https://x.com/eastblood_tr",
     "source": "manual_feed_pending",
-    "fetched_at": "2026-12-27T07:02:59Z",
+    "fetched_at": "2026-12-29T07:02:43Z",
     "schema_hint": {
       "file": "tweets.json",
       "item_fields": [
